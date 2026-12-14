@@ -5,9 +5,9 @@
 
 Data Science Track · SDAIA Academy · DS-404 · Level 400
 
-Decide when pretrained models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift
+Decide when pretrained models, stronger table models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift
 
-Participants decide when pretrained models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models and zero-shot forecasters against tuned baselines, stack ensembles, turn forecasts into orders by optimisation, score models by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.
+Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,8 +19,8 @@ Participants decide when pretrained models, ensembles and decision-aware pipelin
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Evaluate a pretrained tabular model against a tuned, ensembled boosted-tree baseline across training-set sizes, given late-delivery records from 500 to 50,000 orders and a fixed compute budget | Performance | learning curves with intervals showing where each approach wins |
-| LO2 | Evaluate zero-shot pretrained forecasters, with and without covariates, against statistical and tuned learned benchmarks by rolling-origin backtests, given 400 demand series with Hijri holiday covariates | Performance | point and quantile accuracy by series group |
-| LO3 | Implement a stacked ensemble from out-of-fold or rolling-origin predictions and measure its improvement over the best single model, given four fitted candidate models | Applied | a stacking run with the improvement and its interval |
+| LO2 | Evaluate out-of-fold target statistics, monotone constraints and the choice of loss for a boosted-tree model, measured in grouped folds, on new customers and on a new region, given 80,000 late-delivery orders from 1,750 customers | Performance | each change scored in-fold, on new customers and on the new region, with the rule it leads to |
+| LO3 | Implement a stacked ensemble of table models from out-of-fold predictions and judge its gain over the best single model against its interval and its run time, given four candidate models including a pretrained model's supplied predictions | Applied | a stacking run with its weights, the gain with a customer-bootstrap interval and the run time |
 | LO4 | Build a predict-then-optimise pipeline and judge forecasters by the decision cost they cause, given capacity limits, holding costs and shortage costs | Performance | regret per forecaster compared with the error ranking |
 | LO5 | Diagnose distribution shift between training and deployment data and validate a model under it, given a new depot region and a holiday season that moves between years | Performance | a shift report with adversarial, grouped and temporal validation and a corrected error estimate |
 | LO6 | Decide whether to adopt a pretrained model for one task, weighing accuracy, cost, licence and data residency, given two candidate models, their licences and the wholesaler's data classification | Performance | a defended adoption memo with a reusable evaluation protocol |
@@ -30,8 +30,8 @@ Participants decide when pretrained models, ensembles and decision-aware pipelin
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Pretrained models for tables | Tuned boosted trees first; In-context learning on tables; Learning curves decide; Reading a leaderboard claim | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Forecasting with pretrained models | Zero-shot against a benchmark floor; Where zero-shot loses; Holidays that move; Ensembles worth their cost | [`slides/day2.html`](slides/day2.html) |
+| Day 1 | Pretrained models for tables | A fair baseline under a stated budget; In-context learning on tables; Learning curves decide; Reading a leaderboard claim | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Stronger tabular models, built honestly | Many categories: target statistics without leakage; Constraints that encode what you know; The loss decides what is estimated; Stacking worth its cost | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | From forecast to order | Asymmetric costs; Optimising under capacity; Scoring by regret; Uncertainty in the plan | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Shift and adoption | Detecting shift; Validating under shift; Correcting for shift; Adoption conditions | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
@@ -43,11 +43,11 @@ Participants decide when pretrained models, ensembles and decision-aware pipelin
 
 Roles in the case: the head of supply planning (the decision owner), the northern region's operations manager, the capacity planner (fleet and depot capacity), the data protection officer, the planning analyst who forwarded the vendor claim, and the senior data scientist (the participant's role).
 
-**Pretrained models in the labs.** The real models (TabICL, Chronos-2) run only in a Google Colab runtime, where their weights download; nothing is downloaded to a laptop and no API key is needed. Everywhere else a labelled stand-in answers, and every result says which one did. The course's own reference results were written by the stand-ins.
+**Pretrained models in the labs.** The real models (TabICL, Chronos-2) run only in a Google Colab runtime, where their weights download; nothing is downloaded to a laptop and no API key is needed. Everywhere else a labelled stand-in answers, and every result says which one did. The course's own reference results were written by the stand-ins, including the supplied forecasts of Day 3 and the pretrained slot's predictions in Lab 2.4.
 
 ## How the course is organised
 
-- **Pre-work, before Day 1 (about three hours).** Quantile (pinball) loss, newsvendor logic and simple linear programmes, with an entry quiz: the four practice questions that start with "Pre-work." on the course's practice page. Run `00_setup_check.ipynb`, which also solves a small integer programme with HiGHS. Day 2 checks the pinball loss and Day 3 the newsvendor result and the programme instead of teaching them again.
+- **Pre-work, before Day 1 (about three hours).** Quantile (pinball) loss, newsvendor logic and simple linear programmes, with an entry quiz: the four practice questions that start with "Pre-work." on the course's practice page. Run `00_setup_check.ipynb`, which also solves a small integer programme with HiGHS. Day 2 uses the pinball loss as a model objective, and Day 3 checks the newsvendor result and the programme instead of teaching them again.
 - **Every lab starts from a supplied reference state**: the data files and, in `labs/data/reference/`, the results earlier labs would have produced. No lab depends on a participant's earlier run, and every exercise has a safety net.
 - **AI policy.** AI off for the supervised check and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone any use of AI is allowed, with a verification note on assisted steps and a live defence.
 - **Responsible use.** Comparisons report error by depot region and customer segment (by depot for the demand series), and Day 4 compares them before and after the shift to the northern region, so that a model that serves new or remote depots worse is caught before adoption. The Day 4 adoption lab applies Bustan's classification levels and the personal data transfer rules before a hosted model may receive its records.
@@ -65,10 +65,10 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.2 | Day 1 · Session 2 | A pretrained model on the same folds | [`D1_2_run_pretrained_tabular.ipynb`](labs/D1_2_run_pretrained_tabular.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb) |
 | 1.3 | Day 1 · Session 3 | Learning curves with intervals | [`D1_3_plot_both_across.ipynb`](labs/D1_3_plot_both_across.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb) |
 | 1.4 | Day 1 · Session 4 | Check a leaderboard claim | [`D1_4_check_claim_unequal.ipynb`](labs/D1_4_check_claim_unequal.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb) |
-| 2.1 | Day 2 · Session 1 | Zero-shot against the supplied backtests | [`D2_1_score_zero_shot.ipynb`](labs/D2_1_score_zero_shot.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb) |
-| 2.2 | Day 2 · Session 2 | Where the benchmark wins | [`D2_2_find_series_groups.ipynb`](labs/D2_2_find_series_groups.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb) |
-| 2.3 | Day 2 · Session 3 | Ramadan and Eid as covariates | [`D2_3_add_ramadan_eid.ipynb`](labs/D2_3_add_ramadan_eid.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb) |
-| 2.4 | Day 2 · Session 4 | Stacking on rolling-origin windows | [`D2_4_stack_forecasters_rolling.ipynb`](labs/D2_4_stack_forecasters_rolling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb) |
+| 2.1 | Day 2 · Session 1 | Customer late rates, out of fold | [`D2_1_encode_customer_out_of_fold.ipynb`](labs/D2_1_encode_customer_out_of_fold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_encode_customer_out_of_fold.ipynb) |
+| 2.2 | Day 2 · Session 2 | A model that respects distance | [`D2_2_constrain_monotone_distance.ipynb`](labs/D2_2_constrain_monotone_distance.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_constrain_monotone_distance.ipynb) |
+| 2.3 | Day 2 · Session 3 | Four objectives, one target | [`D2_3_fit_four_objectives.ipynb`](labs/D2_3_fit_four_objectives.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_fit_four_objectives.ipynb) |
+| 2.4 | Day 2 · Session 4 | A stack of four table models | [`D2_4_stack_four_table_models.ipynb`](labs/D2_4_stack_four_table_models.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_four_table_models.ipynb) |
 | 3.1 | Day 3 · Session 1 | Newsvendor quantities | [`D3_1_compute_newsvendor_quantities.ipynb`](labs/D3_1_compute_newsvendor_quantities.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_1_compute_newsvendor_quantities.ipynb) |
 | 3.2 | Day 3 · Session 2 | Orders and trucks for one depot week | [`D3_2_solve_order_truck.ipynb`](labs/D3_2_solve_order_truck.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_2_solve_order_truck.ipynb) |
 | 3.3 | Day 3 · Session 3 | Regret against error | [`D3_3_rank_three_forecasters.ipynb`](labs/D3_3_rank_three_forecasters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_3_rank_three_forecasters.ipynb) |
@@ -100,7 +100,7 @@ Each line is a capability; the examples are interchangeable.
 
 - **Pretrained tabular models:** TabICL, TabPFN family (non-commercial weights)
 - **Pretrained forecasters:** Chronos family, TimesFM
-- **Baselines and ensembling:** LightGBM, StatsForecast, AutoGluon
+- **Baselines, encoders and ensembling:** LightGBM, scikit-learn, StatsForecast, AutoGluon
 - **Optimisation modelling and solvers:** Pyomo or PuLP with HiGHS, OR-Tools
 - **Conformal prediction:** MAPIE, course-provided implementations
 <!-- /academy:tools -->
@@ -132,6 +132,16 @@ Each line is a capability; the examples are interchangeable.
 - [LightGBM documentation](https://lightgbm.readthedocs.io/en/stable/)
 - [Hyndman and Athanasopoulos: FPP3, evaluating point forecast accuracy (scaled errors)](https://otexts.com/fpp3/accuracy.html)
 - [Hyndman and Athanasopoulos: FPP3, forecast combinations](https://otexts.com/fpp3/combinations.html)
+
+### Stronger table models
+
+- [Micci-Barreca (2001): A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems](https://doi.org/10.1145/507533.507538)
+- [Prokhorenkova and others: CatBoost: unbiased boosting with categorical features (target leakage in target statistics)](https://arxiv.org/abs/1706.09516)
+- [scikit-learn user guide: target encoder and its cross fitting](https://scikit-learn.org/stable/modules/preprocessing.html#target-encoder)
+- [LightGBM parameters: objectives, monotone and interaction constraints](https://lightgbm.readthedocs.io/en/stable/Parameters.html)
+- [Gneiting (2011): Making and Evaluating Point Forecasts](https://arxiv.org/abs/0912.0902)
+- [Wolpert (1992): Stacked generalization](https://doi.org/10.1016/S0893-6080(05)80023-1)
+- [Breiman (1996): Stacked regressions](https://doi.org/10.1007/BF00117832)
 
 ### Decisions and optimisation
 
