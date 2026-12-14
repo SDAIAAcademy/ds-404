@@ -7,14 +7,14 @@
 
 | Unit | Session | Notebook |
 |---|---|---|
-| Day 1 | Session 1 · Tuned boosted trees first | [`D1_1_tune_boosted_tree.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb) |
+| Day 1 | Session 1 · A fair baseline under a stated budget | [`D1_1_tune_boosted_tree.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb) |
 | Day 1 | Session 2 · In-context learning on tables | [`D1_2_run_pretrained_tabular.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb) |
 | Day 1 | Session 3 · Learning curves decide | [`D1_3_plot_both_across.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb) |
 | Day 1 | Session 4 · Reading a leaderboard claim | [`D1_4_check_claim_unequal.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb) |
-| Day 2 | Session 1 · Zero-shot against a benchmark floor | [`D2_1_score_zero_shot.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb) |
-| Day 2 | Session 2 · Where zero-shot loses | [`D2_2_find_series_groups.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb) |
-| Day 2 | Session 3 · Holidays that move | [`D2_3_add_ramadan_eid.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb) |
-| Day 2 | Session 4 · Ensembles worth their cost | [`D2_4_stack_forecasters_rolling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb) |
+| Day 2 | Session 1 · Many categories: target statistics without leakage | [`D2_1_encode_customer_out_of_fold.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_encode_customer_out_of_fold.ipynb) |
+| Day 2 | Session 2 · Constraints that encode what you know | [`D2_2_constrain_monotone_distance.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_constrain_monotone_distance.ipynb) |
+| Day 2 | Session 3 · The loss decides what is estimated | [`D2_3_fit_four_objectives.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_fit_four_objectives.ipynb) |
+| Day 2 | Session 4 · Stacking worth its cost | [`D2_4_stack_four_table_models.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_four_table_models.ipynb) |
 | Day 3 | Session 1 · Asymmetric costs | [`D3_1_compute_newsvendor_quantities.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_1_compute_newsvendor_quantities.ipynb) |
 | Day 3 | Session 2 · Optimising under capacity | [`D3_2_solve_order_truck.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_2_solve_order_truck.ipynb) |
 | Day 3 | Session 3 · Scoring by regret | [`D3_3_rank_three_forecasters.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_3_rank_three_forecasters.ipynb) |
@@ -32,13 +32,13 @@ Every lab works on **Bustan Food Wholesale**, a fictional food wholesaler. All d
 
 | File | What it holds | Days |
 |---|---|---|
-| `orders.csv.gz` | 80,000 orders: customer, depot, region, segment, distance, lines, cases, truck utilisation, driver tenure, holiday flags, delivery hours, late flag | 1, 4 |
-| `demand.npz`, `series_meta.csv` | 400 daily series (100 products at four depots) from 19 July 2023 to 15 June 2026 | 2, 3 |
-| `calendar.csv` | one row per day with its Hijri holiday state (pre-Ramadan, Ramadan, pre-Eid, Eid) | 2, 3 |
+| `orders.csv.gz` | 80,000 orders: customer, depot, region, segment, distance, lines, cases, truck utilisation, driver tenure, holiday flags, delivery hours, late flag | 1, 2, 4 |
+| `demand.npz`, `series_meta.csv` | 400 daily series (100 products at four depots) from 19 July 2023 to 15 June 2026 | 3 |
+| `calendar.csv` | one row per day with its Hijri holiday state (pre-Ramadan, Ramadan, pre-Eid, Eid) | 3 |
 | `products.csv`, `trucks.json` | product costs, prices, shelf life, case volume and weight; truck, reefer and depot capacity (synthetic rates) | 3 |
 | `leaderboard_claim.csv` | a vendor's benchmark table of 36 datasets | 1 |
 | `adoption/` | candidate licences (checked November 2026), Bustan's classification register, a cost sheet | 4 |
-| `reference/` | supplied results: backtests, zero-shot forecasts and every lab's reference result | all |
+| `reference/` | supplied results: the forecasters' backtests and forecasts (Day 3), the pretrained slot's predictions for Lab 2.4, and every lab's reference result | all |
 
 Every lab starts from these supplied files and needs no other lab to have run.
 
@@ -56,7 +56,7 @@ Every lab starts from these supplied files and needs no other lab to have run.
 
 - Long paths: run `git config core.longpaths true` in the repository once.
 - Keep the uv environment outside a deeply nested folder: `set UV_PROJECT_ENVIRONMENT=C:\uv404` (cmd) or `$env:UV_PROJECT_ENVIRONMENT="C:/uv404"` (PowerShell) before `uv sync`.
-- The Day 4 labs fit LightGBM with one thread: on one Windows test machine four threads were about thirty times slower, with identical results.
+- The Day 2 and Day 4 labs fit LightGBM with one thread: on Windows test machines several threads were far slower, never faster.
 
 ## Solutions
 
