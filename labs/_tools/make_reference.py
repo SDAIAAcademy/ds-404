@@ -3,6 +3,7 @@
     uv run python _tools/make_reference.py            # everything
     uv run python _tools/make_reference.py forecasts  # only the benchmark and zero-shot forecasts
     uv run python _tools/make_reference.py curve      # only the learning-curve scores at 50,000 orders
+    uv run python _tools/make_reference.py stack      # only the pretrained slot's predictions for Lab 2.4
 
 data/reference/benchmarks.npz   rolling-origin backtests of three benchmarks: a weekly seasonal naive, a
                                 smoothing model (exponential smoothing on a weekday-adjusted series) and a tuned
@@ -11,6 +12,9 @@ data/reference/zero_shot.npz    zero-shot forecasts with and without holiday cov
                                 written by the STAND-IN (bustan.zero_shot outside Colab); rerun this script in a
                                 Colab runtime with chronos-forecasting installed to write Chronos-2's instead
 data/reference/curve_supplied.json  learning-curve scores at 50,000 orders (Lab 1.3), five repeats, both models
+data/reference/stack_pretrained.csv.gz  the pretrained slot's out-of-fold predictions on Lab 2.4's 8,000 training
+                                orders (five folds grouped by customer) and its predictions on the test orders,
+                                written by the STAND-IN outside Colab; stack_pretrained.json says who answered
 """
 from __future__ import annotations
 
@@ -212,9 +216,46 @@ def curve():
     (REF / "curve_supplied.json").write_text(json.dumps(U._plain(out), indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+# ------------------------------------------------------------------ Lab 2.4: the pretrained slot, supplied
+STACK_TRAIN = 8000
+
+
+def stack_train():
+    """Lab 2.4's training orders and test orders (the same rows in quick and full mode)."""
+    pool, test = U.curve_split()
+    return pool.sample(STACK_TRAIN, random_state=U.SEED).reset_index(drop=True), test
+
+
+def stack():
+    import json
+    train, test = stack_train()
+    X, y = U.xy(train)
+    Xt, _ = U.xy(test)
+    oof = np.zeros(len(train))
+    t0 = time.perf_counter()
+    for tr, va in U.grouped_folds(train.customer, 5):
+        m, info = U.tabular_model()
+        oof[va] = m.fit(X.iloc[tr], y[tr]).predict_proba(X.iloc[va])[:, 1]
+    t1 = time.perf_counter()
+    m, info = U.tabular_model()
+    pt = m.fit(X, y).predict_proba(Xt)[:, 1]
+    t2 = time.perf_counter()
+    out = pd.concat([pd.DataFrame({"order": train.order, "set": "oof", "p": oof}),
+                     pd.DataFrame({"order": test.order, "set": "test", "p": pt})])
+    out["p"] = out.p.round(5)
+    out.to_csv(REF / "stack_pretrained.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    meta = {"model": info["model"], "live": info["live"], "n_train": len(train), "n_test": len(test),
+            "seconds_oof": t1 - t0, "seconds_refit": t2 - t1,
+            "note": "written by _tools/make_reference.py stack; the timings are from the machine that wrote it"}
+    (REF / "stack_pretrained.json").write_text(json.dumps(U._plain(meta), indent=1) + "\n", encoding="utf-8", newline="\n")
+    print("wrote stack_pretrained.csv.gz;", meta)
+
+
 if __name__ == "__main__":
-    what = sys.argv[1:] or ["forecasts", "curve"]
+    what = sys.argv[1:] or ["forecasts", "curve", "stack"]
     if "forecasts" in what:
         forecasts()
     if "curve" in what:
         curve()
+    if "stack" in what:
+        stack()

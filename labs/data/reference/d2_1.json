@@ -1,51 +1,41 @@
 {
- "answered_by": "stand-in (weekday profile with in-context holiday multipliers; not a pretrained model)",
+ "n_train": 16000,
+ "customers_train": 1200,
+ "orders_per_customer_median": 12.0,
+ "share_3_or_fewer": 0.04583,
+ "prior": 0.17331,
  "table": [
   {
-   "model": "LightGBM (tuned)",
-   "mase": 0.72184,
-   "sql": 0.4911,
-   "cover80": 0.81307
+   "version": "no customer column",
+   "cross-validated": 0.83915,
+   "later_known": 0.85322,
+   "new_cust": 0.77953,
+   "north": 0.7118
   },
   {
-   "model": "seasonal naive",
-   "mase": 1.14144,
-   "sql": 0.81145,
-   "cover80": 0.75157
+   "version": "naive rate",
+   "cross-validated": 0.96849,
+   "later_known": 0.89389,
+   "new_cust": 0.74598,
+   "north": 0.62701
   },
   {
-   "model": "smoothing",
-   "mase": 0.9735,
-   "sql": 0.67625,
-   "cover80": 0.70752
-  },
-  {
-   "model": "zero-shot",
-   "mase": 0.88274,
-   "sql": 0.60972,
-   "cover80": 0.73806
+   "version": "out-of-fold, shrunk",
+   "cross-validated": 0.93996,
+   "later_known": 0.93966,
+   "new_cust": 0.7668,
+   "north": 0.61202
   }
  ],
- "rel": [
-  {
-   "model": "LightGBM (tuned)",
-   "mase_vs_floor": 0.63239,
-   "sql_vs_floor": 0.60522
-  },
-  {
-   "model": "seasonal naive",
-   "mase_vs_floor": 1.0,
-   "sql_vs_floor": 1.0
-  },
-  {
-   "model": "smoothing",
-   "mase_vs_floor": 0.85287,
-   "sql_vs_floor": 0.83339
-  },
-  {
-   "model": "zero-shot",
-   "mase_vs_floor": 0.77335,
-   "sql_vs_floor": 0.7514
-  }
- ]
+ "routed": {
+  "later_known": 0.93966,
+  "new_cust": 0.77953,
+  "north": 0.7118
+ },
+ "late_rates": {
+  "train": 0.17331,
+  "later_known": 0.18516,
+  "new_cust": 0.19184,
+  "north": 0.43625
+ }
 }

@@ -1,11 +1,12 @@
 """Helpers shared by every lab of DS-404 Advanced Modelling for Structured Data.
 
-The case: Bustan Food Wholesale, a fictional food wholesaler (depots in Riyadh, Jeddah, Dammam and Buraidah,
-and a new northern region around Hail and Tabuk). All data is synthetic (prepare_data.py, seed 404).
+The case: Bustan Food Wholesale, a fictional food wholesaler (four depots in three established regions and a
+new northern region). All data is synthetic (prepare_data.py, seed 404).
 
     import bustan as U
     o = U.orders()                         # 80,000 orders: features, delivery hours, late
     X, y = U.xy(o)                         # the model features and the late flag
+    S = U.day2_split()                     # Day 2: training orders, later orders, new customers, the north
     Y = U.demand()                         # 400 daily series, one column each
     q, info = U.zero_shot(contexts, ...)   # a pretrained forecaster in Colab, the stand-in elsewhere
     U.check(cond, "what is true")          # a tick, or stops with what went wrong
@@ -300,6 +301,67 @@ def bootstrap_ci(d, n: int = 2000, level: float = 0.95, seed: int = SEED):
     rng = np.random.default_rng(seed)
     b = rng.choice(d, (n, len(d)), replace=True).mean(axis=1)
     return float(d.mean()), float(np.quantile(b, (1 - level) / 2)), float(np.quantile(b, (1 + level) / 2))
+
+
+# ------------------------------------------------------------------ Day 2: stronger table models
+def fast_lgbm(**params):
+    """A LightGBM classifier on one thread with column-wise histograms: the Day 2 labs use it because on busy
+    Windows laptops several threads were far slower, never faster."""
+    return lgbm(**{"n_jobs": 1, "force_col_wise": True, **params})
+
+
+def fast_lgbm_reg(**params):
+    """The regression twin of fast_lgbm (any LightGBM objective: regression, regression_l1, poisson, quantile...)."""
+    return lgbm_reg(**{"n_jobs": 1, "force_col_wise": True, **params})
+
+
+CUT = pd.Timestamp("2025-09-01")                # Day 2: models are trained on orders before this date
+HOURS_CAP = 48                                  # the delivery contract charges at most 48 late hours an order
+
+
+def hours_late(o: pd.DataFrame) -> pd.Series:
+    """Hours delivered after the promise, 0 when on time, capped at HOURS_CAP (the contract's penalty limit)."""
+    return np.minimum(np.maximum(o.delivery_hours - o.promised_hours, 0), HOURS_CAP).round(1)
+
+
+def day2_split(n_train: int | None = None, new_customers: int = 300) -> dict:
+    """Day 2's four sets of orders, from the established regions unless stated.
+
+    train        a sample of orders before CUT from the known customers (16,000; 8,000 in quick mode)
+    later_known  every order on or after CUT from those same customers: the model meets them again
+    new_cust     every order on or after CUT from 300 held-out customers the model never saw
+    north        every order of the new northern region: new customers in a new region
+    """
+    o = orders(OLD_REGIONS)
+    rng = np.random.default_rng(SEED)
+    held = set(rng.choice(np.sort(o.customer.unique()), new_customers, replace=False))
+    is_held = o.customer.isin(held)
+    n = n_train or pick(16000, 8000)
+    pool = o[~is_held & (o.date < CUT)]
+    return {"train": pool.sample(min(n, len(pool)), random_state=SEED).reset_index(drop=True),
+            "later_known": o[~is_held & (o.date >= CUT)].reset_index(drop=True),
+            "new_cust": o[is_held & (o.date >= CUT)].reset_index(drop=True),
+            "north": orders("northern")}
+
+
+def row_logloss(y, p) -> np.ndarray:
+    """Log loss of each row: what a stack is fitted on and what the customer bootstrap resamples."""
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
+    y = np.asarray(y, float)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def customer_bootstrap(d, customers, n: int = 2000, level: float = 0.95, seed: int = SEED):
+    """Mean of a per-order difference d and a percentile interval that resamples whole customers.
+
+    Orders of one customer are not independent (they share the customer's hidden habits), so the unit of the
+    bootstrap is the customer, not the order."""
+    g = pd.DataFrame({"c": np.asarray(customers), "d": np.asarray(d, float)}).groupby("c").d.agg(["sum", "size"])
+    s, k = g["sum"].to_numpy(), g["size"].to_numpy()
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(g), (n, len(g)))
+    b = s[idx].sum(axis=1) / k[idx].sum(axis=1)
+    return float(s.sum() / k.sum()), float(np.quantile(b, (1 - level) / 2)), float(np.quantile(b, (1 + level) / 2))
 
 
 # ------------------------------------------------------------------ series: states, scales, scores

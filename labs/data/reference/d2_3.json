@@ -1,43 +1,89 @@
 {
- "answered_by": "stand-in (weekday profile with in-context holiday multipliers; not a pretrained model)",
- "e364": 0.57442,
- "e357": 0.48658,
- "e354": 0.61454,
- "split": [
+ "n_train": 15000,
+ "n_test": 14289,
+ "on_time_share": 0.8224,
+ "mean": 2.7705,
+ "quantiles": {
+  "q50": 0.0,
+  "q80": 0.0,
+  "q90": 7.6,
+  "q99": 48.0
+ },
+ "sar_per_hour": 25,
+ "actual_penalty": 1049715.0,
+ "negative_share": {
+  "squared": 0.04255,
+  "absolute": 0.01561,
+  "poisson": 0.0,
+  "quantile 0.9": 0.00231
+ },
+ "scores": [
   {
-   "model": "LightGBM (tuned)",
-   "holiday_mase": 0.69295,
-   "ordinary_mase": 0.69769,
-   "holiday_sql": 0.47069,
-   "ordinary_sql": 0.47264
+   "model": "squared",
+   "RMSE (mean)": 7.64124,
+   "MAE (median)": 3.47515,
+   "Poisson deviance (mean)": 8.93949,
+   "pinball 0.9 (0.9 quantile)": 1.8016
   },
   {
-   "model": "smoothing",
-   "holiday_mase": 1.15445,
-   "ordinary_mase": 0.88278,
-   "holiday_sql": 0.80835,
-   "ordinary_sql": 0.60823
+   "model": "absolute",
+   "RMSE (mean)": 8.14344,
+   "MAE (median)": 2.63167,
+   "Poisson deviance (mean)": 42.28266,
+   "pinball 0.9 (0.9 quantile)": 2.12913
   },
   {
-   "model": "zero-shot",
-   "holiday_mase": 1.07169,
-   "ordinary_mase": 0.74988,
-   "holiday_sql": 0.74373,
-   "ordinary_sql": 0.51722
+   "model": "poisson",
+   "RMSE (mean)": 7.60634,
+   "MAE (median)": 3.4817,
+   "Poisson deviance (mean)": 8.30034,
+   "pinball 0.9 (0.9 quantile)": 1.82538
   },
   {
-   "model": "zero-shot + covariates",
-   "holiday_mase": 0.94627,
-   "ordinary_mase": 0.68699,
-   "holiday_sql": 0.66633,
-   "ordinary_sql": 0.48221
+   "model": "quantile 0.9",
+   "RMSE (mean)": 10.89758,
+   "MAE (median)": 5.8603,
+   "Poisson deviance (mean)": 12.32535,
+   "pinball 0.9 (0.9 quantile)": 1.45116
   }
  ],
- "ramadan_items_holiday_sql": {
-  "LightGBM (tuned)": 0.5648,
-  "smoothing": 1.05253,
-  "zero-shot": 0.99664,
-  "zero-shot + covariates": 0.72743
- },
- "gain": 0.10407
+ "use": [
+  {
+   "model": "squared",
+   "total, share of actual": 0.94553,
+   "training total, share of actual": 1.0,
+   "penalty forecast, SAR": 992536.02484,
+   "orders predicted on time (< 0.05 h)": 0.05711,
+   "orders within the prediction": 0.82056
+  },
+  {
+   "model": "absolute",
+   "total, share of actual": 0.30807,
+   "training total, share of actual": 0.32498,
+   "penalty forecast, SAR": 323389.04011,
+   "orders predicted on time (< 0.05 h)": 0.83911,
+   "orders within the prediction": 0.81545
+  },
+  {
+   "model": "poisson",
+   "total, share of actual": 0.92808,
+   "training total, share of actual": 1.0007,
+   "penalty forecast, SAR": 974222.10345,
+   "orders predicted on time (< 0.05 h)": 0.0,
+   "orders within the prediction": 0.85912
+  },
+  {
+   "model": "quantile 0.9",
+   "total, share of actual": 2.25827,
+   "training total, share of actual": 2.343,
+   "penalty forecast, SAR": 2370543.82762,
+   "orders predicted on time (< 0.05 h)": 0.11883,
+   "orders within the prediction": 0.90027
+  }
+ ],
+ "choice": {
+  "quarterly penalty budget (a total)": "poisson",
+  "delay quoted to a customer, beaten 9 times in 10": "quantile 0.9",
+  "the delay of a typical order, for a dashboard": "absolute"
+ }
 }

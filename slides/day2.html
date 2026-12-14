@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 moves from tables to series. Same question as yesterday, new data: does a zero-shot pretrained forecaster earn its place against benchmarks Bustan already runs? Open with the review checkpoint, then one recap slide of DS-304; do not reteach backtesting.</p></aside>
+  <aside class="notes"><p>Day 2 stays on Bustan's late deliveries and makes the fair baseline of Day 1 stronger. Four changes, each a place where a stronger model can fool the person who built it: a customer column that leaks its own label, shapes no planner would sign, a loss that estimates a different number from the one the decision needs, and a stack that pays less than it costs. Every change is scored in cross-validation, on customers the model never saw and on the new northern region. Forecasting belongs to DS-304; Day 3 uses supplied forecasts.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -9,397 +9,531 @@
   <div class="kicker">Review of Day 1</div>
   <h2>What would change the data scientist's verdict?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Yesterday the learning curves of the tuned baseline and the pretrained model overlapped at every size, with paired intervals around zero. Which new evidence would justify writing "the pretrained model wins below 1,000 orders"?</p>
+    <p class="lead">Yesterday the two learning curves overlapped at every size, with paired intervals around zero. Which new evidence would justify writing "the pretrained model wins below 1,000 orders"?</p>
     <div class="opts">
       <div class="opt" data-why="Counts someone else's datasets as Bustan's evidence: a benchmark sets a hypothesis, it does not settle it">A vendor table with 35 wins out of 36</div>
-      <div class="opt" data-why="Treats a higher mean as a win: without the interval the sign is not established">A higher mean AUC at 500 orders in one more run</div>
+      <div class="opt" data-why="Treats a higher mean as a win: without the interval the sign is not established">A higher mean area under the curve (AUC) at 500 orders in one more run</div>
       <div class="opt" data-ok>More repeats at 500 and 1,000 orders whose paired interval stays above zero</div>
       <div class="opt" data-why="Changes the question: random folds flatter both models and say nothing about new customers">Rerunning the curves with random K-fold instead of held-out customers</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A win at a size needs the interval of the paired difference to leave zero on Bustan's own data, with the same held-out customers.</div>
+    <div class="callout tip why"><b>Why.</b> A win at a size needs the paired interval to leave zero on Bustan's own held-out customers.</div>
   </div>
   <aside class="notes"><p>Answer: C. Two minutes at most. If the room hesitates between B and C, show the 500-order row of yesterday's table again: a mean of +0.011 with an interval from -0.031 to +0.052.</p></aside>
 </section>
 
-<section class="slide" data-label="Recap DS-304" id="recap-backtest" data-lo="LO2">
-  <div class="kicker">Recap from DS-304, not retaught</div>
-  <h2>A forecaster counts only if it beats the floor in a rolling-origin backtest</h2>
-  <div class="flow">
-    <div class="step c-navy"><b>Origin</b>cut the history at a date</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Forecast</b>28 days ahead from what was known</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Score</b>against what happened</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Roll</b>to the next origin</div>
+<section class="slide" data-label="Today" id="four-ways-to-fool" data-lo="LO2 LO3">
+  <div class="kicker">Today's question</div>
+  <h2>Can the fair baseline get stronger without fooling us?</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal flat"><h4>Many categories</h4><p class="small mb0">A customer column that quietly contains each row's own label.</p></div>
+    <div class="card c-cyan flat"><h4>Constraints</h4><p class="small mb0">Shapes no planner would sign, such as risk that falls with distance.</p></div>
+    <div class="card c-coral flat"><h4>The loss</h4><p class="small mb0">A model that estimates the median when the budget needs the mean.</p></div>
+    <div class="card c-purple flat"><h4>Stacking</h4><p class="small mb0">A gain smaller than its interval, bought with four models.</p></div>
   </div>
-  <div class="callout note small mt">DS-304 built the floor, the smoothing and ARIMA models, Hijri regressors and the simple average. Today they are <b>supplied</b>: six origins, 400 series, three benchmarks.</div>
-  <aside class="notes"><p>Point participants who did not take DS-304 to its Day 1 sessions on the benchmark floor and rolling origins. The supplied backtests (labs/data/reference/benchmarks.npz) were written by labs/_tools/make_reference.py: a weekly seasonal naive, exponential smoothing on a weekday-adjusted series, and one global LightGBM with quantile objectives, tuned on the months before the first origin.</p></aside>
+  <div class="callout tip small mt"><b>One rule all day.</b> Score every change three ways: cross-validation, customers the model never saw, and the new northern region.</div>
+  <aside class="notes"><p>All four labs use the same orders file as Day 1, plus one supplied file in Lab 2.4: no download, laptop CPU. The held-out customers are the same 300 customers (14,289 orders) as Day 1's held-out set, so numbers can be compared across days. LightGBM runs on one thread with column-wise histograms in today's labs (U.fast_lgbm): on busy laptops several threads were far slower, never faster. AUC today means the area under the receiver operating characteristic curve, as on Day 1.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
-<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-label="Session 1"></section>
 
-<section class="slide" data-label="Zero-shot" id="zero-shot-is-one-more-method" data-lo="LO2">
-  <div class="kicker">What changes with a pretrained forecaster</div>
-  <h2>A zero-shot forecaster needs no training on your series, but it is scored like any other method</h2>
+<section class="slide" data-label="1,500 customers" id="many-customers" data-lo="LO2">
+  <div class="kicker">The strongest column nobody wrote down</div>
+  <h2>One-hot encoding adds 1,500 columns; a target statistic adds one</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Input</b>: each series' history up to the origin. No product, no depot, no features unless you pass covariates.</li>
-      <li><b>Output</b>: quantiles for the next 28 days.</li>
-      <li><b>No fit</b> on Bustan's data, so no tuning budget, and nothing to retrain each month.</li>
-      <li><b>Same windows</b> as the benchmarks, or the comparison means nothing.</li>
+      <li>Customers have habits no column records: receiving hours, a narrow street, a slow gate.</li>
+      <li>Each customer's own <b>late rate</b> sums those habits up in one number.</li>
+      <li>A summary of the label by category is a <b>target statistic</b>, or target encoding.</li>
+      <li>Recall AE-201: one-hot and ordinal encoding. Here the category has 1,500 levels.</li>
     </ul>
-    <div class="card c-teal"><h4>Chronos-2</h4><p class="small mb0">A pretrained model for univariate, multivariate and covariate-informed forecasting, trained on synthetic data. Weights under Apache-2.0.</p></div>
+    <table class="t small">
+      <tr><th>Lab 2.1 set</th><th>Orders</th><th>Late</th></tr>
+      <tr><td>Training, before 1 Sep 2025, 1,200 customers</td><td>16,000</td><td>17.3%</td></tr>
+      <tr><td>Later orders, same customers</td><td>15,576</td><td>18.5%</td></tr>
+      <tr><td>New customers (299)</td><td>3,873</td><td>19.2%</td></tr>
+      <tr><td>New northern region (250)</td><td>8,000</td><td>43.6%</td></tr>
+    </table>
   </div>
-  <aside class="notes"><p>Chronos-2's paper describes zero-shot forecasting with covariates and in-context learning across a group of series; its pretraining uses synthetic datasets. TimesFM 2.5 is the other example in the tool slot; its weights on Hugging Face are also under Apache-2.0 (checked November 2026; the catalog's note of non-commercial weights for TimesFM did not match the model page). Sources: Ansari et al., Chronos-2 (arXiv 2510.15821); Hugging Face model pages amazon/chronos-2 and google/timesfm-2.5-200m-pytorch.</p></aside>
+  <aside class="notes"><p>Recall only; AE-201 owns encoding basics. The idea of encoding a high-cardinality category by a smoothed mean of the target is old: Micci-Barreca (2001) gives the shrinkage formula used today. In the training set the median customer has 12 orders and 5% of customers have 3 or fewer. In the data generator every customer has a hidden effect on delay (labs/prepare_data.py), so the customer column really is informative for known customers.</p></aside>
 </section>
 
-<section class="slide" data-label="Scaled scores" id="scaled-scores" data-lo="LO2">
-  <div class="kicker">Two numbers per series and origin</div>
-  <h2>Divide every error by the series' own scale, or the staples decide alone</h2>
-  <table class="t small">
-    <tr><th>Score</th><th>What it measures</th><th>Read</th></tr>
-    <tr><td><b>MASE</b></td><td>mean absolute error of the median, divided by the in-sample error of last week's copy</td><td>below 1 beats the naive in-sample</td></tr>
-    <tr><td><b>Scaled quantile loss</b></td><td>pinball loss over the 0.1, 0.5 and 0.9 quantiles, same scale</td><td>rewards sharp bands that still hold</td></tr>
-    <tr><td><b>80% coverage</b></td><td>share of days inside the 0.1 to 0.9 band</td><td>should be near 80%</td></tr>
-  </table>
-  <aside class="notes"><p>The scaled quantile loss here is twice the mean pinball loss over the three quantiles, divided by the MASE scale, so that its median part alone equals MASE. Scaled errors follow Hyndman and Athanasopoulos. A dairy line sells hundreds of cases a day and a specialty import two: unscaled, the dairy line is the whole average. Sources: Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd edition, chapter 5 (otexts.com/fpp3/accuracy.html).</p></aside>
-</section>
-
-<section class="slide" data-label="Pinball" id="pinball-loss" data-lo="LO2 LO4">
-  <div class="kicker">The loss behind every quantile</div>
-  <h2>The pinball loss charges a quantile forecast unequally for being low and being high</h2>
+<section class="slide" data-label="Own label" id="own-label-inside" data-lo="LO2">
+  <div class="kicker">The leak</div>
+  <h2>Computed on all rows, each customer's rate contains the row's own label</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="bustan.pinball"><code class="language-python">def pinball(y, q, tau):
-    d = y - q
-    return np.maximum(tau * d, (tau - 1) * d)
-
-# tau = 0.9: a forecast 10 below costs 9,
-# a forecast 10 above costs 1</code></pre>
-    <div class="card c-coral"><h4>Tomorrow's decision</h4><p class="small mb0">The same asymmetry is the newsvendor's: when a shortage costs nine times a leftover, order the 0.9 quantile. Day 3 starts here.</p></div>
+    <table class="t small">
+      <tr><th>Customer</th><th>Orders</th><th>Late</th><th>Naive rate</th></tr>
+      <tr><td>C-0412</td><td>1</td><td>1</td><td>1.000</td></tr>
+      <tr><td>C-0977</td><td>4</td><td>2</td><td>0.500</td></tr>
+      <tr><td>C-1203</td><td>40</td><td>6</td><td>0.150</td></tr>
+    </table>
+    <ul class="bullets">
+      <li>Customer C-0412's one row carries its answer in a column.</li>
+      <li>The fewer the orders, the more the rate is the label itself.</li>
+      <li>The folds are cut after the rates, so cross-validation cannot see the leak.</li>
+    </ul>
   </div>
-  <aside class="notes"><p>This is pre-work material; check that it landed. Ask: which quantile minimises the expected pinball loss with tau 0.9? The 0.9 quantile of the demand distribution. That one fact connects today's scores to tomorrow's orders.</p></aside>
+  <div class="callout warn small mt"><b>Same leak, other names.</b> Supplier, product, postcode, store, doctor: any category with many levels.</div>
+  <aside class="notes"><p>The customer codes on this slide are illustrative labels, not rows from the file. Ask: what would the model learn from C-0412's row? That a rate of 1.0 means late. It is right on that row in every fold, because the rate was computed before the folds existed. CatBoost's authors call this target leakage and build ordered target statistics to avoid it (Prokhorenkova and others).</p></aside>
 </section>
 
-<section class="slide" data-label="Lab 2.1 result" id="zero-shot-beats-floor" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.1, the course run (stand-in), four origins, 1,504 series-origins</div>
-  <h2>The zero-shot forecaster beats the floor and smoothing, not the tuned LightGBM</h2>
-  <table class="t small">
-    <tr><th>Method</th><th>MASE</th><th>Scaled quantile loss</th><th>Loss against the floor</th><th>80% coverage</th></tr>
-    <tr><td>Seasonal naive (floor)</td><td>1.141</td><td>0.811</td><td>1.000</td><td>75%</td></tr>
-    <tr><td>Smoothing</td><td>0.973</td><td>0.676</td><td>0.833</td><td>71%</td></tr>
-    <tr><td>Zero-shot (stand-in)</td><td>0.883</td><td>0.610</td><td>0.751</td><td>74%</td></tr>
-    <tr><td>LightGBM, tuned</td><td>0.722</td><td>0.491</td><td>0.605</td><td>81%</td></tr>
-  </table>
-  <aside class="notes"><p>From data/reference/d2_1.json. Products not launched at an origin are left out, which is why it is 1,504 and not 1,600. Say plainly that the zero-shot row is the stand-in's; Colab participants run Chronos-2 and should read their own row aloud. The LightGBM was tuned on Bustan's own history with holiday features: it had information the zero-shot model did not get. Three of four methods have bands that hold less than 80% of the time: remember that on Day 3.</p></aside>
-</section>
-
-<section class="slide" data-label="Same windows" id="same-windows" data-lo="LO2">
-  <div class="kicker">What makes the comparison fair</div>
-  <h2>Same origins, same horizon, same series, same scale</h2>
-  <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>Fair</h4><p class="small mb0">The zero-shot model is run at the four origins of the supplied backtests and scored with the same function.</p></div>
-    <div class="card c-coral flat"><h4>Unfair</h4><p class="small mb0">A vendor's accuracy on its benchmark, set beside Bustan's backtest. Different series, different windows, different scale.</p></div>
+<section class="slide" data-label="The promise" id="naive-promise" data-lo="LO2">
+  <div class="kicker">Lab 2.1, the course run</div>
+  <h2>The naive rate promised an AUC of 0.968 and delivered 0.894 next quarter</h2>
+  <div class="bars mt">
+    <div class="row"><span>Naive rate, cross-validated</span><div class="bar" style="--w:97%;--c:var(--coral)"></div><span class="val">0.968</span></div>
+    <div class="row"><span>Naive rate, later orders</span><div class="bar" style="--w:89%;--c:var(--coral)"></div><span class="val">0.894</span></div>
+    <div class="row"><span>No customer column, later orders</span><div class="bar" style="--w:85%"></div><span class="val">0.853</span></div>
   </div>
-  <div class="callout warn small mt"><b>Check it in code.</b> Lab 2.1 asserts that your scores match the helper's before printing a table.</div>
-  <aside class="notes"><p>The commonest mistake in this lab is an off-by-one origin: forecasting from the day after the origin, which leaks one day. The check in the lab catches it because the scores no longer match the helper's.</p></aside>
+  <p class="small mt">Five random folds of 16,000 training orders. Later orders: 15,576 orders of the same customers after 1 September 2025.</p>
+  <aside class="notes"><p>From data/reference/d2_1.json. Random folds are the right scheme for this question, "a known customer orders again", because the deployment meets the same customers. The naive column still helps on later orders (0.894 against 0.853), which is why the leak survives in practice: the model looks good and is good, only less good than promised. The promise is what goes into the memo.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-1" data-lo="LO2">
-  <div class="kicker">Checkpoint</div>
-  <h2>Is the zero-shot forecaster useful here?</h2>
-  <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The zero-shot forecaster scores 0.75 of the floor's quantile loss; the tuned LightGBM scores 0.61. The head of supply planning asks whether the pretrained model is worth keeping. What is the best answer today?</p>
-    <div class="opts">
-      <div class="opt" data-ok>Not as a replacement; test where it wins and what it adds to an ensemble first</div>
-      <div class="opt" data-why="Equates second place with no value: a model can still win in a group or help an ensemble">No: it loses to LightGBM, so it has no use</div>
-      <div class="opt" data-why="Ignores the measured gap because the model needs no training: cheap to run is not the same as good enough">Yes: it needs no training, so it should replace LightGBM</div>
-      <div class="opt" data-why="Moves the goalposts: the floor is the minimum, not the target">Yes: it beats the floor, which is all a forecaster must do</div>
+<section class="slide" data-label="Two repairs" id="shrink-and-fold" data-lo="LO2">
+  <div class="kicker">Two repairs, used together</div>
+  <h2>Shrink thin customers toward the overall rate, and never let a row see its own label</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.1"><code class="language-python"># shrinkage: m = 20 is a weight in orders
+rate = (late + m * prior) / (orders + m)
+
+# out of fold: five folds of the training rows
+for fit_rows, own_rows in folds:
+    r = rates(train[fit_rows])
+    col[own_rows] = r[customer[own_rows]]
+
+# new rows: rates from all training rows
+# a customer never seen: the prior</code></pre>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>One order, late</h4><p class="small mb0">(1 + 20 × 0.173) / (1 + 20) = 0.212, not 1.000.</p></div>
+      <div class="card c-cyan flat"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / (40 + 20) = 0.158, close to its own 0.150.</p></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The average hides groups (Session 2) and a weaker model can still lower an ensemble's loss (Session 4). Both are measured today.</div>
   </div>
-  <aside class="notes"><p>Answer: A. If the room picks C, ask what the tuned LightGBM costs to retrain monthly against what the forecast error costs Bustan: that comparison is Day 3's.</p></aside>
+  <aside class="notes"><p>The prior is the training late rate, 0.173. Shrinkage alone does not remove the leak: a shrunk rate still contains the row's label. Out of fold alone leaves thin customers noisy. Together, a row's column is computed without its label and thin customers stay near the prior. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
+</section>
+
+<section class="slide" data-label="Lab 2.1 table" id="encoding-three-sets" data-lo="LO2" data-minutes="3">
+  <div class="kicker">Lab 2.1, the course run, AUC on each set</div>
+  <h2>Out of fold, the promise held for known customers; no version helped new ones</h2>
+  <table class="t small">
+    <tr><th>Version</th><th>Cross-validated</th><th>Later orders, known customers</th><th>New customers</th><th>Northern region</th></tr>
+    <tr><td>No customer column</td><td>0.839</td><td>0.853</td><td><b>0.780</b></td><td><b>0.712</b></td></tr>
+    <tr><td>Naive rate</td><td>0.968</td><td>0.894</td><td>0.746</td><td>0.627</td></tr>
+    <tr><td>Out of fold, shrunk</td><td>0.940</td><td><b>0.940</b></td><td>0.767</td><td>0.612</td></tr>
+  </table>
+  <p class="small mt-s">Read across a row: the cross-validated column is a promise; the next column is what it delivered.</p>
+  <aside class="notes"><p>From data/reference/d2_1.json. The out-of-fold model's promise (0.940) matched its delivery (0.940) to three decimals; the naive model overstated by 0.074. On new customers and in the north both encoded models fall below the model without the column. The north is worse still, because a northern customer's rate is the prior and the region's late rate is 43.6%, not 17.3%.</p></aside>
+</section>
+
+<section class="slide" data-label="Route" id="route-new-customers" data-lo="LO2">
+  <div class="kicker">Why new customers lose, and what to do</div>
+  <h2>A new customer's rate is the prior, so route new customers to the model without it</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>For a new customer the column says only "average customer".</li>
+      <li>The encoded model still splits on it first, and has learned less from the other columns.</li>
+      <li><b>Route:</b> customers with training orders go to the encoded model; everyone else to the plain one.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Routed</th><th>AUC</th></tr>
+      <tr><td>Later orders, known customers</td><td>0.940</td></tr>
+      <tr><td>New customers</td><td>0.780</td></tr>
+      <tr><td>Northern region</td><td>0.712</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>From data/reference/d2_1.json. Every known customer had at least one training order, so 100% of later orders went to the encoded model; raising the bar to five orders sent 4% of them to the plain model and cost 0.001. Two models cost more to run and to monitor; the adoption memo states that cost. A single model with a "known customer" flag is the alternative participants often propose: it works only if the training data contains unseen customers too, which out-of-fold rates do not create.</p></aside>
+</section>
+
+<section class="slide" data-label="Libraries" id="encoders-in-libraries" data-lo="LO2">
+  <div class="kicker">The same repair in common libraries</div>
+  <h2>Libraries cross-fit for you, if you call the right method</h2>
+  <table class="t small">
+    <tr><th>Tool</th><th>What it does</th><th>The trap</th></tr>
+    <tr><td>scikit-learn <code>TargetEncoder</code></td><td><code>fit_transform</code> cross-fits the training rows and shrinks toward the mean</td><td><code>fit</code> then <code>transform</code> on the same rows leaks again</td></tr>
+    <tr><td>LightGBM categorical columns</td><td>orders categories by gradient statistics at each split</td><td>can memorise 1,500 levels; raise <code>cat_smooth</code></td></tr>
+    <tr><td>CatBoost ordered statistics</td><td>each row uses only rows before it in a random order</td><td>slower, and still the prior for new customers</td></tr>
+  </table>
+  <aside class="notes"><p>scikit-learn documents that fit(X, y).transform(X) does not equal fit_transform(X, y) because fit_transform uses an internal cross fitting scheme; its smoothing defaults to an empirical Bayes estimate ("auto"). LightGBM's categorical handling and its cat_smooth, cat_l2, min_data_per_group and max_cat_threshold parameters are on its parameters page. No method makes a customer the model never saw informative. Sources: scikit-learn user guide, target encoder; LightGBM parameters; Prokhorenkova and others, CatBoost (arXiv 1706.09516).</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO2" data-label="Checkpoint 1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Where did the extra AUC come from?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">An analyst encodes 900 suppliers by each supplier's mean target on all training rows, then cross-validates with five folds: AUC 0.95. Next month, on the same suppliers, the model scores 0.86. What went wrong first?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Each row's own label was inside its supplier's mean before the folds were cut</div>
+      <div class="opt" data-why="Thinks more folds remove the leak: the means were computed on all rows before any fold existed">Five folds were too few; ten folds would have given an honest estimate</div>
+      <div class="opt" data-why="Treats one-hot as the only safe choice: an out-of-fold mean is safe too, with one column">The supplier column should have been one-hot encoded instead</div>
+      <div class="opt" data-why="Blames shift first: the gap appears on the same suppliers, which the leak explains without any shift">The suppliers' behaviour shifted between the two months</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A target statistic computed on all rows gives every validation row its own answer; compute it out of fold.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. If the room picks D, ask what the out-of-fold version would have promised: if it also says 0.86, there was no shift to explain.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>Colab: the first cell installs chronos-forecasting; Chronos-2 downloads into the runtime on first use. On a CPU runtime 400 series at four origins take a few minutes: quick mode (BUSTAN_QUICK=1) uses 100 series. Locally the stand-in answers in seconds. The last given cell splits the quantile loss by depot: a method that is good on average can still serve one depot worse. If the forecasting cell fails, the safety net loads the supplied zero-shot file and says so.</p></aside>
+  <aside class="notes"><p>About three minutes of compute in quick mode on a laptop, four in full mode. The slow cell is the cross-validation of three versions. A common slip: computing the validation rows' rates out of fold too; they must come from all training rows of that fold. The check on the toy customer catches a wrong shrinkage formula. Early finishers vary m (stretch) and read scikit-learn's TargetEncoder note.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="Averages hide" id="averages-hide-groups" data-lo="LO2">
-  <div class="kicker">Why one number is not enough</div>
-  <h2>An average over 400 series hides the groups where a method fails</h2>
-  <div class="cols cols-4 gap-s">
-    <div class="card c-teal flat"><h4>Regular</h4><p class="small mb0">160 series: staples and dairy, sold most days.</p></div>
-    <div class="card c-cyan flat"><h4>Intermittent</h4><p class="small mb0">100 series: specialty imports and catering items, many zero days.</p></div>
-    <div class="card c-coral flat"><h4>Ramadan items</h4><p class="small mb0">80 series: dates and juices, from the product master.</p></div>
-    <div class="card c-purple flat"><h4>Short</h4><p class="small mb0">60 series: products launched in the last six months.</p></div>
-  </div>
-  <aside class="notes"><p>Counts from Lab 2.2's course run, classified at the first origin. Ask the room which group they expect a pretrained model to handle worst, and write the guesses down. The lab checks them.</p></aside>
+<section class="slide" data-label="Directions" id="directions-planners-know" data-lo="LO2">
+  <div class="kicker">What the business already knows</div>
+  <h2>Planners know some directions for certain; a boosted model has to guess them</h2>
+  <table class="t small">
+    <tr><th>Column</th><th>Late risk as it grows</th><th>The planner's reason</th></tr>
+    <tr><td>Distance, km</td><td>rises</td><td>a longer trip has more to go wrong</td></tr>
+    <tr><td>Truck utilisation</td><td>rises</td><td>a fuller truck makes more stops first</td></tr>
+    <tr><td>Chilled share</td><td>rises</td><td>reefer slots and temperature checks</td></tr>
+    <tr><td>Driver tenure, months</td><td>falls</td><td>experience with routes and receivers</td></tr>
+    <tr><td>Promised hours</td><td>unknown</td><td>more time, but given to harder orders</td></tr>
+  </table>
+  <aside class="notes"><p>Ask the room to argue the last row. A longer promise gives the order more time, but planners give longer promises to large, chilled or far orders. When the business cannot state the sign, the column stays free. A constraint is a business claim written into the model: the memo should list each one and who signed it.</p></aside>
 </section>
 
-<section class="slide" data-label="Classify" id="classify-from-history" data-lo="LO2">
-  <div class="kicker">Classifying from the series itself</div>
-  <h2>Two numbers describe a demand pattern: how often it sells, and how much the sizes vary</h2>
+<section class="slide" data-label="Reversals" id="safer-when-farther" data-lo="LO2" data-minutes="3">
+  <div class="kicker">Lab 2.2, the course run, 12,000 orders</div>
+  <h2>Unconstrained, 30% of orders look safer 10 km farther away</h2>
+  <table class="t small">
+    <tr><th>Distance, km</th><th>5</th><th>10</th><th>20</th><th>40</th><th>60</th><th>80</th><th>120</th></tr>
+    <tr><td>Unconstrained</td><td>0.188</td><td>0.137</td><td>0.156</td><td>0.340</td><td>0.436</td><td>0.367</td><td>0.402</td></tr>
+    <tr><td>Monotone</td><td>0.119</td><td>0.143</td><td>0.206</td><td>0.304</td><td>0.374</td><td>0.402</td><td>0.447</td></tr>
+  </table>
+  <p class="small mt-s">Average predicted late risk when 1,000 orders are all moved to each distance. With the constraint, no order looks safer farther away.</p>
+  <aside class="notes"><p>From data/reference/d2_2.json; the table is a partial dependence curve. The reversal share counts orders whose own prediction falls when 10 km is added: 30% unconstrained, 0% monotone. Point at 5 km against 10 km and 60 km against 80 km: no planner would sign either dip.</p></aside>
+</section>
+
+<section class="slide" data-label="Why dips" id="bumps-are-customers" data-lo="LO2">
+  <div class="kicker">Where the dips come from</div>
+  <h2>The dips follow customers, not roads</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>ADI</b>: average days between non-zero days over the last year.</li>
-      <li><b>CV squared</b>: variability of the non-zero sizes.</li>
-      <li>In the lab: <b>short</b> under 180 days of history; <b>intermittent</b> when ADI is 1.32 or more; the rest regular.</li>
+      <li>A customer's distance never changes, so a bump at 60 km may be one customer's habits.</li>
+      <li>Grouped folds hold that customer out, so the bump cannot help there.</li>
+      <li>Beyond 66 km, the 99th percentile in training, rows are thin.</li>
     </ul>
-    <div class="card c-coral"><h4>A class has a date</h4><p class="small mb0">A product launched in December is short in October and regular by May. Classify at the origin you forecast from.</p></div>
+    <div class="stat"><div class="big">30%</div><div class="lbl">of northern orders are farther than 66 km</div></div>
   </div>
-  <aside class="notes"><p>The lab's classes match the generator's answer key exactly for this data (the crosstab in Lab 2.2), which is a check of the code, not a property of real data: real catalogues blur the lines. Ramadan items are known from the product master, not inferred: use what the business already knows.</p></aside>
+  <aside class="notes"><p>The 99th percentile of distance in the established regions is 66.3 km, and 30.3% of northern orders lie beyond it (data/reference/d2_2.json). The model will be asked most about exactly the distances it saw least. A constraint is cheap insurance there.</p></aside>
 </section>
 
-<section class="slide" data-label="By group" id="scores-by-group" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.2, the course run (stand-in), scaled quantile loss</div>
-  <h2>The tuned LightGBM wins every group; the zero-shot gap is smallest on intermittent items</h2>
-  <table class="t small">
-    <tr><th>Group</th><th>Seasonal naive</th><th>Smoothing</th><th>Zero-shot</th><th>LightGBM</th><th>Zero-shot gap</th></tr>
-    <tr><td>Intermittent</td><td>0.792</td><td>0.662</td><td>0.501</td><td>0.469</td><td>+0.032</td></tr>
-    <tr><td>Regular</td><td>0.715</td><td>0.559</td><td>0.551</td><td>0.440</td><td>+0.112</td></tr>
-    <tr><td>Short</td><td>0.958</td><td>0.848</td><td>0.839</td><td>0.653</td><td>+0.186</td></tr>
-    <tr><td>Ramadan items</td><td>0.962</td><td>0.851</td><td>0.760</td><td>0.549</td><td>+0.211</td></tr>
-  </table>
-  <p class="small mt-s">The gap is the paired difference, zero-shot minus LightGBM; every interval excludes zero. Against smoothing, the zero-shot model ties on short series.</p>
-  <aside class="notes"><p>From data/reference/d2_2.json. The intermittent group is the textbook place where zero-shot models are said to struggle; with the stand-in, that is where the gap is smallest. Two stories explain the large gaps: Ramadan items need the calendar (Session 3), and short series need what LightGBM borrows across series. Ask: what would you expect from Chronos-2, which can learn across a group of series in context?</p></aside>
-</section>
-
-<section class="slide" data-label="Short series" id="short-series-borrow" data-lo="LO2">
-  <div class="kicker">Recap from DS-304, applied</div>
-  <h2>A short series borrows strength from other series, or it has nothing to learn from</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Global model</h4><p class="small mb0">The LightGBM learns from all 400 series at once, so a new product starts with its category's pattern.</p></div>
-    <div class="card c-cyan flat"><h4>Zero-shot, one series</h4><p class="small mb0">Sees only the product's own few weeks; the stand-in falls back to its last eight weeks.</p></div>
-    <div class="card c-coral flat"><h4>In context, many series</h4><p class="small mb0">Models that read a group of related series together can borrow without training.</p></div>
+<section class="slide" data-label="How" id="monotone-in-lightgbm" data-lo="LO2">
+  <div class="kicker">The constraint in code</div>
+  <h2>One number per column: +1 may only rise, -1 may only fall, 0 is free</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.2"><code class="language-python">DIRECTIONS = {"distance_km": 1, "truck_util": 1,
+              "lines": 1, "chilled_share": 1,
+              "driver_tenure_m": -1}
+mono = [DIRECTIONS.get(c, 0) for c in X.columns]
+model = U.fast_lgbm(
+    monotone_constraints=mono,
+    monotone_constraints_method="advanced")</code></pre>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>The guarantee</h4><p class="small mb0">For every order, raising distance with all else fixed never lowers the prediction.</p></div>
+      <div class="card c-cyan flat"><h4>The method</h4><p class="small mb0">"advanced" constrains the trees least, at some fitting time.</p></div>
+    </div>
   </div>
-  <aside class="notes"><p>DS-304 Day 4 Session 2 covered new and short series; this slide is a pointer, not a lesson. Chronos-2's group attention shares information across series in a group: that is a claim to test in the capstone, not to assume. Sources: Chronos-2 (arXiv 2510.15821).</p></aside>
+  <aside class="notes"><p>LightGBM documents three methods: basic, intermediate and advanced, each less constraining and slower than the one before. The guarantee holds for every row, not only on average, which is what the reversal count checks. scikit-learn's histogram gradient boosting models take the same idea through their monotonic_cst parameter. Source: LightGBM parameters page.</p></aside>
 </section>
 
-<section class="slide" data-label="Routing" id="routing-rule" data-lo="LO2 LO3">
-  <div class="kicker">From a group table to a rule</div>
-  <h2>Choose the method per group on earlier windows, then score it on later ones</h2>
+<section class="slide" data-label="The cost" id="constraint-cost" data-lo="LO2" data-minutes="3">
+  <div class="kicker">Lab 2.2, the course run, five folds grouped by customer, then the north</div>
+  <h2>The constraint cost nothing: it won on grouped folds and on the north</h2>
   <table class="t small">
-    <tr><th>Group</th><th>Chosen on 2025-10-05 and 2025-11-16</th><th>Why</th></tr>
-    <tr><td>Regular, intermittent, Ramadan items</td><td>LightGBM, tuned</td><td>lowest loss on the earlier windows</td></tr>
-    <tr><td>Short</td><td>zero-shot</td><td>no short series existed then: a method that needs no history</td></tr>
+    <tr><th>Model</th><th>Grouped AUC</th><th>Grouped log loss</th><th>North AUC</th><th>North log loss</th></tr>
+    <tr><td>Unconstrained</td><td>0.769</td><td>0.389</td><td>0.745</td><td>0.613</td></tr>
+    <tr><td>Monotone</td><td><b>0.781</b></td><td>0.379</td><td>0.747</td><td><b>0.605</b></td></tr>
+    <tr><td>Monotone and interaction groups</td><td>0.779</td><td><b>0.376</b></td><td><b>0.751</b></td><td>0.609</td></tr>
   </table>
-  <div class="callout warn small mt"><b>A rule picked on the scored windows scores itself.</b> It will look better than it will be next quarter.</div>
-  <aside class="notes"><p>From Lab 2.2's course run. The default for the short group is a design choice the lab states: with no evidence, take the method that needs no training on the product. The stretch scores the routed forecast as a fifth method. Routing is the simplest ensemble; Session 4 learns weights instead.</p></aside>
+  <p class="small mt-s">A constraint can win because it forbids shapes that fit only the training customers.</p>
+  <aside class="notes"><p>From data/reference/d2_2.json. Do not promise that constraints always win: on another dataset the grouped score may drop a little. The decision rule is to keep a defensible constraint when its cost on grouped folds is within the fold-to-fold noise. Here there was no cost to weigh.</p></aside>
+</section>
+
+<section class="slide" data-label="Not slope" id="direction-not-slope" data-lo="LO2 LO5">
+  <div class="kicker">What a constraint cannot do</div>
+  <h2>A constraint fixes the direction, not the slope beyond the data</h2>
+  <div class="bars mt">
+    <div class="row"><span>Observed, far northern orders</span><div class="bar" style="--w:65%;--c:var(--coral)"></div><span class="val">64.7%</span></div>
+    <div class="row"><span>Monotone model</span><div class="bar" style="--w:55%"></div><span class="val">54.5%</span></div>
+    <div class="row"><span>Unconstrained model</span><div class="bar" style="--w:52%;--c:var(--cyan)"></div><span class="val">51.8%</span></div>
+  </div>
+  <p class="small mt">Mean late rate of northern orders beyond 66 km, observed and predicted. Past the last training distance every tree is flat.</p>
+  <aside class="notes"><p>From data/reference/d2_2.json. Both models under-predict the far north by about ten points. The constraint stops the risk from falling; it cannot make it rise faster than the training regions taught. In the north each kilometre costs more: that is the concept shift of Day 4, and only northern labels can teach it.</p></aside>
+</section>
+
+<section class="slide" data-label="Interactions" id="interaction-groups" data-lo="LO2">
+  <div class="kicker">The second kind of constraint</div>
+  <h2>Interaction groups decide which columns may meet inside one tree</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.2"><code class="language-python">GROUPS = [
+  ["distance_km", "chilled_share",       # route
+   "driver_tenure_m", "truck_util"],
+  ["segment", "ramadan", "pre_eid",      # customer,
+   "dow", "lines", "promised_hours"],    # calendar
+  ["cases", "weight_kg", "lines",        # load
+   "truck_util", "chilled_share"]]</code></pre>
+    <ul class="bullets">
+      <li>Columns in different groups never share a tree.</li>
+      <li>Each tree reads as a story about one group.</li>
+      <li>Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>LightGBM takes interaction_constraints as lists of column indices; a column may appear in several groups. On the far northern orders the AUC with interaction groups was 0.671 against 0.676 monotone only. The rule written in the lab: keep the monotone constraints; add interaction groups only if they win on grouped folds and on the north.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>What do you do with this group?</h2>
+  <h2>Keep the constraint?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">For 60 short series the zero-shot forecaster and smoothing differ by -0.009 in scaled quantile loss, with a 95% interval from -0.064 to +0.050. Both trail LightGBM by about 0.19. What do you recommend for new products?</p>
+    <p class="lead">A credit team forces risk to fall as "months since the last missed payment" grows. Grouped AUC moves from 0.812 to 0.809; the fold-to-fold spread is 0.010. What should they do?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads a negative mean as a win: the interval crosses zero">Switch new products to the zero-shot model, which scored lower</div>
-      <div class="opt" data-why="Reads a tie as proof of equality and chooses on habit: the evidence says nothing about which is better">Keep smoothing because the two are proven equal</div>
-      <div class="opt" data-why="Drops the evidence for a guess: the group is measured, and LightGBM wins it clearly">Treat short series as unforecastable and order by hand</div>
-      <div class="opt" data-ok>Use the tuned LightGBM, which wins the group, and retest the pretrained model later</div>
+      <div class="opt" data-why="Treats a drop inside the noise as proof">Drop the constraint, because any loss of AUC shows the direction is wrong</div>
+      <div class="opt" data-ok>Keep it: the direction is defensible and the cost is inside the noise</div>
+      <div class="opt" data-why="Throws away a strong signal to avoid choosing a shape for it">Remove the column, so that no constraint is needed</div>
+      <div class="opt" data-why="Forces signs nobody can defend; an unknown direction is often wrong">Constrain every column, so that the whole model is monotone</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The only difference that leaves zero in this group is LightGBM's lead. The zero-shot against smoothing comparison is undecided.</div>
+    <div class="callout tip why"><b>Why.</b> A defensible direction is worth a cost inside the noise: it holds where data is thin and the memo can explain it.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Numbers from Lab 2.2's course run with the stand-in. Note the link to Day 1: same reading of intervals, different data.</p></aside>
+  <aside class="notes"><p>Answer: B. A 0.003 drop with a fold spread of 0.010 is not evidence. If someone argues for D, return to the promised hours row: the sign there is not known.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>This lab scores the supplied zero-shot forecasts so it does not depend on Lab 2.1. Participants with their own Chronos-2 forecasts from Colab can swap them in (Z[0] in the setup cell). Watch for a merge that duplicates the group column: the lab keeps the generator's group as group_key and the participant's as group.</p></aside>
+  <aside class="notes"><p>About three minutes of compute in quick mode, four in full mode; the grouped folds of three variants are the slow part. A common slip: building the constraint vector from the dictionary's order instead of the columns' order; the check on driver tenure catches it. The stretch asks for a sign nobody can defend: the right answer may be "leave it free".</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Two cycles" id="two-cycles" data-lo="LO2 LO5">
-  <div class="kicker">Why holidays break yearly lags</div>
-  <h2>Demand follows the week and the Hijri year at once, and they do not line up</h2>
+<section class="slide" data-label="Three decisions" id="one-target-three-decisions" data-lo="LO2">
+  <div class="kicker">A new target: hours late</div>
+  <h2>One target, three decisions, three different numbers</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>364 days</h4><p class="small mb0">52 weeks: same weekday, but Ramadan has moved about eleven days.</p></div>
-    <div class="card c-cyan flat"><h4>354 days</h4><p class="small mb0">One Hijri year: right Ramadan day, wrong weekday.</p></div>
-    <div class="card c-coral flat"><h4>357 days</h4><p class="small mb0">51 weeks: same weekday, within three days of the Hijri date.</p></div>
+    <div class="card c-teal"><h4>Finance</h4><p class="small mb0">Next quarter's penalty budget: a <b>total</b>, so the mean.</p></div>
+    <div class="card c-cyan"><h4>Sales</h4><p class="small mb0">A delay quote the order beats nine times in ten: the <b>0.9 quantile</b>.</p></div>
+    <div class="card c-coral"><h4>Dashboard</h4><p class="small mb0">The delay of a typical order: the <b>median</b>.</p></div>
   </div>
-  <p class="small mt-s">Ramadan 1446 began on 1 March 2025; Ramadan 1447 on 18 February 2026 (Umm al-Qura).</p>
-  <aside class="notes"><p>Fridays sell about a third of a weekday at Bustan's depots, so a lag that lands on the wrong weekday adds a large error every week. DS-304 used Hijri regressors in a regression; today the same knowledge is passed to a pretrained model as covariates. The dates are those used by the generator (labs/prepare_data.py).</p></aside>
+  <p class="small mt">Hours late is 0 for 82% of orders; the median is 0 h, the 90th percentile 7.6 h, and the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.</p>
+  <aside class="notes"><p>Hours late is delivery hours minus promised hours, zero when on time, capped at 48 by the contract (U.hours_late). The penalty rate is synthetic. Lab 2.3 trains on 15,000 orders of known customers and tests on all 14,289 orders of the 300 held-out customers. Ask: which of the three numbers would you get from a model fitted "to minimise error"? It depends which error.</p></aside>
 </section>
 
-<section class="slide" data-label="Three lags" id="three-lags-result" data-lo="LO2 LO5">
-  <div class="kicker">Lab 2.3, the course run</div>
-  <h2>From pre-Ramadan to Eid al-Fitr, the 51-week lag beats both yearly lags</h2>
+<section class="slide" data-label="Loss to statistic" id="loss-to-statistic" data-lo="LO2">
+  <div class="kicker">The loss chooses the statistic</div>
+  <h2>Each loss is minimised by a different summary of the outcome</h2>
+  <table class="t small">
+    <tr><th>Objective</th><th>Estimates</th><th>On hours late</th></tr>
+    <tr><td>Squared error</td><td>the mean</td><td>can predict below zero</td></tr>
+    <tr><td>Absolute error</td><td>the median</td><td>predicts about 0 for most orders</td></tr>
+    <tr><td>Poisson deviance, log link</td><td>the mean</td><td>never below zero; effects multiply</td></tr>
+    <tr><td>Pinball loss at 0.9</td><td>the 0.9 quantile</td><td>a quote beaten nine times in ten</td></tr>
+    <tr><td>Tweedie, power 1 to 2</td><td>the mean</td><td>a mass at zero plus a positive amount</td></tr>
+  </table>
+  <div class="callout note small mt"><b>Recall DS-301.</b> Poisson and Tweedie families in a generalised linear model. Here the same deviances are a boosted model's objective.</div>
+  <aside class="notes"><p>The pinball loss is the pre-work's newsvendor loss: tau times the shortfall when the outcome is above the forecast, one minus tau times the excess when below. In LightGBM the objectives are regression, regression_l1, poisson, quantile (with alpha) and tweedie (with tweedie_variance_power). Source: LightGBM parameters page.</p></aside>
+</section>
+
+<section class="slide" data-label="Consistent scores" id="each-score-its-own" data-lo="LO2" data-minutes="3">
+  <div class="kicker">Lab 2.3, the course run, 14,289 orders of 300 new customers</div>
+  <h2>Each score is won by a model of its own statistic</h2>
+  <table class="t small">
+    <tr><th>Objective</th><th>Root mean squared error</th><th>Mean absolute error</th><th>Poisson deviance</th><th>Pinball loss, 0.9</th></tr>
+    <tr><td>Squared error</td><td>7.64</td><td>3.48</td><td>8.94</td><td>1.80</td></tr>
+    <tr><td>Absolute error</td><td>8.14</td><td><b>2.63</b></td><td>42.28</td><td>2.13</td></tr>
+    <tr><td>Poisson deviance</td><td><b>7.61</b></td><td>3.48</td><td><b>8.30</b></td><td>1.83</td></tr>
+    <tr><td>Quantile 0.9</td><td>10.90</td><td>5.86</td><td>12.33</td><td><b>1.45</b></td></tr>
+  </table>
+  <p class="small mt-s">A score is <b>consistent</b> for a statistic when forecasting that statistic minimises its expected value (Gneiting, 2011).</p>
+  <aside class="notes"><p>From data/reference/d2_3.json. Both models of the mean compete on the root mean squared error and the Poisson deviance; the Poisson model wins both on new customers, because a log link suits effects that multiply. No row wins every column, so "the most accurate model" has no meaning until the decision names the statistic. Source: Gneiting, Making and Evaluating Point Forecasts, JASA 2011 (arXiv 0912.0902).</p></aside>
+</section>
+
+<section class="slide" data-label="Totals" id="totals-and-balance" data-lo="LO2">
+  <div class="kicker">For the budget, check the total</div>
+  <h2>The median model forecasts 31% of the penalty; the mean models about 93%</h2>
+  <table class="t small">
+    <tr><th>Objective</th><th>Penalty forecast, SAR</th><th>Share of actual</th><th>Training total, share</th></tr>
+    <tr><td>Squared error</td><td>992,536</td><td>0.946</td><td>1.000</td></tr>
+    <tr><td>Absolute error</td><td>323,389</td><td>0.308</td><td>0.325</td></tr>
+    <tr><td>Poisson deviance</td><td>974,222</td><td>0.928</td><td>1.001</td></tr>
+    <tr><td>Quantile 0.9</td><td>2,370,544</td><td>2.258</td><td>2.343</td></tr>
+  </table>
+  <p class="small mt-s">Actual penalty on the test orders: SAR 1,049,715. On their own training rows, both mean models add up.</p>
+  <aside class="notes"><p>From data/reference/d2_3.json. A Poisson model with a log link reproduces the training total: in a generalised linear model exactly, by its score equation; in boosting nearly, because each leaf's update balances its rows. The 5 to 7% shortfall on new customers is not the loss's fault: those customers are later than the training customers. That is a shift question for Day 4, and a reason to recheck the budget each quarter.</p></aside>
+</section>
+
+<section class="slide" data-label="Coverage" id="quote-coverage" data-lo="LO2">
+  <div class="kicker">For the promise, check coverage</div>
+  <h2>Only the 0.9-quantile model is beaten nine times in ten</h2>
   <div class="bars mt">
-    <div class="row"><span>Lag 354 days</span><div class="bar" style="--w:61%;--c:var(--coral)"></div><span class="val">0.615</span></div>
-    <div class="row"><span>Lag 364 days</span><div class="bar" style="--w:57%;--c:var(--cyan)"></div><span class="val">0.574</span></div>
-    <div class="row"><span>Lag 357 days</span><div class="bar" style="--w:49%"></div><span class="val">0.487</span></div>
+    <div class="row"><span>Quantile 0.9</span><div class="bar" style="--w:90%"></div><span class="val">90.0%</span></div>
+    <div class="row"><span>Poisson deviance</span><div class="bar" style="--w:86%;--c:var(--coral)"></div><span class="val">85.9%</span></div>
+    <div class="row"><span>Squared error</span><div class="bar" style="--w:82%;--c:var(--coral)"></div><span class="val">82.1%</span></div>
+    <div class="row"><span>Absolute error</span><div class="bar" style="--w:82%;--c:var(--coral)"></div><span class="val">81.5%</span></div>
   </div>
-  <p class="small mt">Mean absolute error relative to the window's mean, 80 Ramadan items, 4 February to 23 March 2026.</p>
-  <aside class="notes"><p>From data/reference/d2_3.json. The surprise for most rooms is that the "correct" Hijri lag of 354 days is the worst: it lands on the wrong weekday. No lag is good: the best still misses by half the level. That is why the holiday goes in as a covariate, not as a lag.</p></aside>
+  <p class="small mt">Share of new customers' orders delivered within the predicted delay. A mean is not a promise.</p>
+  <aside class="notes"><p>From data/reference/d2_3.json. The mean models cover 82 to 86% only because 82% of orders are on time anyway; on late orders they under-promise badly. The quantile model is the one to quote. It is also the most expensive budget: 2.26 times the actual penalty, which is why one model cannot serve both teams.</p></aside>
 </section>
 
-<section class="slide" data-label="Covariates" id="known-future-covariates" data-lo="LO2">
-  <div class="kicker">What may go into a forecast</div>
-  <h2>The calendar is a known future covariate; next week's sales are not</h2>
+<section class="slide" data-label="Which model" id="model-for-decision" data-lo="LO2">
+  <div class="kicker">The rule Lab 2.3 writes</div>
+  <h2>Ask "accurate for which decision?" before "which model is best?"</h2>
   <table class="t small">
-    <tr><th>Input</th><th>Known at the origin?</th><th>Use</th></tr>
-    <tr><td>Pre-Ramadan, Ramadan, pre-Eid, Eid days</td><td>yes, published in advance</td><td>future covariate</td></tr>
-    <tr><td>A planned promotion</td><td>yes, if decided before the origin</td><td>future covariate</td></tr>
-    <tr><td>Temperature</td><td>only as a forecast</td><td>with care: pass the forecast, not the actual</td></tr>
-    <tr><td>Next week's sales of a related product</td><td>no</td><td>leakage</td></tr>
+    <tr><th>Decision</th><th>Model</th><th>Evidence on new customers</th></tr>
+    <tr><td>Quarterly penalty budget</td><td>Poisson deviance</td><td>best deviance, never negative, 93% of the total</td></tr>
+    <tr><td>Delay quoted to a customer</td><td>Quantile 0.9</td><td>beaten on 90.0% of orders</td></tr>
+    <tr><td>Typical delay on a dashboard</td><td>Absolute error</td><td>best mean absolute error, 2.63 h</td></tr>
   </table>
-  <aside class="notes"><p>Chronos-2's predict_df takes a future_df with the covariates for the forecast horizon; the lab's helper builds it from the calendar's five states. The stand-in uses the same states: it estimates one multiplier per state from the context it sees. Sources: chronos-forecasting README (github.com/amazon-science/chronos-forecasting).</p></aside>
+  <div class="callout warn small mt"><b>Three models, one target.</b> Each is checked with its own score, and each has its own monitoring.</div>
+  <aside class="notes"><p>The squared-error model is a defensible second choice for the budget: it was within 2 points of the Poisson model on the total, but 4.3% of its predictions were below zero hours. Ask the room what they would monitor for each model: the total for the budget model, coverage for the quote model.</p></aside>
 </section>
 
-<section class="slide" data-label="Code" id="covariates-in-code" data-lo="LO2">
-  <div class="kicker">Passing the calendar</div>
-  <h2>The covariates for the past and for the next 28 days go in the same call</h2>
-  <pre class="code s" data-file="bustan.zero_shot (Colab path)"><code class="language-python">pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2")
-pred = pipe.predict_df(
-    context_df,              # id, timestamp, target, ramadan, pre_eid, ...
-    future_df=future_df,     # id, timestamp, ramadan, pre_eid, ... (next 28 days)
-    prediction_length=28,
-    quantile_levels=[0.1, 0.5, 0.9],
-    id_column="id", timestamp_column="timestamp", target="target")</code></pre>
-  <aside class="notes"><p>The call follows the package's README example. It was not run in the course's own build (no weights were downloaded for it); the stand-in answered. The first Colab run of the cohort is the check: if the column names of the output differ in a newer version, the helper's last lines need the change. Sources: chronos-forecasting README.</p></aside>
-</section>
-
-<section class="slide" data-label="Holiday split" id="holiday-split" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.3, the course run (stand-in), scaled quantile loss</div>
-  <h2>Covariates cut the zero-shot holiday-day loss by 10% and did not hurt ordinary days</h2>
-  <table class="t small">
-    <tr><th>Method</th><th>Holiday days</th><th>Ordinary days</th></tr>
-    <tr><td>Smoothing</td><td>0.808</td><td>0.608</td></tr>
-    <tr><td>Zero-shot</td><td>0.744</td><td>0.517</td></tr>
-    <tr><td>Zero-shot + covariates</td><td>0.666</td><td>0.482</td></tr>
-    <tr><td>LightGBM, tuned (had the calendar)</td><td>0.471</td><td>0.473</td></tr>
-  </table>
-  <p class="small mt-s">On the 80 Ramadan items alone: 0.997 without covariates, 0.727 with them.</p>
-  <aside class="notes"><p>From data/reference/d2_3.json. LightGBM's holiday and ordinary losses are nearly equal: it learned the calendar from three years of Bustan's data. The zero-shot model learned it only from the context it was given, about 17 months. Ask: what would a longer context buy, and what would it cost in run time?</p></aside>
-</section>
-
-<section class="slide" id="checkpoint-3" data-lo="LO2 LO5">
+<section class="slide" id="checkpoint-3" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>Which lag for a Ramadan item?</h2>
-  <div class="quiz" data-type="single" data-lo="LO2 LO5">
-    <p class="lead">A planner forecasts dates (the fruit) for next Ramadan by copying last year. Bustan's demand is low on Fridays. Which single lag gives the smallest error over Ramadan and Eid?</p>
+  <h2>Which change fixes the buffer?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A team predicts daily returns with a squared-error model and promises stores a buffer "that covers returns on most days". Over 30 days, returns exceeded the buffer on 13 days. What is the first fix?</p>
     <div class="opts">
-      <div class="opt" data-why="Keeps the weekday but forgets that Ramadan moves about eleven days earlier each Gregorian year">364 days, one Gregorian year in whole weeks</div>
-      <div class="opt" data-ok>357 days, 51 whole weeks</div>
-      <div class="opt" data-why="Aligns the Hijri date but lands on another weekday, so every Friday dip is misplaced">354 days, one Hijri year</div>
-      <div class="opt" data-why="Ignores both cycles: a Gregorian year of 365 days fits neither the week nor Ramadan">365 days, one calendar year</div>
+      <div class="opt" data-why="Moves from the mean to the median: a median is exceeded on about half of the days">Refit with absolute error so that outliers matter less</div>
+      <div class="opt" data-why="More trees sharpen the mean; they do not move it to a quantile">Add more trees so that the model fits the returns better</div>
+      <div class="opt" data-ok>Refit with a pinball loss at the share of days to cover, then check coverage</div>
+      <div class="opt" data-why="Poisson still estimates the mean, which is exceeded far too often">Refit with Poisson deviance because returns are counts</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> 357 days keeps the weekday and lands within three days of the same Hijri date: both cycles are close to aligned.</div>
+    <div class="callout tip why"><b>Why.</b> "Covers most days" names a quantile; only a quantile loss estimates it.</div>
   </div>
-  <aside class="notes"><p>Answer: B, matching the lab's three-lag table. Follow with: why is even the best lag still a poor forecast? Because it copies one year's noise; covariates estimate the holiday effect from several years.</p></aside>
+  <aside class="notes"><p>Answer: C. 13 days out of 30 is 43% exceeded, about what a mean gives. If the room chooses D, ask what statistic the Poisson deviance estimates.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>The zero-shot cells run the stand-in in seconds locally; in Colab with Chronos-2, eight calls over 400 series take several minutes on a CPU runtime, so quick mode is advised there. Check that participants build the future states from the calendar, never from the actual demand.</p></aside>
+  <aside class="notes"><p>The fastest lab of the day: about two minutes. The first fit takes longest while LightGBM warms up. A common slip in the Poisson deviance: a log of zero for on-time orders; the exercise sets y log(y/mu) to zero when y is zero, and the check catches the error. The stretch shows that a Tweedie model does not reproduce the training total.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Recap average" id="recap-simple-average" data-lo="LO3">
-  <div class="kicker">Recap from DS-304, then one step further</div>
-  <h2>The simple average is hard to beat; learned weights must earn their extra risk</h2>
-  <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>Simple average</h4><p class="small mb0">No weights to estimate, so nothing to overfit. Works when the members are comparably good.</p></div>
-    <div class="card c-coral flat"><h4>Stacking</h4><p class="small mb0">Weights learned from earlier forecasts. Wins when the members differ in quality, if the weights are estimated honestly.</p></div>
+<section class="slide" data-label="Candidates" id="four-table-candidates" data-lo="LO3">
+  <div class="kicker">Recall DS-304, then four table models</div>
+  <h2>DS-304 found a simple average hard to beat; these four candidates are not equal</h2>
+  <table class="t small">
+    <tr><th>Candidate</th><th>Out-of-fold log loss</th><th>Out-of-fold AUC</th><th>Seconds</th></tr>
+    <tr><td>Boosted trees, Day 1's configuration</td><td>0.358</td><td>0.782</td><td>20</td></tr>
+    <tr><td>Logistic regression</td><td>0.403</td><td>0.734</td><td>2</td></tr>
+    <tr><td>Nearest neighbours, 75</td><td>0.402</td><td>0.737</td><td>34</td></tr>
+    <tr><td>Pretrained slot, supplied</td><td>0.377</td><td>0.767</td><td>96</td></tr>
+  </table>
+  <p class="small mt-s">Lab 2.4: 8,000 training orders, the same five folds grouped by customer. Seconds cover five folds and a refit.</p>
+  <aside class="notes"><p>From data/reference/d2_4.json. DS-304 owns combining forecasts by averaging; recall it in one line. The pretrained slot's predictions are supplied in data/reference/stack_pretrained.csv.gz, written by the course's run with the stand-in on these exact folds, so the lab needs no download; its seconds come from stack_pretrained.json. The out-of-fold predictions are correlated from 0.71 to 0.90: the pretrained slot is closest to the boosted model.</p></aside>
+</section>
+
+<section class="slide" data-label="Out of fold" id="oof-rule" data-lo="LO3">
+  <div class="kicker">The rule that keeps a stack honest</div>
+  <h2>The stacker learns only from predictions on rows the models did not see</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Folds</b>five, grouped by customer</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Out of fold</b>each model predicts its unseen fold</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Stacker</b>fitted on those four columns</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Refit</b>members on all rows for new orders</div>
   </div>
-  <aside class="notes"><p>Forecasting: Principles and Practice notes that simple combinations are often hard to beat. DS-304 Day 4 Session 3 showed it on Shams Power's feeders. Here the members are very unequal (the floor and the tuned LightGBM), which is exactly when the simple average suffers. Sources: Hyndman and Athanasopoulos, FPP3 chapter 13 (otexts.com/fpp3/combinations.html).</p></aside>
+  <div class="callout warn small mt"><b>The leak.</b> A stacker fitted on in-sample predictions rewards the model that memorises most.</div>
+  <aside class="notes"><p>This is Wolpert's stacked generalisation: the level-one learner sees predictions made without the rows' own labels. scikit-learn's StackingClassifier does the same with cross_val_predict and a logistic regression on top. The folds are grouped by customer for the same reason as on Day 1: a customer on both sides lets a memorising model look good out of fold. Sources: Wolpert (1992); Breiman (1996).</p></aside>
 </section>
 
-<section class="slide" data-label="No leakage" id="rolling-origin-stacking" data-lo="LO3">
-  <div class="kicker">How the weights are learned</div>
-  <h2>Weights for an origin come only from windows that ended before it</h2>
-  <table class="t small">
-    <tr><th>Scored origin</th><th>Weights fitted on</th></tr>
-    <tr><td>2026-01-04</td><td>2025-10-05, 2025-11-16</td></tr>
-    <tr><td>2026-02-15</td><td>the three before it</td></tr>
-    <tr><td>2026-03-15</td><td>the four before it</td></tr>
-    <tr><td>2026-05-10</td><td>the five before it</td></tr>
-  </table>
-  <div class="callout tip small mt"><b>The rolling-origin forecasts are the out-of-fold predictions of time series.</b> Each was made without its own answers.</div>
-  <aside class="notes"><p>The same idea on tables is out-of-fold stacking: the meta-model learns from predictions each base model made on rows it did not train on. On series, folds are origins and only earlier ones may train the weights. The best single model is also chosen on earlier windows; otherwise it gets an advantage the stack does not.</p></aside>
+<section class="slide" data-label="Stacker" id="stacker-on-logits" data-lo="LO3">
+  <div class="kicker">The stacker of Lab 2.4</div>
+  <h2>A logistic regression on the four logits, fitted on the judged loss</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)  # out-of-fold (OOF), 8,000 x 4
+p = sigmoid(b + z @ w)          # b free, w >= 0
+minimize(log_loss(y, p),        # Bustan's judged loss
+         method="L-BFGS-B",
+         bounds=[(None, None)] + [(0, None)] * 4)</code></pre>
+    <div class="stack">
+      <div class="card c-teal flat"><h4>Why logits</h4><p class="small mb0">The stacker can sharpen or soften the members, as calibration does.</p></div>
+      <div class="card c-cyan flat"><h4>Why weights of zero or more</h4><p class="small mb0">A negative weight bets against a model; such bets rarely survive new data.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Breiman's stacked regressions found that non-negative weights were needed for stacking to work reliably. The judged loss is log loss because Bustan's memo uses the probabilities, not only the ranking. Fitting on AUC would ignore calibration.</p></aside>
 </section>
 
-<section class="slide" data-label="Right loss" id="fit-the-judged-loss" data-lo="LO3">
-  <div class="kicker">Lab 2.4, the course run (stand-in)</div>
-  <h2>Fit the weights on the loss you will be judged on</h2>
-  <table class="t small">
-    <tr><th>Fitted on</th><th>LightGBM</th><th>Smoothing</th><th>Zero-shot + covariates</th><th>Floor</th></tr>
-    <tr><td>Scaled quantile loss</td><td>0.81 to 0.95</td><td>0</td><td>0.05 to 0.19</td><td>0</td></tr>
-    <tr><td>Least squares on medians</td><td>0.58 to 0.61</td><td>0.18 to 0.39</td><td>0 to 0.24</td><td>0</td></tr>
-  </table>
-  <p class="small mt-s">Ranges over the four scored origins. Least squares chases the large Ramadan spikes and gives smoothing weight it does not deserve on quantile loss.</p>
-  <aside class="notes"><p>From data/reference/d2_4.json. The lab's exercise fits weights by minimising the scaled quantile loss over a softmax (Nelder-Mead); the least-squares weights are shown for comparison. Point out that the zero-shot model's weight grows with every origin: as Ramadan windows enter the training origins, the covariate model earns its place.</p></aside>
-</section>
-
-<section class="slide" data-label="The gain" id="stack-gain-interval" data-lo="LO3" data-minutes="3">
-  <div class="kicker">Lab 2.4, the course run (stand-in), against the best single model</div>
-  <h2>The stack's gain is real and tiny: 0.4%, for running four models</h2>
+<section class="slide" data-label="Weights" id="stack-weights" data-lo="LO3">
+  <div class="kicker">Lab 2.4, the course run</div>
+  <h2>The stacker kept the boosted model and gave the other three almost nothing</h2>
   <div class="bars mt">
-    <div class="row"><span>Stack, judged loss</span><div class="bar" style="--w:4%"></div><span class="val">+0.4% (+0.0012 to +0.0028)</span></div>
-    <div class="row"><span>Least-squares stack</span><div class="bar" style="--w:75%;--c:var(--coral)"></div><span class="val">-7.5% (-0.041 to -0.033)</span></div>
-    <div class="row"><span>Simple average</span><div class="bar" style="--w:100%;--c:var(--coral)"></div><span class="val">-18% (-0.094 to -0.083)</span></div>
+    <div class="row"><span>Boosted trees</span><div class="bar" style="--w:95%"></div><span class="val">0.949</span></div>
+    <div class="row"><span>Pretrained slot</span><div class="bar" style="--w:7%;--c:var(--cyan)"></div><span class="val">0.072</span></div>
+    <div class="row"><span>Logistic regression</span><div class="bar" style="--w:5%;--c:var(--cyan)"></div><span class="val">0.051</span></div>
+    <div class="row"><span>Nearest neighbours</span><div class="bar" style="--w:2%;--c:var(--cyan)"></div><span class="val">0.018</span></div>
   </div>
-  <p class="small mt">Gain in scaled quantile loss over the best single model (always the tuned LightGBM), bootstrap over series.</p>
-  <aside class="notes"><p>Bar lengths show the size of the change; the sign is in the label. The best single model's mean loss was 0.491; the stack's 0.489. The interval excludes zero, so the gain is real, but it is under 2%: the lab's verdict asks to weigh it against fitting, running and monitoring four models every week. That is the "worth their cost" of the session title.</p></aside>
+  <p class="small mt">Weights on the logits; intercept +0.162. The weaker models add little the boosted model does not already know.</p>
+  <aside class="notes"><p>From data/reference/d2_4.json. Weights on logits do not need to sum to one. Ask the room why the pretrained slot, second best on its own, earns so little: its predictions correlate 0.90 with the boosted model's, so it repeats what the stack already has.</p></aside>
 </section>
 
-<section class="slide" data-label="Worth it?" id="ensemble-cost-line" data-lo="LO3 LO6">
+<section class="slide" data-label="The test" id="stack-on-new-customers" data-lo="LO3" data-minutes="3">
+  <div class="kicker">Lab 2.4, 14,289 orders of 300 new customers</div>
+  <h2>The stack's gain sits inside its interval; the average is clearly worse</h2>
+  <table class="t small">
+    <tr><th>Method</th><th>Log loss</th><th>AUC</th><th>Minus best single, 95% interval</th><th>Seconds</th></tr>
+    <tr><td>Best single: boosted trees</td><td>0.3828</td><td>0.7830</td><td></td><td>20</td></tr>
+    <tr><td>Simple average of four</td><td>0.3946</td><td>0.7769</td><td>+0.0117 (+0.0051 to +0.0188)</td><td>152</td></tr>
+    <tr><td>Stack of four</td><td>0.3818</td><td>0.7845</td><td>-0.0010 (-0.0021 to +0.0002)</td><td>152</td></tr>
+  </table>
+  <p class="small mt-s">Intervals from 2,000 resamples of whole customers. Verdict: keep the single model.</p>
+  <aside class="notes"><p>From data/reference/d2_4.json. The bootstrap resamples customers, not orders, because one customer's orders share its habits (U.customer_bootstrap). The stack's gain is about 0.3% of the log loss, the interval touches zero, and the stack runs four models instead of one. The average gives two weak models half the weight, so it loses clearly. Run times are from the course laptop under load; the ratio matters more than the seconds.</p></aside>
+</section>
+
+<section class="slide" data-label="When it pays" id="when-stacking-pays" data-lo="LO3 LO6">
   <div class="kicker">The decision</div>
-  <h2>An ensemble is adopted when its gain beats its running cost</h2>
+  <h2>A stack earns its place only when three things hold</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Gain</h4><p class="small mb0">With an interval, against the best single model chosen fairly.</p></div>
-    <div class="card c-cyan flat"><h4>Cost</h4><p class="small mb0">Every member fitted, run and monitored every cycle; one more licence to check.</p></div>
-    <div class="card c-coral flat"><h4>Decision</h4><p class="small mb0">Here: keep LightGBM alone, and keep the zero-shot model on watch for holiday windows.</p></div>
+    <div class="card c-teal flat"><h4>Different errors</h4><p class="small mb0">Candidates close in quality whose mistakes fall on different orders.</p></div>
+    <div class="card c-cyan flat"><h4>A real gain</h4><p class="small mb0">Beyond its interval, on the set where the model will be used.</p></div>
+    <div class="card c-coral flat"><h4>Worth its cost</h4><p class="small mb0">Every member fitted, run, monitored and licensed every cycle.</p></div>
   </div>
-  <aside class="notes"><p>Tomorrow puts a price on forecast error: regret in riyals. Then a 0.4% gain can be compared with the cost of running four models in the same currency. Ask participants to write today's ensemble decision in one sentence for the head of supply planning.</p></aside>
+  <div class="callout tip small mt"><b>Here.</b> Keep the boosted model alone. Rerun the stack when the real pretrained model fills its slot.</div>
+  <aside class="notes"><p>Ask participants to write the stacking decision in one sentence for the head of supply planning. A good sentence names the gain, its interval and the run time. The pretrained slot was the stand-in: a real tabular foundation model may err differently, which is the one reason to rerun.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Was the stack fitted honestly?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An analyst fits stacking weights on all six origins and reports that the stack beats the best single model on origins three to six. What is wrong?</p>
+    <p class="lead">A team fits stacking weights for five churn models on the refitted models' predictions for the training rows. On those rows the stack beats the best single model by 0.012 log loss. What should they do first?</p>
     <div class="opts">
-      <div class="opt" data-why="Blames the number of models, not the procedure: four members are fine when the weights are fitted honestly">Four members are too many for six origins</div>
-      <div class="opt" data-why="Thinks the loss choice is the flaw: the judged loss is the right one to fit on">The weights were fitted on quantile loss</div>
-      <div class="opt" data-ok>The weights saw the windows they are scored on</div>
-      <div class="opt" data-why="Confuses the comparison: the best single model must be chosen on earlier windows too, but that is not the main fault here">The best single model was the tuned LightGBM</div>
+      <div class="opt" data-why="Accepts a gain measured on rows the members memorised">Adopt the stack, because a 0.012 gain is large for log loss</div>
+      <div class="opt" data-why="Adds room to memorise: more members make an in-sample stack look even better">Add a sixth model to see whether the gain grows</div>
+      <div class="opt" data-why="Avoids the leak by dropping the question: an average can lose clearly when candidates are unequal">Replace the stack with a simple average of the five models</div>
+      <div class="opt" data-ok>Refit the weights on out-of-fold predictions, then test on held-out customers</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Weights for an origin must come from windows that ended before it; otherwise the stack is scored on its own training data.</div>
+    <div class="callout tip why"><b>Why.</b> Weights learned from predictions on seen rows favour the model that memorises most; only out-of-fold predictions show what each adds.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Ask which line of the lab enforces it: the dictionary comprehension that fits W[k] on range(k).</p></aside>
+  <aside class="notes"><p>Answer: D. Ask which line of the lab enforces it: oof_predictions fills each fold from a model fitted on the other four.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>The weight fit takes a few seconds per origin with Nelder-Mead. A common slip: weights that do not sum to one because the softmax was skipped; the check catches it. Early finishers fit one weight set per group (stretch) and should report whether the gain survives its interval.</p></aside>
+  <aside class="notes"><p>About three minutes on a laptop: the nearest-neighbour predictions are the slow part. The pretrained column comes from the supplied file, so nothing downloads; in a Colab runtime where Lab 1.2 installed tabicl, the stretch recomputes it with the real model. A common slip: fitting the stacker on TEST instead of OOF; the check that the stack is never worse on its own rows still passes, so ask to see the line.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
 <section class="slide" data-label="Wrap-up" id="wrap-up">
   <div class="kicker">Day 2 · Three things to keep</div>
-  <h2>Score a pretrained forecaster like any other method, by group and by holiday</h2>
+  <h2>A stronger model counts only where it will be used</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Same windows</h4><p class="small mb0">The supplied backtest's origins, horizon and scale.</p></div>
-    <div class="card c-cyan"><h4>Groups and holidays</h4><p class="small mb0">Averages hide where a method fails; the calendar is a covariate.</p></div>
-    <div class="card c-coral"><h4>Ensembles pay or go</h4><p class="small mb0">Weights from earlier windows, on the judged loss, with an interval.</p></div>
+    <div class="card c-teal"><h4>No label inside a feature</h4><p class="small mb0">Target statistics out of fold; new customers routed.</p></div>
+    <div class="card c-cyan"><h4>Directions and statistics</h4><p class="small mb0">Constraints a planner signs; the loss the decision names.</p></div>
+    <div class="card c-coral"><h4>Gains pay or go</h4><p class="small mb0">A stack beats its interval and its run time, or it stays off.</p></div>
   </div>
-  <aside class="notes"><p>Collect one sentence per participant for the head of supply planning on the forecaster question. Tomorrow turns quantile forecasts into orders, so remind the room that the coverage column of Lab 2.1 will matter.</p></aside>
+  <aside class="notes"><p>Ask each participant to write one sentence for the head of supply planning: which of today's four changes they would put into production, and the evidence. The capstone's fair comparison and ensemble criteria use exactly these tests.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>From forecast to order</h2>
-  <p class="lead">Newsvendor quantities, an order and truck programme for one depot week, forecasters ranked by regret, and the plan under simulated demand.</p>
+  <p class="lead">Supplied quantile forecasts become orders, a truck plan, a regret ranking of forecasters and a stress test.</p>
   <ul class="bullets">
     <li>Revisit the pre-work on newsvendor logic and linear programmes.</li>
-    <li>Run the setup check's small optimisation once more: it proves the solver works.</li>
+    <li>Today's pinball loss returns tomorrow as the newsvendor's cost.</li>
   </ul>
-  <aside class="notes"><p>Day 3 uses PuLP with the HiGHS solver; both install with the course environment and in Colab from requirements-colab.txt.</p></aside>
+  <aside class="notes"><p>Day 3 uses PuLP with the HiGHS solver; both install with the course environment and in Colab from requirements-colab.txt. The forecasts are supplied: DS-304 owns how they are made.</p></aside>
 </section>
