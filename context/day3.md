@@ -125,7 +125,7 @@ Lab 3.1 · 25 min
 
 Compute newsvendor quantities from quantile forecasts for 20 products: underage and overage from the cost table, the critical ratio, the matching quantile of weekly demand and the cost of ordering the median.
 
-[D3_1_compute_newsvendor_quantities.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_1_compute_newsvendor_quantities.ipynb)
+[D3_1_compute_newsvendor_quantities.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_1_compute_newsvendor_quantities.ipynb)
 
 - [ ] Underage and overage from the cost table (5 min)
 - [ ] The critical ratio (4 min)
@@ -214,7 +214,7 @@ Lab 3.2 · 25 min
 
 Solve an order and truck-allocation programme for one depot week: 20 products, four suppliers, integer trucks, reefer and depot-space limits, solved with HiGHS through PuLP.
 
-[D3_2_solve_order_truck.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_2_solve_order_truck.ipynb)
+[D3_2_solve_order_truck.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_2_solve_order_truck.ipynb)
 
 - [ ] Variables and objective (6 min)
 - [ ] Constraints: trucks, reefers, space (7 min)
@@ -289,7 +289,7 @@ Lab 3.3 · 25 min
 
 Rank three forecasters by regret and by error: plans from each forecaster's quantiles over twelve weeks, realised cost, regret against hindsight and the two rankings side by side.
 
-[D3_3_rank_three_forecasters.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_3_rank_three_forecasters.ipynb)
+[D3_3_rank_three_forecasters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_3_rank_three_forecasters.ipynb)
 
 - [ ] Plans from three forecasters (6 min)
 - [ ] Realised cost (5 min)
@@ -372,7 +372,7 @@ Lab 3.4 · 25 min
 
 Stress-test the plan with simulated demand and report shortage risk: 2,000 scenarios, correlated and independent, shortage probability and fill rate per product.
 
-[D3_4_stress_test_plan.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_4_stress_test_plan.ipynb)
+[D3_4_stress_test_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_4_stress_test_plan.ipynb)
 
 - [ ] Scenarios from the forecast (6 min)
 - [ ] Run the plan through them (6 min)

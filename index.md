@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-404/slides/day1.md
   - State a tuning budget in fits and seconds before comparing models
   - Tune a boosted-tree model by random search under grouped cross-validation
   - Explain why random K-fold flatters a model when customers repeat
-  - [Lab 1.1: A tuned baseline under a budget (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D1_1_tune_boosted_tree.ipynb)
+  - [Lab 1.1: A tuned baseline under a budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb)
 - **Session 2: In-context learning on tables**
   - Describe what a tabular foundation model learns in pretraining and what it does at prediction
   - Run a pretrained tabular model on the same folds as the baseline
   - Compare accuracy and run time with the tuning time included
-  - [Lab 1.2: A pretrained model on the same folds (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D1_2_run_pretrained_tabular.ipynb)
+  - [Lab 1.2: A pretrained model on the same folds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb)
 - **Session 3: Learning curves decide**
   - Build learning curves from repeated subsamples at six training sizes
   - Put an interval on each point and read where the curves cross
   - State where each approach wins and where the evidence is too thin to say
-  - [Lab 1.3: Learning curves with intervals (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D1_3_plot_both_across.ipynb)
+  - [Lab 1.3: Learning curves with intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb)
 - **Session 4: Reading a leaderboard claim**
   - Find unequal tuning budgets in a benchmark table
   - Remove datasets the pretrained model may have seen or been selected on
   - Recount wins as a paired difference with an interval
-  - [Lab 1.4: Check a leaderboard claim (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D1_4_check_claim_unequal.ipynb)
+  - [Lab 1.4: Check a leaderboard claim (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb)
 
 ### Day 2: Forecasting with pretrained models
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-404/slides/day2.md
   - Run a zero-shot forecaster on 400 series at four origins
   - Score scaled point error and quantile loss on the same windows as supplied benchmarks
   - Report each method against the seasonal naive floor
-  - [Lab 2.1: Zero-shot against the supplied backtests (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D2_1_score_zero_shot.ipynb)
+  - [Lab 2.1: Zero-shot against the supplied backtests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb)
 - **Session 2: Where zero-shot loses**
   - Classify series as smooth, intermittent or short from their own history
   - Compare methods by series group, point and quantile
   - Turn a group table into a routing rule
-  - [Lab 2.2: Where the benchmark wins (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D2_2_find_series_groups.ipynb)
+  - [Lab 2.2: Where the benchmark wins (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb)
 - **Session 3: Holidays that move**
   - Show why a yearly lag must respect both the week and the Hijri year
   - Supply Ramadan and Eid as known future covariates
   - Measure error in holiday weeks separately from ordinary weeks
-  - [Lab 2.3: Ramadan and Eid as covariates (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D2_3_add_ramadan_eid.ipynb)
+  - [Lab 2.3: Ramadan and Eid as covariates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb)
 - **Session 4: Ensembles worth their cost**
   - Build a stacking set from rolling-origin forecasts without leakage
   - Fit non-negative stacking weights and test them on later windows
   - Report the improvement over the best single model with a bootstrap interval
-  - [Lab 2.4: Stacking on rolling-origin windows (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D2_4_stack_forecasters_rolling.ipynb)
+  - [Lab 2.4: Stacking on rolling-origin windows (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb)
 
 ### Day 3: From forecast to order
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-404/slides/day3.md
   - Compute underage and overage costs from a cost table
   - Turn a critical ratio into an order quantity from quantile forecasts
   - Measure the cost of ordering the median instead
-  - [Lab 3.1: Newsvendor quantities (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D3_1_compute_newsvendor_quantities.ipynb)
+  - [Lab 3.1: Newsvendor quantities (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_1_compute_newsvendor_quantities.ipynb)
 - **Session 2: Optimising under capacity**
   - Write an order and truck plan as variables, constraints and an objective
   - Solve it with an open solver and read the solution
   - Find which constraint binds and what relaxing it is worth
-  - [Lab 3.2: Orders and trucks for one depot week (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D3_2_solve_order_truck.ipynb)
+  - [Lab 3.2: Orders and trucks for one depot week (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_2_solve_order_truck.ipynb)
 - **Session 3: Scoring by regret**
   - Compute the realised cost of a plan made from each forecaster
   - Compute regret against the plan made with hindsight
   - Compare the ranking by regret with the ranking by error
-  - [Lab 3.3: Regret against error (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D3_3_rank_three_forecasters.ipynb)
+  - [Lab 3.3: Regret against error (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_3_rank_three_forecasters.ipynb)
 - **Session 4: Uncertainty in the plan**
   - Simulate weekly demand scenarios with correlated days and products
   - Report shortage probability and fill rate of a fixed plan
   - Show how independence assumptions understate shortage risk
-  - [Lab 3.4: Stress-test the plan (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D3_4_stress_test_plan.ipynb)
+  - [Lab 3.4: Stress-test the plan (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_4_stress_test_plan.ipynb)
 
 ### Day 4: Shift and adoption
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-404/slides/day4.md
   - Name covariate, label and concept shift and a test for each
   - Run adversarial validation between training and deployment data
   - Read which features carry the shift
-  - [Lab 4.1: Adversarial validation (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D4_1_run_adversarial_validation.ipynb)
+  - [Lab 4.1: Adversarial validation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_1_run_adversarial_validation.ipynb)
 - **Session 2: Validating under shift**
   - Run random, grouped, temporal and region-held-out validation on one model
   - Compare each estimate with the error in the new region
   - Report error by region and customer segment before and after shift
-  - [Lab 4.2: Four schemes against deployed error (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D4_2_compare_random_grouped.ipynb)
+  - [Lab 4.2: Four schemes against deployed error (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_2_compare_random_grouped.ipynb)
 - **Session 3: Correcting for shift**
   - Recall split conformal intervals and the exchangeability they assume
   - Estimate density-ratio weights from an adversarial classifier
   - Apply weighted conformal intervals and check coverage in the new region
-  - [Lab 4.3: Weighted conformal intervals (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D4_3_apply_weighted_conformal.ipynb)
+  - [Lab 4.3: Weighted conformal intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_3_apply_weighted_conformal.ipynb)
 - **Session 4: Adoption conditions**
   - Check the licence of a model's weights and outputs against the intended use
   - Apply the classification level and the transfer rules to a deployment option
   - Write an adoption decision with its conditions and choose the capstone task
-  - [Lab 4.4: Licence, cost and residency (25 min)](https://sdaiaacademy.github.io/ds-404/labs/D4_4_complete_licence_cost.ipynb)
+  - [Lab 4.4: Licence, cost and residency (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_4_complete_licence_cost.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -221,4 +221,4 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 
 SDAIA Academy · Data Science Track · Advanced Modelling for Structured Data
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 64895a9
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit f78a9a7

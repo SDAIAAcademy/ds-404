@@ -197,7 +197,7 @@ Lab 1.1 · 25 min
 
 Tune a boosted-tree baseline under a fixed budget with grouped cross-validation: twenty random configurations on 5,000 orders, grouped by customer, against random K-fold, then a three-model ensemble (AI-off).
 
-[D1_1_tune_boosted_tree.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D1_1_tune_boosted_tree.ipynb)
+[D1_1_tune_boosted_tree.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb)
 
 - [ ] Load the orders and fix the budget (3 min)
 - [ ] Grouped folds by customer (5 min)
@@ -304,7 +304,7 @@ Lab 1.2 · 25 min
 
 Run a pretrained tabular model on the same splits; compare accuracy and run time: the same grouped folds of 2,000 orders, the model's own preprocessing, and a table that counts the baseline's tuning time.
 
-[D1_2_run_pretrained_tabular.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D1_2_run_pretrained_tabular.ipynb)
+[D1_2_run_pretrained_tabular.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb)
 
 - [ ] Who answers: the model or the stand-in (3 min)
 - [ ] Same folds, same metric (6 min)
@@ -392,7 +392,7 @@ Lab 1.3 · 25 min
 
 Plot both models across six training sizes, using supplied scores for the largest: repeated subsamples at 500 to 10,000 orders, intervals per point, and the supplied 50,000-order scores.
 
-[D1_3_plot_both_across.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D1_3_plot_both_across.ipynb)
+[D1_3_plot_both_across.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb)
 
 - [ ] The sizes and the repeats (4 min)
 - [ ] Score both models at each size (9 min)
@@ -480,7 +480,7 @@ Lab 1.4 · 25 min
 
 Check a claim for unequal tuning budgets and pretraining overlap: recount a vendor benchmark table at equal budgets, drop overlapping datasets and put an interval on the paired difference.
 
-[D1_4_check_claim_unequal.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D1_4_check_claim_unequal.ipynb)
+[D1_4_check_claim_unequal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb)
 
 - [ ] Read the claim and its table (4 min)
 - [ ] Equal budgets (6 min)
@@ -633,7 +633,7 @@ Lab 2.1 · 25 min
 
 Score zero-shot forecasts for 400 series against supplied benchmark backtests: the same four origins and 28-day horizon, scaled error, quantile loss and 80% coverage against a seasonal naive, a smoothing model and a tuned LightGBM.
 
-[D2_1_score_zero_shot.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_1_score_zero_shot.ipynb)
+[D2_1_score_zero_shot.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb)
 
 - [ ] Who answers, and the supplied backtests (3 min)
 - [ ] Zero-shot at four origins (7 min)
@@ -720,7 +720,7 @@ Lab 2.2 · 25 min
 
 Find the series groups, such as intermittent items, where the benchmark wins: classify by zero share and variability, compare methods per group and write a routing rule.
 
-[D2_2_find_series_groups.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_2_find_series_groups.ipynb)
+[D2_2_find_series_groups.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb)
 
 - [ ] Classify the series (7 min)
 - [ ] Scores by group (7 min)
@@ -816,7 +816,7 @@ Lab 2.3 · 25 min
 
 Add Ramadan and Eid covariates and measure holiday-week error: the 364-, 357- and 354-day lags, future covariates for the zero-shot model, and error split by holiday and ordinary weeks.
 
-[D2_3_add_ramadan_eid.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_3_add_ramadan_eid.ipynb)
+[D2_3_add_ramadan_eid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb)
 
 - [ ] Three lags: 364, 357 and 354 days (5 min)
 - [ ] Build the future covariates (6 min)
@@ -902,7 +902,7 @@ Lab 2.4 · 25 min
 
 Stack forecasters on rolling-origin windows and test the improvement against its interval: four fitted candidates, weights learned on earlier origins, a series bootstrap for the gain over the best single model.
 
-[D2_4_stack_forecasters_rolling.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_4_stack_forecasters_rolling.ipynb)
+[D2_4_stack_forecasters_rolling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb)
 
 - [ ] The four candidates and the windows (4 min)
 - [ ] Weights from earlier windows only (8 min)
@@ -1041,7 +1041,7 @@ Lab 3.1 · 25 min
 
 Compute newsvendor quantities from quantile forecasts for 20 products: underage and overage from the cost table, the critical ratio, the matching quantile of weekly demand and the cost of ordering the median.
 
-[D3_1_compute_newsvendor_quantities.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_1_compute_newsvendor_quantities.ipynb)
+[D3_1_compute_newsvendor_quantities.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_1_compute_newsvendor_quantities.ipynb)
 
 - [ ] Underage and overage from the cost table (5 min)
 - [ ] The critical ratio (4 min)
@@ -1130,7 +1130,7 @@ Lab 3.2 · 25 min
 
 Solve an order and truck-allocation programme for one depot week: 20 products, four suppliers, integer trucks, reefer and depot-space limits, solved with HiGHS through PuLP.
 
-[D3_2_solve_order_truck.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_2_solve_order_truck.ipynb)
+[D3_2_solve_order_truck.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_2_solve_order_truck.ipynb)
 
 - [ ] Variables and objective (6 min)
 - [ ] Constraints: trucks, reefers, space (7 min)
@@ -1205,7 +1205,7 @@ Lab 3.3 · 25 min
 
 Rank three forecasters by regret and by error: plans from each forecaster's quantiles over twelve weeks, realised cost, regret against hindsight and the two rankings side by side.
 
-[D3_3_rank_three_forecasters.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_3_rank_three_forecasters.ipynb)
+[D3_3_rank_three_forecasters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_3_rank_three_forecasters.ipynb)
 
 - [ ] Plans from three forecasters (6 min)
 - [ ] Realised cost (5 min)
@@ -1288,7 +1288,7 @@ Lab 3.4 · 25 min
 
 Stress-test the plan with simulated demand and report shortage risk: 2,000 scenarios, correlated and independent, shortage probability and fill rate per product.
 
-[D3_4_stress_test_plan.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D3_4_stress_test_plan.ipynb)
+[D3_4_stress_test_plan.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D3_4_stress_test_plan.ipynb)
 
 - [ ] Scenarios from the forecast (6 min)
 - [ ] Run the plan through them (6 min)
@@ -1417,7 +1417,7 @@ Lab 4.1 · 25 min
 
 Run adversarial validation between old depots and the new region: a classifier that separates them, its grouped AUC, the features that carry the shift, and the late rate and its link to distance on each side.
 
-[D4_1_run_adversarial_validation.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D4_1_run_adversarial_validation.ipynb)
+[D4_1_run_adversarial_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_1_run_adversarial_validation.ipynb)
 
 - [ ] Two samples: old depots and the north (3 min)
 - [ ] The adversarial classifier (8 min)
@@ -1486,7 +1486,7 @@ Lab 4.2 · 25 min
 
 Compare random, grouped and temporal validation with deployed error: the same model under four schemes, the error later measured in the north, and error by region and segment.
 
-[D4_2_compare_random_grouped.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D4_2_compare_random_grouped.ipynb)
+[D4_2_compare_random_grouped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_2_compare_random_grouped.ipynb)
 
 - [ ] One model, four schemes (8 min)
 - [ ] Deployed error in the north (5 min)
@@ -1558,7 +1558,7 @@ Lab 4.3 · 25 min
 
 Apply weighted conformal intervals and check coverage in the new region: delivery-hours intervals calibrated on old depots, weights from the adversarial classifier, coverage by region and segment.
 
-[D4_3_apply_weighted_conformal.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D4_3_apply_weighted_conformal.ipynb)
+[D4_3_apply_weighted_conformal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_3_apply_weighted_conformal.ipynb)
 
 - [ ] Split conformal on old depots (6 min)
 - [ ] Coverage in the north (4 min)
@@ -1637,7 +1637,7 @@ Lab 4.4 · 25 min
 
 Complete a licence, cost and residency table and choose the capstone task: two candidates per task, Bustan's classification register, deployment options and a go or no-go with reasons.
 
-[D4_4_complete_licence_cost.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D4_4_complete_licence_cost.ipynb)
+[D4_4_complete_licence_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_4_complete_licence_cost.ipynb)
 
 - [ ] The candidates and their licences (6 min)
 - [ ] Classification and residency (7 min)

@@ -138,7 +138,7 @@ Lab 2.1 · 25 min
 
 Score zero-shot forecasts for 400 series against supplied benchmark backtests: the same four origins and 28-day horizon, scaled error, quantile loss and 80% coverage against a seasonal naive, a smoothing model and a tuned LightGBM.
 
-[D2_1_score_zero_shot.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_1_score_zero_shot.ipynb)
+[D2_1_score_zero_shot.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb)
 
 - [ ] Who answers, and the supplied backtests (3 min)
 - [ ] Zero-shot at four origins (7 min)
@@ -225,7 +225,7 @@ Lab 2.2 · 25 min
 
 Find the series groups, such as intermittent items, where the benchmark wins: classify by zero share and variability, compare methods per group and write a routing rule.
 
-[D2_2_find_series_groups.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_2_find_series_groups.ipynb)
+[D2_2_find_series_groups.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb)
 
 - [ ] Classify the series (7 min)
 - [ ] Scores by group (7 min)
@@ -321,7 +321,7 @@ Lab 2.3 · 25 min
 
 Add Ramadan and Eid covariates and measure holiday-week error: the 364-, 357- and 354-day lags, future covariates for the zero-shot model, and error split by holiday and ordinary weeks.
 
-[D2_3_add_ramadan_eid.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_3_add_ramadan_eid.ipynb)
+[D2_3_add_ramadan_eid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb)
 
 - [ ] Three lags: 364, 357 and 354 days (5 min)
 - [ ] Build the future covariates (6 min)
@@ -407,7 +407,7 @@ Lab 2.4 · 25 min
 
 Stack forecasters on rolling-origin windows and test the improvement against its interval: four fitted candidates, weights learned on earlier origins, a series bootstrap for the gain over the best single model.
 
-[D2_4_stack_forecasters_rolling.ipynb](https://sdaiaacademy.github.io/ds-404/labs/D2_4_stack_forecasters_rolling.ipynb)
+[D2_4_stack_forecasters_rolling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb)
 
 - [ ] The four candidates and the windows (4 min)
 - [ ] Weights from earlier windows only (8 min)
