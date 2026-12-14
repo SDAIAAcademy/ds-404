@@ -1,24 +1,38 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 turns forecasts into decisions. Two days asked which model forecasts better; today asks what its forecasts cost Bustan when the capacity planner orders from them. Open with the review checkpoint, then go straight to the cost table: participants did the newsvendor pre-work, so check it rather than reteach it.</p></aside>
+  <aside class="notes"><p>Day 3 turns forecasts into decisions. DS-304 asked which forecaster is more accurate; today asks what its forecasts cost Bustan when the capacity planner orders from them. Open with the review checkpoint and the one recall slide on the supplied forecasts, then go straight to the cost table: participants did the newsvendor pre-work, so check it rather than reteach it.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
 <section class="slide" id="review-day2" data-lo="LO3">
   <div class="kicker">Review of Day 2</div>
-  <h2>Is a 0.4% gain worth four models?</h2>
+  <h2>Is a 0.001 gain worth four models?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Yesterday's stack beat the tuned LightGBM by 0.4% in scaled quantile loss, with a 95% interval from +0.0012 to +0.0028. What is still missing before the head of supply planning can decide?</p>
+    <p class="lead">Yesterday's stack lowered log loss by 0.0010 per order against the boosted model. Its 95% interval ran from -0.0021 to +0.0002. It runs four models instead of one. What do you tell the head of supply planning?</p>
     <div class="opts">
-      <div class="opt" data-why="Treats a significant gain as a decision: a real gain can still be too small to pay for itself">Nothing: the interval excludes zero, so adopt the stack</div>
-      <div class="opt" data-why="Asks for more of the same evidence: more origins would narrow the interval, not price the gain">Six more origins to narrow the interval</div>
-      <div class="opt" data-ok>What 0.4% less loss is worth in riyals, against the cost of running four models</div>
-      <div class="opt" data-why="Changes the comparison: the floor is not the alternative the head of supply planning is choosing between">A comparison with the seasonal naive floor</div>
+      <div class="opt" data-why="Reads a lower mean as a proven gain: the interval reaches zero">Adopt the stack, because its log loss is lower</div>
+      <div class="opt" data-ok>Keep the single model: the gain is inside the noise and costs four models</div>
+      <div class="opt" data-why="Swaps in a method that measured clearly worse: the average lost 0.0117 per order">Use the simple average instead, because it needs no weights</div>
+      <div class="opt" data-why="Asks for more of the same evidence: more customers narrow the interval but do not price the cost">Wait for more customers before deciding anything at all</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Error and running cost are in different units. Today puts forecast error into riyals: regret.</div>
+    <div class="callout tip why"><b>Why.</b> A gain inside its interval, bought with four models, does not pay. Today puts errors into riyals: regret.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Two minutes. Say that by the end of Session 3 the room will be able to answer it: regret is the riyal value of forecast error for a given decision.</p></aside>
+  <aside class="notes"><p>Answer: B. Two minutes. Then say where today goes: an error in log loss or quantile loss has no price yet; regret gives it one, for a given decision.</p></aside>
+</section>
+
+<section class="slide" data-label="Recall DS-304" id="recall-supplied-forecasts" data-lo="LO4">
+  <div class="kicker">Recall from DS-304, not retaught</div>
+  <h2>Today's quantile forecasts are supplied, made with DS-304's methods</h2>
+  <table class="t small">
+    <tr><th>Forecaster</th><th>What it is</th><th>Scaled quantile loss</th><th>80% band held</th></tr>
+    <tr><td>Seasonal naive</td><td>last week repeated: the floor</td><td>0.811</td><td>75%</td></tr>
+    <tr><td>Smoothing</td><td>exponential smoothing, weekday-adjusted</td><td>0.676</td><td>71%</td></tr>
+    <tr><td>LightGBM, tuned</td><td>one global boosted model, quantile objectives</td><td>0.491</td><td>81%</td></tr>
+    <tr><td>Zero-shot + covariates</td><td>a pretrained forecaster's slot, with Ramadan and Eid</td><td>0.559</td><td>74%</td></tr>
+  </table>
+  <p class="small mt-s">Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.</p>
+  <aside class="notes"><p>DS-304 owns how forecasts are made and backtested: rolling origins, the seasonal naive floor, moving Hijri holidays and zero-shot forecasters. Here they are inputs. The figures were computed from the supplied files labs/data/reference/benchmarks.npz and zero_shot.npz with U.score_long over the four scored origins (1,504 series-origins; products not yet launched are left out). The zero-shot slot was filled by the stand-in, not by a pretrained model; labs/_tools/make_reference.py can rewrite it with Chronos-2 in a Colab runtime. Remember the last column: three of four bands hold less than 80% of days. Sessions 1 and 4 come back to it.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -45,7 +59,7 @@
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>Order</b>rounded up to cases</div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> The mean is the right order only when a shortage and a leftover cost the same.</div>
-  <aside class="notes"><p>Press once per step. This is the pre-work result: the order that minimises expected cost is the quantile at the critical ratio. Connect it to yesterday's pinball slide: the pinball loss at tau is the newsvendor's cost with underage tau and overage one minus tau. Walk one product: P001 rice, underage SAR 14.10, overage SAR 1.85, ratio 0.88.</p></aside>
+  <aside class="notes"><p>Press once per step. This is the pre-work result: the order that minimises expected cost is the quantile at the critical ratio. Connect it to the pinball loss of Day 2, Session 3: the pinball loss at tau is the newsvendor's cost with underage tau and overage one minus tau. Walk one product: P001 rice, underage SAR 14.10, overage SAR 1.85, ratio 0.88.</p></aside>
 </section>
 
 <section class="slide" data-label="Ratios" id="ratios-by-category" data-lo="LO4">
@@ -68,7 +82,21 @@
 sd = np.sqrt((((q[:, 2] - q[:, 0]) / 2.563) ** 2).sum(axis=1))  # 0.1 to 0.9 spans 2.563 sd
 order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))</code></pre>
   <div class="callout warn small mt"><b>Two assumptions.</b> Days are independent and the bands are right. Session 4 tests both on Bustan's own errors.</div>
-  <aside class="notes"><p>The normal approximation for a weekly total is reasonable for products sold most days; it is poor for intermittent items, which is why Day 3's 20 products are staples, dairy and dates. Ask the room: with yesterday's coverage of 74% for an 80% band, is this sd too small or too large? Too small.</p></aside>
+  <aside class="notes"><p>The normal approximation for a weekly total is reasonable for products sold most days; it is poor for intermittent items, which is why Day 3's 20 products are staples, dairy and dates. Ask the room: with the supplied bands' coverage of 74% for an 80% band (the recall slide), is this sd too small or too large? Too small.</p></aside>
+</section>
+
+<section class="slide" data-label="Worked example" id="worked-order-p001" data-lo="LO4">
+  <div class="kicker">One product, step by step</div>
+  <h2>Rice P001: from two costs to an order of 527 cases</h2>
+  <table class="t small">
+    <tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
+    <tr><td>1. Critical ratio</td><td>14.10 / (14.10 + 1.85)</td><td>0.884</td></tr>
+    <tr><td>2. The week's median</td><td>sum of seven daily medians</td><td>459.75 cases</td></tr>
+    <tr><td>3. The week's spread</td><td>daily variances added, then the square root</td><td>56.0 cases</td></tr>
+    <tr><td>4. The quantile</td><td>459.75 + 1.195 × 56.0 = 526.6</td><td>order 527 cases</td></tr>
+  </table>
+  <p class="small mt-s">1.195 is the standard normal value with 88.4% below it. Expected cost: 175 Saudi riyals (SAR) a week, against SAR 360 for ordering the median.</p>
+  <aside class="notes"><p>From data/reference/d3_1.json (P001: underage SAR 14.10, overage SAR 1.85). Do the arithmetic with the room once, slowly, then let the lab do it for 20 products. Second-language participants often lose the thread at step 3: say it in words, "spreads do not add; their squares do". Rounding is always up, because the order is in whole cases.</p></aside>
 </section>
 
 <section class="slide" data-label="Median costs" id="median-costs-more" data-lo="LO4" data-minutes="3">
@@ -114,6 +142,17 @@ order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))</code></pre>
     <div class="card c-coral flat"><h4>Depot space</h4><p class="small mb0">200 m3 received a week at Riyadh. The newsvendor orders need 218.8.</p></div>
   </div>
   <aside class="notes"><p>The capacity planner owns these numbers (labs/data/trucks.json, synthetic). The newsvendor orders of Lab 3.1 are now targets: the programme decides how far below them to go, and where, when the targets do not fit. Ask: if you had to cut 19 m3 by hand, which products would you cut?</p></aside>
+</section>
+
+<section class="slide" data-label="In words" id="programme-in-words" data-lo="LO4">
+  <div class="kicker">The programme in plain words</div>
+  <h2>What the solver may change, what it pays, and what it must respect</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal flat"><h4>It may change</h4><p class="small mb0">Cases of each of the 20 products, and how many trucks and reefers each supplier sends. All whole numbers.</p></div>
+    <div class="card c-cyan flat"><h4>It pays</h4><p class="small mb0">Each trip, plus the newsvendor's rate for each case below or above the target.</p></div>
+    <div class="card c-coral flat"><h4>It must respect</h4><p class="small mb0">60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.</p></div>
+  </div>
+  <aside class="notes"><p>Read the three cards before the code slide. Variables, objective, constraints: every linear programme in the pre-work had these three parts. Ask a participant to say which card the depot limit belongs to and why the trip cost belongs to the middle card.</p></aside>
 </section>
 
 <section class="slide" data-label="The programme" id="integer-programme" data-lo="LO4">
@@ -198,7 +237,20 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>Regret</b>minus the hindsight cost</div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>Takeaway.</b> Without capacity limits the hindsight order is the demand itself, so regret is the realised cost.</div>
-  <aside class="notes"><p>Press once per step. Under the depot limit the hindsight plan would itself leave some demand unmet, so regret would be smaller than cost; Lab 3.3 leaves capacity out so that the comparison is about the forecasts alone. Regret is in riyals, which is what this morning's review asked for. Judging predictions by the decisions they cause is the idea behind decision-focused learning. Sources: Elmachtoub and Grigas, Smart "Predict, then Optimize" (arXiv 1710.08005).</p></aside>
+  <p class="small mt-s">DS-401's Bayesian decision table chooses an action by its expected cost before demand is known; regret scores the chosen action after demand is known.</p>
+  <aside class="notes"><p>Press once per step. Under the depot limit the hindsight plan would itself leave some demand unmet, so regret would be smaller than cost; Lab 3.3 leaves capacity out so that the comparison is about the forecasts alone. Regret is in riyals, the unit this morning's review was missing. Judging predictions by the decisions they cause is the idea behind decision-focused learning. Sources: Elmachtoub and Grigas, Smart "Predict, then Optimize" (arXiv 1710.08005).</p></aside>
+</section>
+
+<section class="slide" data-label="Regret example" id="regret-one-week" data-lo="LO4">
+  <div class="kicker">Regret for one product-week</div>
+  <h2>The same 27-case miss costs SAR 50 one way and SAR 381 the other</h2>
+  <table class="t small">
+    <tr><th>Rice P001, order 527 cases</th><th>Demand</th><th>Miss</th><th>Cost per case</th><th>Regret</th></tr>
+    <tr><td>A quiet week</td><td>500</td><td>27 left over</td><td>SAR 1.85</td><td>SAR 50</td></tr>
+    <tr><td>A busy week</td><td>554</td><td>27 short</td><td>SAR 14.10</td><td>SAR 381</td></tr>
+  </table>
+  <p class="small mt-s">With no capacity limit, the best order in hindsight equals the demand and costs nothing. So the regret is the whole cost.</p>
+  <aside class="notes"><p>Illustrative demands, not lab rows; the costs are P001's from the course's cost table. 27 times 1.85 is 49.95; 27 times 14.10 is 380.70. An error measure that charges both misses the same counts this product's two weeks as equally bad. This asymmetry, summed over 20 products and 12 weeks, is why the two rankings in the lab can disagree.</p></aside>
 </section>
 
 <section class="slide" data-label="Error vs regret" id="error-vs-regret" data-lo="LO4">
@@ -238,7 +290,7 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Why did the rankings flip?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">At the origin 2026-05-10 the zero-shot forecaster has the lower scaled quantile loss of the two, yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?</p>
+    <p class="lead">At the origin 2026-05-10, the zero-shot forecaster has the lower scaled quantile loss of the two. Yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?</p>
     <div class="opts">
       <div class="opt" data-why="Blames the measure, not the weighting: scaled quantile loss is a fair error measure, it just weighs products and quantiles differently from the cost">The scaled quantile loss was computed wrongly</div>
       <div class="opt" data-why="Assumes regret ignores the forecast: the orders come directly from each forecaster's quantiles">Regret depends on demand, not on the forecaster</div>
@@ -268,6 +320,17 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
   <aside class="notes"><p>The head of supply planning signs plans, not forecasts. The question she asks is how often a customer will be told "not this week", and whether shortages come one at a time or together. Expected cost answers neither.</p></aside>
 </section>
 
+<section class="slide" data-label="Two measures" id="shortage-and-fill" data-lo="LO4">
+  <div class="kicker">Two ways to report shortage</div>
+  <h2>Shortage probability counts bad weeks; fill rate counts cases served</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-coral flat"><h4>Shortage probability</h4><p class="small mb0">The share of weeks with any case short. A week 1 case short counts like a week 300 short.</p></div>
+    <div class="card c-teal flat"><h4>Fill rate</h4><p class="small mb0">Cases delivered divided by cases demanded. Order 527, demand 554: 527 / 554 = 95.1%.</p></div>
+  </div>
+  <div class="callout tip small mt"><b>Report both.</b> Customers feel the weeks; finance feels the cases.</div>
+  <aside class="notes"><p>The lab reports both per product over 2,000 simulated weeks. A product can run short in many weeks with a high fill rate (small misses), or rarely with a low fill rate (rare, deep misses). Ask which one the head of supply planning will hear about from customers: the weeks.</p></aside>
+</section>
+
 <section class="slide" data-label="Shared shocks" id="shared-shocks" data-lo="LO4">
   <div class="kicker">Building correlated scenarios</div>
   <h2>One shock shared by all products, one per product-week, one per day</h2>
@@ -283,7 +346,7 @@ daily = np.maximum(mu + scale * sd * z, 0)</code></pre>
   <div class="kicker">Lab 3.4, the course run, the zero-shot forecaster's past errors</div>
   <h2>The correlations are small; the errors spread about 30% wider than the bands</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-coral flat"><h4>Scale 1.29</h4><p class="small mb0">Errors spread 29% wider than the bands say, as Day 2's 74% coverage warned.</p></div>
+    <div class="card c-coral flat"><h4>Scale 1.29</h4><p class="small mb0">Errors spread 29% wider than the bands say, as the backtest's 74% coverage warned.</p></div>
     <div class="card c-teal flat"><h4>Across products 0.09</h4><p class="small mb0">Same-day errors of two products move together a little.</p></div>
     <div class="card c-cyan flat"><h4>Across days 0.04</h4><p class="small mb0">Within a week, one product's days are nearly independent.</p></div>
   </div>

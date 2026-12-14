@@ -3,8 +3,8 @@
 #
 # Day 3 · Session 3 (Scoring by regret) · 25 min.
 #
-# The head of supply planning must choose one forecaster for the weekly orders of the Riyadh depot. Day 2 ranked them
-# by error. Here you rank them by what their orders cost: for twelve weeks (three origins, four weeks each),
+# The head of supply planning must choose one forecaster for the weekly orders of the Riyadh depot. Backtests rank
+# forecasters by error. Here you rank them by what their orders cost: for twelve weeks (three origins, four weeks each),
 # each forecaster's quantiles become newsvendor orders for the 20 products, the orders meet the demand that
 # happened, and you compare the ranking by regret with the ranking by error.
 #
@@ -171,8 +171,8 @@ print(plan.pivot_table(index="category", columns="model", values="cost", aggfunc
 # %% [markdown]
 # ## 4 · Two rankings, side by side (8')
 #
-# The error of each forecaster on the same weeks and products: the scaled quantile loss (`sql`, Day 2's
-# measure) of its daily forecasts on the seven days of each week.
+# The error of each forecaster on the same weeks and products: the scaled quantile loss (`sql`, the error
+# measure of the supplied backtests) of its daily forecasts on the seven days of each week.
 #
 # ✏️ **Exercise** · Return, per forecaster and week, `sql` (mean over the 20 products). Then compare the
 # rankings: overall, per origin, and per week.

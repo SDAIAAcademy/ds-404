@@ -8,8 +8,8 @@
   <h2>Four days of evidence, then one adoption decision you defend</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal"><h4>Day 1 · Tables</h4><p class="small mb0">A tuned baseline, a pretrained tabular model, learning curves, a leaderboard claim.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Series</h4><p class="small mb0">Zero-shot forecasts on 400 series, by group, with Ramadan and Eid, and stacking.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Decisions</h4><p class="small mb0">Quantiles into orders and trucks; forecasters ranked by the regret they cause.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Stronger tables</h4><p class="small mb0">Customer rates out of fold, constraints, the loss for each decision, and stacking.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Decisions</h4><p class="small mb0">Supplied quantile forecasts into orders and trucks; forecasters ranked by regret.</p></div>
     <div class="card c-purple"><h4>Day 4 · Shift and adoption</h4><p class="small mb0">A new region: shift found, validated, corrected; licence, cost and residency.</p></div>
   </div>
   <div class="callout tip mt"><b>Day 5 · Capstone.</b> An evaluation protocol and an adoption decision for one task, in a public repository, defended before two assessors.</div>
@@ -24,14 +24,14 @@
     <div class="card c-teal"><h4>Sized</h4><p class="small mb0">A difference without an interval is an anecdote.</p></div>
     <div class="card c-coral"><h4>Decided</h4><p class="small mb0">Accuracy is one column. Cost, licence and the data's classification are the others.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.</div>
+  <div class="callout warn small mt"><b>AI policy.</b> Artificial intelligence (AI) off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.</div>
   <aside class="notes"><p>Say the AI policy aloud and why: the baseline of Lab 1.1 is the yardstick for the whole day, and the supervised check asks participants to choose a validation scheme, compute a newsvendor quantity and read a learning curve without help. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="bustan-food-wholesale">
   <div class="kicker">One case study all week</div>
   <h2>Bustan Food Wholesale wants to know which new models earn their place</h2>
-  <p class="lead">A fictional food wholesaler with depots in Riyadh, Jeddah, Dammam and Buraidah, and a new northern region around Hail and Tabuk.</p>
+  <p class="lead">A fictional food wholesaler with four depots in three established regions, and a new northern region.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>80,000 orders</h4><p class="small mb0">Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.</p></div>
     <div class="card c-cyan flat"><h4>400 demand series</h4><p class="small mb0">100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.</p></div>
@@ -87,9 +87,9 @@ uv run jupyter lab</code></pre>
     <tr><td>Configurations</td><td>20, drawn at random</td><td>More draws always find a luckier one</td></tr>
     <tr><td>Folds</td><td>5, grouped by customer</td><td>The estimate the search optimises</td></tr>
     <tr><td>Fits</td><td>100, plus 3 refits</td><td>The unit a pretrained model is compared in</td></tr>
-    <tr><td>Seconds</td><td>measured, on a laptop CPU</td><td>The cost the adoption memo reports</td></tr>
+    <tr><td>Seconds</td><td>measured, on a laptop's central processor (CPU)</td><td>The cost the adoption memo reports</td></tr>
   </table>
-  <div class="callout tip small mt"><b>A budget is part of the result.</b> "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot.</div>
+  <div class="callout tip small mt"><b>A budget is part of the result.</b> "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot. AUC is the area under the receiver operating characteristic curve.</div>
   <aside class="notes"><p>In the course run the 100 search fits took about 25 seconds on a laptop CPU at 5,000 orders. Random search beats a grid at the same budget when only a few parameters matter, which is usual for boosted trees (Bergstra and Bengio). Sources: Bergstra and Bengio, Random Search for Hyper-Parameter Optimization, JMLR 13 (2012).</p></aside>
 </section>
 
@@ -106,31 +106,18 @@ uv run jupyter lab</code></pre>
   <aside class="notes"><p>Ask why the best trees are so small: 5,000 orders and a target where much of the variation is the customer, which the model cannot see for a new customer. Deep trees memorise customers. The spread between the best and the worst of the 20 configurations was 0.037 AUC: that is what the budget buys.</p></aside>
 </section>
 
-<section class="slide" data-label="Customers repeat" id="customers-repeat" data-lo="LO1">
-  <div class="kicker">Why the folds must be grouped</div>
-  <h2>A customer seen in training is recognised, not predicted</h2>
+<section class="slide" data-label="Recall AE-201" id="recall-validation-tuning" data-lo="LO1">
+  <div class="kicker">Recall from AE-201, not retaught</div>
+  <h2>Grouped folds and random search come from AE-201; here they build the yardstick</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A customer's <b>distance and segment never change</b>: together they fingerprint the customer.</li>
-      <li>Some customers are late more often for reasons in no column: their street, their receiving hours.</li>
-      <li>Random folds put the same customer on both sides; the model learns the fingerprint.</li>
-      <li>Bustan predicts for <b>new and changing customers</b>, so the folds keep each customer on one side.</li>
+      <li>Customers repeat, and a customer's distance and segment never change.</li>
+      <li>Random folds let the model recognise them, so the folds keep each customer on one side.</li>
+      <li>The search draws 20 configurations at random and scores each on those folds.</li>
     </ul>
-    <div class="card c-coral"><h4>In the sample</h4><p class="small mb0">5,000 orders from fewer than 1,500 customers: most customers appear more than once.</p></div>
+    <div class="card c-coral"><h4>Measured in Lab 1.1</h4><p class="small mb0">Same model, 5,000 orders: random 5-fold 0.799, grouped 5-fold 0.779, held-out customers 0.785.</p></div>
   </div>
-  <aside class="notes"><p>The planted problem: every customer has a hidden effect on delay, and distance is a fixed property of the customer. Ask the room which other datasets have the same structure: patients with many visits, students with many courses, stores with many days. DS-305 covered grouped validation as a technique; here it decides which baseline counts.</p></aside>
-</section>
-
-<section class="slide" data-label="Three estimates" id="random-folds-flatter" data-lo="LO1">
-  <div class="kicker">Lab 1.1, the course run</div>
-  <h2>Random K-fold flattered the same model by 0.02 AUC</h2>
-  <div class="bars mt">
-    <div class="row"><span>Random 5-fold</span><div class="bar" style="--w:80%;--c:var(--coral)"></div><span class="val">0.799</span></div>
-    <div class="row"><span>Grouped 5-fold</span><div class="bar" style="--w:78%"></div><span class="val">0.779</span></div>
-    <div class="row"><span>Held-out customers</span><div class="bar" style="--w:78%;--c:var(--cyan)"></div><span class="val">0.785</span></div>
-  </div>
-  <p class="small mt">Same configuration, same 5,000 orders. The held-out set is 14,289 orders of customers the model never saw.</p>
-  <aside class="notes"><p>Numbers from the course's solution run of Lab 1.1 (data/reference/d1_1.json). Random folds were 0.014 above the held-out customers; grouped folds were 0.005 below. Point out that a 0.02 flattery is larger than most of the differences between models we will see today: an unfair split can decide a comparison on its own.</p></aside>
+  <aside class="notes"><p>AE-201 owns validation schemes, grouped and temporal splits, tuning and nested search: recall them, do not reteach them. Keep the measured fact: random folds were 0.014 above the held-out customers and grouped folds 0.005 below (data/reference/d1_1.json). A 0.02 flattery is larger than most differences between models this week, so an unfair split can decide a comparison on its own. Participants who did not take AE-201 should read its validation sessions before Day 2.</p></aside>
 </section>
 
 <section class="slide" data-label="Ensemble" id="top-three-ensemble" data-lo="LO1">
@@ -149,18 +136,18 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>Which estimate goes in the memo?</h2>
+  <h2>What must the baseline's record contain?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The data scientist's baseline scores 0.80 AUC under random 5-fold and 0.78 under 5-fold grouped by customer. Bustan will use the model on next quarter's orders, many from new customers. Which number goes in the memo?</p>
+    <p class="lead">Next week a colleague will score a pretrained model against your baseline. Which record lets that comparison be fair?</p>
     <div class="opts">
-      <div class="opt" data-why="Takes the higher score as the better one: a higher estimate from a leaky split is only more optimistic">0.80, because it is the model's best result</div>
-      <div class="opt" data-ok>0.78, because the folds keep each customer on one side</div>
-      <div class="opt" data-why="Averages two estimates as if both were honest: the average keeps half of the leak">0.79, the average of the two schemes</div>
-      <div class="opt" data-why="Treats the choice of split as a matter of taste: the deployment, not preference, decides which split is honest">Either, as long as the memo names the scheme</div>
+      <div class="opt" data-why="Gives a number without the folds or the budget: the challenger cannot be scored the same way">The baseline's best AUC and its winning configuration</div>
+      <div class="opt" data-ok>The customer folds, the metric, the search space, and the fits and seconds spent</div>
+      <div class="opt" data-why="Invites scoring on any rows: without the folds the two models meet different data">The trained model file, so the challenger can be compared on any data</div>
+      <div class="opt" data-why="One number from one split hides the tuning effort and cannot be paired fold by fold">The refitted ensemble and its held-out AUC of 0.784</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The model will meet customers it has not seen. Only grouped folds measure that; random folds let it recognise customers by their fixed fields.</div>
+    <div class="callout tip why"><b>Why.</b> A fair comparison reuses the same folds and metric, and states what the baseline's tuning cost.</div>
   </div>
-  <aside class="notes"><p>Answer: B. If many choose D, ask what decision the head of supply planning takes from the number: she cannot correct for a scheme she does not understand. If many choose C, point out that half a leak is still a leak.</p></aside>
+  <aside class="notes"><p>Answer: B. This record is the protocol that Lab 1.2 reuses: the supplied data/reference/d1_1.json holds the configuration, the budget and the scores, and U.grouped_folds rebuilds the same folds from the seed. If many choose D, ask how the colleague would pair their model's folds with a single held-out number.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
@@ -183,6 +170,7 @@ uv run jupyter lab</code></pre>
     <div class="step c-coral"><b>Output</b>probabilities, one forward pass</div>
   </div>
   <div class="callout tip small mt"><b>No parameter updates.</b> "Fit" stores the rows; the work happens at prediction.</div>
+  <p class="small mt-s"><b>Recall AE-201:</b> a challenger meets the baseline on the same folds. Today the challenger is pretrained, and we look inside it.</p>
   <aside class="notes"><p>The TabICL paper describes in-context learning on tables as setting the training data as context for the test data and predicting in a single forward pass without parameter updates. TabPFN and TabICL are both pretrained on synthetic datasets drawn from a prior, not on real company data. Sources: Qu et al., TabICL (arXiv 2502.05564); Qu et al., TabICLv2 (arXiv 2602.11139).</p></aside>
 </section>
 
@@ -195,7 +183,7 @@ uv run jupyter lab</code></pre>
       <tr><td>Fit</td><td>builds trees</td><td>stores rows</td></tr>
       <tr><td>Tuning</td><td>many fits</td><td>usually none</td></tr>
       <tr><td>Predict</td><td>walks trees: cheap</td><td>attends to training rows: grows with both sizes</td></tr>
-      <tr><td>Hardware</td><td>CPU</td><td>GPU for large tables</td></tr>
+      <tr><td>Hardware</td><td>CPU</td><td>graphics processor (GPU) for large tables</td></tr>
     </table>
     <div class="card c-coral"><h4>For Bustan</h4><p class="small mb0">Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.</p></div>
   </div>
@@ -461,11 +449,11 @@ U.mean_ci(diff)</code></pre>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow · Day 2</div>
-  <h2>Forecasting with pretrained models</h2>
-  <p class="lead">Zero-shot forecasts on 400 series against supplied backtests, the groups where a benchmark wins, Ramadan and Eid as covariates, and stacking.</p>
+  <h2>Stronger tabular models, built honestly</h2>
+  <p class="lead">The same orders, made stronger. Customer rates without leakage, constraints a planner signs, the loss each decision needs, and a stack that pays.</p>
   <ul class="bullets">
-    <li>Recall DS-304: the benchmark floor, rolling origins, MASE.</li>
-    <li>Colab users: Lab 2.1 installs a pretrained forecaster; start it early.</li>
+    <li>Keep today's protocol: Day 2 scores every change on the same held-out customers.</li>
+    <li>No download tomorrow: every lab runs on a laptop CPU.</li>
   </ul>
-  <aside class="notes"><p>Tell participants that Day 2 assumes rolling-origin backtesting from DS-304 and will not reteach it; one recap slide opens the day.</p></aside>
+  <aside class="notes"><p>Day 2 assumes AE-201's encoding basics and DS-301's Poisson and Tweedie families; each is recalled in one line, not retaught.</p></aside>
 </section>

@@ -204,7 +204,7 @@ U.save_reference("d3_1", {"products": p[["product", "category", "supplier", "und
 #
 # 1. A product's critical ratio is 0.27. Order above or below the median?
 # 2. Why is the weekly spread not seven times the daily spread?
-# 3. The forecaster's 80% bands held only 74% of the time on Day 2. What does that do to these orders?
+# 3. In their backtest, the zero-shot forecaster's 80% bands held only 74% of the days. What does that do to these orders?
 #
 # <details><summary>Answers</summary>
 #

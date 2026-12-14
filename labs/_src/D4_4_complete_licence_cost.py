@@ -12,7 +12,7 @@
 #
 # **Reference state.** `data/adoption/candidates.json` (licences checked on the official model pages in
 # November 2026), `data/adoption/classification_register.csv` (Bustan's register, kept by the data protection officer),
-# `data/adoption/cost_sheet.csv` (synthetic rates) and the results of Days 1 and 2 (`data/reference/`).
+# `data/adoption/cost_sheet.csv` (synthetic rates) and the results of Days 1 and 3 (`data/reference/`).
 #
 # **Tasks**
 # - [ ] 1 · The candidates and their licences (6')
@@ -175,12 +175,14 @@ U.check((cost.sar_per_month >= 0).all() and cost.sar_per_month.max() < 1000, "ev
 # The evidence of the course runs (stand-ins, not the pretrained models):
 
 # %%
-d12, d21 = U.reference("d1_2"), U.reference("d2_1")
+d12, d33 = U.reference("d1_2"), U.reference("d3_3")
 lg, st = d12["table"][0], d12["table"][1]
 diff = d12["diff"]
-sql = {r["model"]: r["sql"] for r in d21["table"]}
+reg = {r["model"]: r["regret"] for r in d33["overall"]}
+pd3 = d33["paired"]
 print(f"Day 1 (2,000 orders): tuned LightGBM AUC {lg['auc']:.3f}, pretrained slot {st['auc']:.3f}; difference {diff[0]:+.3f} ({diff[1]:+.3f} to {diff[2]:+.3f}); answered by: {d12['answered_by']}")
-print(f"Day 2 (400 series): scaled quantile loss LightGBM {sql['LightGBM (tuned)']:.3f}, zero-shot {sql['zero-shot']:.3f}; answered by: {d21['answered_by']}")
+print(f"Day 3 (20 products, 12 weeks): regret LightGBM SAR {reg['lightgbm']:,.0f}, zero-shot slot SAR {reg['zero_shot_cov']:,.0f}; "
+      f"weekly difference SAR {pd3['mean']:+,.0f} ({pd3['lo']:+,.0f} to {pd3['hi']:+,.0f}); supplied forecasts written by the stand-in")
 
 # %% [markdown]
 # ✏️ **Exercise** · Complete `decision` with one row per candidate: `decision` (`"go"`, `"go with conditions"`,
@@ -196,7 +198,7 @@ def decision() -> pd.DataFrame:
         {"model": "TabPFN-2.6", "decision": "no-go",
          "memo": "Non-commercial licence: weights and outputs may not steer Bustan's deliveries without a separate commercial licence."},
         {"model": "Chronos-2", "decision": "go with conditions",
-         "memo": "Apache-2.0, self-hosted in Riyadh; as a member for holiday windows only, if its stacking weight pays for its running cost."},
+         "memo": "Apache-2.0 and self-hosted in the Kingdom; a trial beside LightGBM on regret, since twelve weeks could not separate them."},
         {"model": "TimesFM 2.5", "decision": "not now",
          "memo": "Apache-2.0 on its model page; not evaluated in this course, so no evidence either way."},
     ])
