@@ -847,21 +847,21 @@
     {
       "id": "q-naive-encoding-01",
       "type": "single",
-      "prompt": "A pharmacy distributor predicts which orders will be returned. It encodes each of its 900 pharmacies by that pharmacy's return rate, computed on all training rows. Five-fold cross-validation gives an area under the curve (AUC) of 0.95. Without the pharmacy column it gives 0.81. On next month's orders from the same pharmacies, the encoded model scores 0.83. What explains the gap?",
+      "prompt": "A pharmacy distributor predicts which orders will be returned. It encodes each of its 1,200 pharmacies by that pharmacy's return rate, computed on all training rows. Five-fold cross-validation gives an area under the curve (AUC) of 0.93. Without the pharmacy column it gives 0.80. On next month's orders from the same pharmacies, the encoded model scores 0.82. What explains the gap?",
       "options": [
         "Next month's orders come from new pharmacies, so the encoded rate carries no information for them",
-        "Five folds are too few for 900 pharmacies; ten folds would have given a score near 0.83",
+        "Five folds are too few for 1,200 pharmacies; ten folds would have given a score near 0.82",
         "Return rates drift between months, so any encoding built on past rates loses most of its value",
         "Each row's own label was inside its pharmacy's rate, so cross-validation rewarded copying it"
       ],
       "correct": [
         3
       ],
-      "explanation": "The rate was computed on all training rows, so each row's own label was part of its value. For pharmacies with few orders the column nearly equals the label, and random folds cannot detect it. On later orders the label is not inside the rate, and the gain shrinks from 0.95 - 0.81 = 0.14 to 0.83 - 0.81 = 0.02. Out-of-fold rates with shrinkage give an honest estimate.",
+      "explanation": "The rate was computed on all training rows, so each row's own label was part of its value. For pharmacies with few orders the column nearly equals the label, and random folds cannot detect it. On later orders the label is not inside the rate, and the gain shrinks from 0.93 - 0.80 = 0.13 to 0.82 - 0.80 = 0.02. Out-of-fold rates with shrinkage give an honest estimate.",
       "misconceptions": [
         "Contradicts the scenario: the later orders come from the same pharmacies",
         "More folds do not help: in every fold the rate still contains the row's own label",
-        "Drift would not produce 0.95 in cross-validation, and the past rates still add 0.02",
+        "Drift would not produce 0.93 in cross-validation, and the past rates still add 0.02",
         ""
       ],
       "lo": [
