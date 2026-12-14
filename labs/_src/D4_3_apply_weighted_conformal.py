@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 pd.set_option("display.width", 160)

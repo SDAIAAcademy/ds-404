@@ -48,7 +48,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 
@@ -142,7 +142,7 @@ print("\ncorrelation of the out-of-fold predictions:\n", pd.DataFrame(np.corrcoe
 # ## 3 · Weights on the judged loss (5')
 #
 # The stacker is a logistic regression on the **logits** of the four out-of-fold probabilities: an intercept
-# and one weight per candidate, fitted on log loss, the loss Bustan's memo judges probabilities by. The weights
+# and one weight per candidate, fitted on log loss, the loss the memo of a fictional food wholesaler (the case organisation) judges probabilities by. The weights
 # are kept non-negative: a negative weight bets against a model, and such bets rarely survive new data.
 #
 # ✏️ **Exercise** · Complete `stack_fit`: return `[intercept, w1, w2, w3, w4]` minimising the log loss of

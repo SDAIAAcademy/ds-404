@@ -1,4 +1,4 @@
-"""Write the synthetic data of Bustan Food Wholesale (DS-404). Same bytes on every run (seed 404).
+"""Write the synthetic data of a fictional food wholesaler, the case organisation of DS-404. Same bytes on every run (seed 404).
 
     uv run python prepare_data.py
 
@@ -76,8 +76,8 @@ CATS = {  # category: (group, supplier, chilled, shelf_days, base level range)
 PLAN = [("rice_flour_sugar", 12), ("oil_canned", 10), ("beverages", 10), ("dairy_chilled", 8),
         ("dates_ramadan", 10), ("juices_ramadan", 10), ("specialty_imports", 13), ("catering_supplies", 12),
         ("new_lines", 15)]                                    # 100 products
-DEPOTS = [("RUH", "Riyadh", "central", 1.0), ("JED", "Jeddah", "western", 0.85),
-          ("DMM", "Dammam", "eastern", 0.6), ("BUR", "Buraidah", "central", 0.4)]
+DEPOTS = [("D5", "City C5", "central", 1.0), ("D4", "City C4", "western", 0.85),
+          ("D2", "City C2", "eastern", 0.6), ("D1", "City C1", "central", 0.4)]   # coded labels, no real places
 
 
 def products(rng) -> pd.DataFrame:
@@ -167,9 +167,9 @@ def orders(rng, cal: pd.DataFrame) -> pd.DataFrame:
             "u": rng.normal(0, 0.5, n), "size": rng.lognormal(0, 0.5, n),
         })
 
-    old = customers(1500, ["RUH", "BUR", "JED", "DMM"], False, 1)
-    new = customers(250, ["HAS", "TUU"], True, 7001)
-    region = {"RUH": "central", "BUR": "central", "JED": "western", "DMM": "eastern", "HAS": "northern", "TUU": "northern"}
+    old = customers(1500, ["D5", "D1", "D4", "D2"], False, 1)
+    new = customers(250, ["D3", "D6"], True, 7001)
+    region = {"D5": "central", "D1": "central", "D4": "western", "D2": "eastern", "D3": "northern", "D6": "northern"}
 
     def draw(cust, n, d0, d1, north: bool):
         w = cust["size"].to_numpy()
@@ -237,20 +237,20 @@ def adoption():
     cands = [
         {"task": "late-delivery risk (tables)", "model": "TabICLv2", "kind": "pretrained tabular model",
          "weights_licence": "BSD-3-Clause", "commercial_use": "yes", "outputs_restricted": "no",
-         "deployment": ["self-hosted in Bustan's data centre in Riyadh", "Google Colab (Google-run machines, location not chosen by the user)"],
+         "deployment": ["self-hosted in the wholesaler's data centre in the Kingdom", "Google Colab (Google-run machines, location not chosen by the user)"],
          "source": "https://github.com/soda-inria/tabicl"},
         {"task": "late-delivery risk (tables)", "model": "TabPFN-2.6", "kind": "pretrained tabular model",
          "weights_licence": "TabPFN-2.6 Non-Commercial License", "commercial_use": "no: needs a separate commercial licence",
          "outputs_restricted": "yes: outputs for non-commercial purposes only",
-         "deployment": ["self-hosted in Bustan's data centre in Riyadh", "the vendor's hosted service outside the Kingdom"],
+         "deployment": ["self-hosted in the wholesaler's data centre in the Kingdom", "the vendor's hosted service outside the Kingdom"],
          "source": "https://huggingface.co/Prior-Labs/tabpfn_2_6"},
         {"task": "daily demand (series)", "model": "Chronos-2", "kind": "pretrained forecaster",
          "weights_licence": "Apache-2.0", "commercial_use": "yes", "outputs_restricted": "no",
-         "deployment": ["self-hosted in Bustan's data centre in Riyadh", "a cloud endpoint in a region outside the Kingdom"],
+         "deployment": ["self-hosted in the wholesaler's data centre in the Kingdom", "a cloud endpoint in a region outside the Kingdom"],
          "source": "https://huggingface.co/amazon/chronos-2"},
         {"task": "daily demand (series)", "model": "TimesFM 2.5", "kind": "pretrained forecaster",
          "weights_licence": "Apache-2.0", "commercial_use": "yes", "outputs_restricted": "no",
-         "deployment": ["self-hosted in Bustan's data centre in Riyadh"],
+         "deployment": ["self-hosted in the wholesaler's data centre in the Kingdom"],
          "source": "https://huggingface.co/google/timesfm-2.5-200m-pytorch"},
     ]
     register = pd.DataFrame([
@@ -263,7 +263,7 @@ def adoption():
         {"dataset": "driver records (tenure, routes)", "level": "Restricted", "personal_data": "yes",
          "note": "employee data"},
     ])
-    costs = pd.DataFrame([  # synthetic internal rates of Bustan: illustrative, not market prices
+    costs = pd.DataFrame([  # synthetic internal rates of the wholesaler: illustrative, not market prices
         {"option": "self-hosted CPU server (existing)", "sar_per_hour": 4.0},
         {"option": "self-hosted GPU server (to buy or lease)", "sar_per_hour": 38.0},
         {"option": "hosted service, per 1,000 predictions", "sar_per_hour": None, "sar_per_1000": 6.0},
@@ -290,7 +290,7 @@ def main():
               "reefer": {"m3": 40.0, "kg": 14000, "sar_per_trip": 3200, "available_per_week": 2},
               "depot_inbound_m3_per_week": 200.0, "suppliers": {"S1": "dry goods", "S2": "beverages",
                                                                  "S3": "chilled dairy (reefer only)", "S4": "dates and catering"},
-              "note": "synthetic rates of Bustan Food Wholesale, not market prices"}
+              "note": "synthetic rates of the wholesaler, not market prices"}
     (DATA / "trucks.json").write_text(json.dumps(trucks, indent=1) + "\n", encoding="utf-8", newline="\n")
     leaderboard(rng).to_csv(DATA / "leaderboard_claim.csv", index=False, lineterminator="\n")
     cands, register, costs = adoption()

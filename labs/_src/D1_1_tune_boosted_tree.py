@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (Tuned boosted trees first) · 25 min.
 #
-# Before any pretrained model is tested, Bustan needs a baseline that was given a fair chance: a LightGBM
+# Before any pretrained model is tested, a fictional food wholesaler (the case organisation) needs a baseline that was given a fair chance: a LightGBM
 # model tuned by random search under a stated budget, validated with folds that keep each customer on one
 # side. You fix the budget, write the grouped folds and the search, see how much random K-fold flatters the
 # model, and average the three best configurations.
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 import time
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 
@@ -212,7 +212,7 @@ U.save_reference("d1_1", summary)
 # <details><summary>Answers</summary>
 #
 # 1. Random folds put a customer's orders on both sides, and the model recognises customers by fixed fields
-#    (distance, segment). New customers are what Bustan predicts for: use grouped folds or held-out customers.
+#    (distance, segment). New customers are what the wholesaler predicts for: use grouped folds or held-out customers.
 # 2. The tuning budget in fits and seconds, the fit and predict time of each model, and the same folds and
 #    metric for both.
 # 3. AUC and the cost decisions of Day 3 use the ranking and the probability; averaging classes throws both away.

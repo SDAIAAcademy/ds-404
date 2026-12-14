@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 2 (Constraints that encode what you know) · 25 min.
 #
-# Every planner at Bustan knows that a farther delivery is not safer, that a fuller truck is not faster and
+# Every planner at a fictional food wholesaler (the case organisation) knows that a farther delivery is not safer, that a fuller truck is not faster and
 # that an experienced driver is not slower. A boosted model does not know it. You sweep distance through a
 # fitted model and count the orders whose risk falls as the trip gets longer, then forbid it with monotone
 # constraints and measure what the constraint costs on grouped folds and what it does on the new northern
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 

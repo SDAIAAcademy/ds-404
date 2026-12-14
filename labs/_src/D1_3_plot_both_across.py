@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 3 (Learning curves decide) · 25 min.
 #
-# One comparison at 2,000 orders is one point. Bustan has 500 orders for a new customer segment and 50,000
+# One comparison at 2,000 orders is one point. A fictional food wholesaler (the case organisation) has 500 orders for a new customer segment and 50,000
 # for its oldest depots, so the question is where each approach wins. You score the tuned baseline and the
 # pretrained model on repeated subsamples at five training sizes, put an interval on every point, add the
 # supplied scores at 50,000 orders and read the curves.
@@ -43,7 +43,7 @@ sys.path.insert(0, os.getcwd())
 import time
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 

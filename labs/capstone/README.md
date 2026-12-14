@@ -35,6 +35,6 @@ Copy `TEMPLATE.md` to your repository as its `README.md` and fill it in.
 
 ## Starting points in this repository
 
-- `labs/bustan.py`: loaders, grouped and random folds, the tuned-ensemble procedure, bootstrap intervals (also over whole customers), the scoring functions and the zero-shot helper.
+- `labs/wholesale.py`: loaders, grouped and random folds, the tuned-ensemble procedure, bootstrap intervals (also over whole customers), the scoring functions and the zero-shot helper.
 - `labs/solutions/`: every lab as the course ran it. Reuse the code; cite which lab it came from.
 - `labs/data/adoption/`: the candidate cards and the classification register. Re-check every licence on the model's official page on the day you submit, and write the date.

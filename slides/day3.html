@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 turns forecasts into decisions. DS-304 asked which forecaster is more accurate; today asks what its forecasts cost Bustan when the capacity planner orders from them. Open with the review checkpoint and the one recall slide on the supplied forecasts, then go straight to the cost table: participants did the newsvendor pre-work, so check it rather than reteach it.</p></aside>
+  <aside class="notes"><p>Day 3 turns forecasts into decisions. DS-304 asked which forecaster is more accurate; today asks what its forecasts cost a fictional food wholesaler (the case organisation) when the capacity planner orders from them. Open with the review checkpoint and the one recall slide on the supplied forecasts, then go straight to the cost table: participants did the newsvendor pre-work, so check it rather than reteach it.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -45,7 +45,7 @@
     <div class="card c-coral flat"><h4>Underage: one case short</h4><p class="small mb0">The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.</p></div>
     <div class="card c-teal flat"><h4>Overage: one case left over</h4><p class="small mb0">Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.</p></div>
   </div>
-  <div class="callout note small mt">Bustan's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.</div>
+  <div class="callout note small mt">The wholesaler's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.</div>
   <aside class="notes"><p>The goodwill share and the spoilage share are the two numbers participants will argue about; they are business judgements, which is the point. Ask the room which of the two the capacity planner would know and which the head of supply planning would have to decide. The lab's stretch doubles the goodwill of the dates before Eid al-Adha.</p></aside>
 </section>
 
@@ -63,7 +63,7 @@
 </section>
 
 <section class="slide" data-label="Ratios" id="ratios-by-category" data-lo="LO4">
-  <div class="kicker">Lab 3.1, the course run, 20 products at the Riyadh depot</div>
+  <div class="kicker">Lab 3.1, the course run, 20 products at depot D5</div>
   <h2>Same forecaster, opposite decisions: dry goods above the median, dairy below it</h2>
   <table class="t small">
     <tr><th>Category</th><th>Critical ratio</th><th>Order</th></tr>
@@ -81,7 +81,7 @@
   <pre class="code s" data-file="labs/_src/D3_1_compute_newsvendor_quantities.py"><code class="language-python">mu = q[:, 1].sum(axis=1)                                    # sum of daily medians
 sd = np.sqrt((((q[:, 2] - q[:, 0]) / 2.563) ** 2).sum(axis=1))  # 0.1 to 0.9 spans 2.563 sd
 order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))</code></pre>
-  <div class="callout warn small mt"><b>Two assumptions.</b> Days are independent and the bands are right. Session 4 tests both on Bustan's own errors.</div>
+  <div class="callout warn small mt"><b>Two assumptions.</b> Days are independent and the bands are right. Session 4 tests both on the wholesaler's own errors.</div>
   <aside class="notes"><p>The normal approximation for a weekly total is reasonable for products sold most days; it is poor for intermittent items, which is why Day 3's 20 products are staples, dairy and dates. Ask the room: with the supplied bands' coverage of 74% for an 80% band (the recall slide), is this sd too small or too large? Too small.</p></aside>
 </section>
 
@@ -139,7 +139,7 @@ order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))</code></pre>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal flat"><h4>Trucks</h4><p class="small mb0">60 m3 and 20 tonnes, SAR 2,400 a trip, one supplier per truck.</p></div>
     <div class="card c-cyan flat"><h4>Reefers</h4><p class="small mb0">Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.</p></div>
-    <div class="card c-coral flat"><h4>Depot space</h4><p class="small mb0">200 m3 received a week at Riyadh. The newsvendor orders need 218.8.</p></div>
+    <div class="card c-coral flat"><h4>Depot space</h4><p class="small mb0">200 m3 received a week at depot D5. The newsvendor orders need 218.8.</p></div>
   </div>
   <aside class="notes"><p>The capacity planner owns these numbers (labs/data/trucks.json, synthetic). The newsvendor orders of Lab 3.1 are now targets: the programme decides how far below them to go, and where, when the targets do not fit. Ask: if you had to cut 19 m3 by hand, which products would you cut?</p></aside>
 </section>
@@ -295,7 +295,7 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
       <div class="opt" data-why="Blames the measure, not the weighting: scaled quantile loss is a fair error measure, it just weighs products and quantiles differently from the cost">The scaled quantile loss was computed wrongly</div>
       <div class="opt" data-why="Assumes regret ignores the forecast: the orders come directly from each forecaster's quantiles">Regret depends on demand, not on the forecaster</div>
       <div class="opt" data-ok>Its errors fell where they cost most: dairy overage and the Eid al-Adha week</div>
-      <div class="opt" data-why="Reads a flip at one origin as a verdict: over twelve weeks the ranking returns">Smoothing is the better forecaster for Bustan</div>
+      <div class="opt" data-why="Reads a flip at one origin as a verdict: over twelve weeks the ranking returns">Smoothing is the better forecaster for the wholesaler</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Regret weighs each error by its cost per case and by the quantile the order uses; error weighs them all alike.</div>
   </div>
@@ -405,7 +405,7 @@ daily = np.maximum(mu + scale * sd * z, 0)</code></pre>
     <div class="card c-cyan"><h4>Decide together</h4><p class="small mb0">Trucks and space make orders compete; price a constraint by re-solving.</p></div>
     <div class="card c-coral"><h4>Regret and risk</h4><p class="small mb0">Rank forecasters in riyals, with an interval; stress the plan before signing.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the number they would put in front of the head of supply planning tomorrow morning: most pick the bad-week shortage cost. Tomorrow's question is whether any of this still holds when Bustan opens the north.</p></aside>
+  <aside class="notes"><p>Ask each participant for the number they would put in front of the head of supply planning tomorrow morning: most pick the bad-week shortage cost. Tomorrow's question is whether any of this still holds when the wholesaler opens the north.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
@@ -416,5 +416,5 @@ daily = np.maximum(mu + scale * sd * z, 0)</code></pre>
     <li>Unfinished labs from today can be finished at home; every Day 4 lab starts from supplied files.</li>
     <li>Skim the Personal Data Protection Law's transfer regulation summary in the course README.</li>
   </ul>
-  <aside class="notes"><p>Day 4 Session 4 uses Bustan's classification register and the national references listed in the README; nothing needs installing beyond the course environment.</p></aside>
+  <aside class="notes"><p>Day 4 Session 4 uses the wholesaler's classification register and the national references listed in the README; nothing needs installing beyond the course environment.</p></aside>
 </section>

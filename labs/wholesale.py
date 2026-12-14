@@ -1,9 +1,9 @@
 """Helpers shared by every lab of DS-404 Advanced Modelling for Structured Data.
 
-The case: Bustan Food Wholesale, a fictional food wholesaler (four depots in three established regions and a
+The case: a fictional food wholesaler, the case organisation (four depots in three established regions and a
 new northern region). All data is synthetic (prepare_data.py, seed 404).
 
-    import bustan as U
+    import wholesale as U
     o = U.orders()                         # 80,000 orders: features, delivery hours, late
     X, y = U.xy(o)                         # the model features and the late flag
     S = U.day2_split()                     # Day 2: training orders, later orders, new customers, the north
@@ -11,7 +11,7 @@ new northern region). All data is synthetic (prepare_data.py, seed 404).
     q, info = U.zero_shot(contexts, ...)   # a pretrained forecaster in Colab, the stand-in elsewhere
     U.check(cond, "what is true")          # a tick, or stops with what went wrong
 
-Quick mode: BUSTAN_QUICK=1 makes every lab smaller (fewer rows, series, repeats, configurations).
+Quick mode: WHOLESALE_QUICK=1 makes every lab smaller (fewer rows, series, repeats, configurations).
 """
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ import pandas as pd
 LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 REF = DATA / "reference"
-QUICK = os.getenv("BUSTAN_QUICK", "0") == "1"
-WRITE_REF = os.getenv("BUSTAN_WRITE_REF", "0") == "1"
+QUICK = os.getenv("WHOLESALE_QUICK", "0") == "1"
+WRITE_REF = os.getenv("WHOLESALE_WRITE_REF", "0") == "1"
 IN_COLAB = "google.colab" in sys.modules
 SEED = 404
 
@@ -45,7 +45,7 @@ warnings.filterwarnings("ignore", message=".*non-interactive.*")    # scripts dr
 
 
 def pick(full, quick):
-    """The small value in quick mode (BUSTAN_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (WHOLESALE_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -139,7 +139,7 @@ def reference(name: str):
 
 
 def save_reference(name: str, obj) -> None:
-    """Write a reference result; only the course's own run does this (BUSTAN_WRITE_REF=1)."""
+    """Write a reference result; only the course's own run does this (WHOLESALE_WRITE_REF=1)."""
     if WRITE_REF and not QUICK:
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_text(json.dumps(_plain(obj), indent=1, ensure_ascii=False) + "\n",
@@ -230,7 +230,7 @@ def tabular_model():
 
     Returns (model, info). info["live"] is True only when a real pretrained model answers.
     """
-    if os.getenv("BUSTAN_PRETRAINED", "auto") != "standin":
+    if os.getenv("WHOLESALE_PRETRAINED", "auto") != "standin":
         try:
             from tabicl import TabICLClassifier       # installed only in Colab: its weights download there
             return TabICLClassifier(n_estimators=pick(8, 4)), {"model": "TabICL (pretrained)", "live": True}
@@ -519,7 +519,7 @@ def zero_shot(contexts, index, h: int = H, covariates: bool = False):
     past = state_codes(index) if covariates else None
     fut_days = pd.date_range(index[-1] + pd.Timedelta(days=1), periods=h, freq="D")
     fut = state_codes(fut_days) if covariates else None
-    if os.getenv("BUSTAN_PRETRAINED", "auto") != "standin":
+    if os.getenv("WHOLESALE_PRETRAINED", "auto") != "standin":
         try:
             q = _chronos(contexts, index, h, past, fut)
             return np.clip(q, 0, None), {"model": "Chronos-2 (pretrained)", "live": True, "seconds": time.perf_counter() - t0}
@@ -577,10 +577,10 @@ def week_inputs(model: str = "zero_shot_cov", origin_index: int = PLAN_ORIGIN, w
 
 
 def day3_products() -> pd.DataFrame:
-    """The 20 products Day 3 plans for, at the Riyadh depot, with their costs per case."""
+    """The 20 products Day 3 plans for, at depot D5, with their costs per case."""
     p = products()
     pick20 = p[p.group.isin(["smooth", "seasonal"])].groupby("supplier").head(5).reset_index(drop=True)
-    pick20["series"] = pick20["product"] + "-RUH"
+    pick20["series"] = pick20["product"] + "-D5"
     margin = pick20.price - pick20.unit_cost
     weekly_hold = pick20.unit_cost * 0.004 * 7                                  # cost of capital and space per week
     spoil = np.where(pick20.shelf_days <= 30, 0.6 * pick20.unit_cost, 0.0)       # a chilled leftover is mostly lost

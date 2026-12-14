@@ -4,7 +4,7 @@
 # Day 3 · Session 2 (Optimising under capacity) · 25 min.
 #
 # The newsvendor quantities of Lab 3.1 ignore that products share trucks, that chilled dairy needs one of two
-# reefers, and that the Riyadh depot can receive only 200 cubic metres a week. You write the week as an
+# reefers, and that depot D5 of a fictional food wholesaler (the case organisation) can receive only 200 cubic metres a week. You write the week as an
 # integer programme (whole cases, whole trucks), solve it with HiGHS through PuLP, read the plan and find which
 # constraint binds and what one more unit of it is worth.
 #
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
 import pulp
-import bustan as U
+import wholesale as U
 
 pd.set_option("display.width", 160)
 p = U.week_inputs()
@@ -67,7 +67,7 @@ SUPPLIERS = sorted(p.supplier.unique())
 
 def build(p: pd.DataFrame, T: dict):
     # BEGIN SOLUTION
-    prob = pulp.LpProblem("bustan_week", pulp.LpMinimize)
+    prob = pulp.LpProblem("depot_week", pulp.LpMinimize)
     q = {i: prob.add_variable(f"q_{r['product']}", lowBound=0, cat="Integer") for i, r in p.iterrows()}
     short = {i: prob.add_variable(f"short_{r['product']}", lowBound=0) for i, r in p.iterrows()}
     over = {i: prob.add_variable(f"over_{r['product']}", lowBound=0) for i, r in p.iterrows()}
@@ -82,7 +82,7 @@ def build(p: pd.DataFrame, T: dict):
 
 # %%
 def ref_build(p, T):
-    prob = pulp.LpProblem("bustan_week", pulp.LpMinimize)
+    prob = pulp.LpProblem("depot_week", pulp.LpMinimize)
     q = {i: prob.add_variable(f"q_{r['product']}", lowBound=0, cat="Integer") for i, r in p.iterrows()}
     short = {i: prob.add_variable(f"short_{r['product']}", lowBound=0) for i, r in p.iterrows()}
     over = {i: prob.add_variable(f"over_{r['product']}", lowBound=0) for i, r in p.iterrows()}

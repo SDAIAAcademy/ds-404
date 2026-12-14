@@ -1,6 +1,6 @@
 # Answer key
 
-For trainers. The answers to the checkpoint questions at the end of every lab notebook, and the letters of the right options in the decks' checkpoints. The reference numbers each lab produced are in `labs/data/reference/<lab>.json`.
+For trainers. The case is a fictional food wholesaler (the case organisation), called the wholesaler below. The answers to the checkpoint questions at the end of every lab notebook, and the letters of the right options in the decks' checkpoints. The reference numbers each lab produced are in `labs/data/reference/<lab>.json`.
 
 ## Deck checkpoints
 
@@ -38,7 +38,7 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 **Answers**
 
 1. Random folds put a customer's orders on both sides, and the model recognises customers by fixed fields
-   (distance, segment). New customers are what Bustan predicts for: use grouped folds or held-out customers.
+   (distance, segment). New customers are what the wholesaler predicts for: use grouped folds or held-out customers.
 2. The tuning budget in fits and seconds, the fit and predict time of each model, and the same folds and
    metric for both.
 3. AUC and the cost decisions of Day 3 use the ranking and the probability; averaging classes throws both away.
@@ -81,13 +81,13 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 
 1. Which single column of the table voids the "35 of 36" most?
 2. A dataset is public and the vendor's model card lists it among its validation suites. Keep it?
-3. The clean small-data slice favours the pretrained model. What would make you act on it at Bustan?
+3. The clean small-data slice favours the pretrained model. What would make you act on it at the wholesaler?
 
 **Answers**
 
 1. `gbm_trials_as_claimed`: zero tuning trials against a model that ensembles eight passes.
 2. No: it was used to select the model, so it cannot also judge it.
-3. The same sign on Bustan's own curve at Bustan's sizes, with an interval that excludes zero.
+3. The same sign on the wholesaler's own curve at the wholesaler's sizes, with an interval that excludes zero.
 
 ## Lab 2.1 · Customer late rates, out of fold
 
@@ -270,6 +270,6 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 **Answers**
 
 1. No: the data, its residency and the evidence of accuracy still decide.
-2. The user does not choose where the machine runs, so Bustan cannot show the data stayed in the Kingdom.
+2. The user does not choose where the machine runs, so the wholesaler cannot show the data stayed in the Kingdom.
 3. The licence: TabPFN-2.6's outputs are for non-commercial use only.
 

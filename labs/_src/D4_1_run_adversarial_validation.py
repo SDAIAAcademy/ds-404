@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 1 (Detecting shift) · 25 min.
 #
-# Bustan opened the northern region (Hail and Tabuk depots) on 24 August 2025. Its operations manager wants
+# A fictional food wholesaler (the case organisation) opened the northern region (depots D3 and D6, in Cities C3 and C6) on 24 August 2025. Its operations manager wants
 # the late-delivery model of the old depots to warn his dispatchers too. Before anyone trusts it there, you test
 # whether the northern orders look like the orders the model learned from: a classifier that tries to tell
 # them apart. If it can, the data has shifted, and its most useful features say where.
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 pd.set_option("display.width", 160)

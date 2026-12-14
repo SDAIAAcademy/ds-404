@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 1 (Asymmetric costs) · 25 min.
 #
-# The capacity planner orders each week for the Riyadh depot. A case short costs Bustan its margin and some of the
+# The capacity planner orders each week for depot D5 (City C5) of a fictional food wholesaler (the case organisation). A case short costs the wholesaler its margin and some of the
 # customer's goodwill; a case left over costs holding, and for chilled dairy most of its value. You turn the
 # cost table into a critical ratio per product, turn daily quantile forecasts into weekly ones, order the
 # matching quantile for 20 products, and measure what ordering the median would cost instead.
@@ -40,7 +40,7 @@ sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
 from scipy import stats
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 pd.set_option("display.width", 160)

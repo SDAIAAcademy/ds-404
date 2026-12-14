@@ -155,7 +155,7 @@
     {
       "id": "q-grouped-cv-01",
       "type": "single",
-      "prompt": "Bustan's 1,500 customers each place dozens of orders. The late-delivery model will score orders from customers it has never seen. Which cross-validation estimates that?",
+      "prompt": "The wholesaler's 1,500 customers each place dozens of orders. The late-delivery model will score orders from customers it has never seen. Which cross-validation estimates that?",
       "options": [
         "Folds grouped by customer, so that no customer is on both sides",
         "Random 5-fold, because it uses every order and gives the most stable estimate",
@@ -576,10 +576,10 @@
     {
       "id": "q-licence-outputs-01",
       "type": "single",
-      "prompt": "A model's weights are free to download, but its licence says its outputs may be used for non-commercial purposes only. Bustan wants it to set weekly orders. What follows?",
+      "prompt": "A model's weights are free to download, but its licence says its outputs may be used for non-commercial purposes only. The wholesaler wants it to set weekly orders. What follows?",
       "options": [
         "Allowed: downloading was free",
-        "Allowed if it runs on Bustan's own servers",
+        "Allowed if it runs on the wholesaler's own servers",
         "Allowed once its accuracy beats the baseline",
         "Not allowed without a separate commercial licence"
       ],
@@ -606,7 +606,7 @@
     {
       "id": "q-residency-01",
       "type": "single",
-      "prompt": "Bustan's order records hold customer ids of sole traders. A candidate runs only as a cloud endpoint outside the Kingdom. What must happen before those records are sent?",
+      "prompt": "The wholesaler's order records hold customer ids of sole traders. A candidate runs only as a cloud endpoint outside the Kingdom. What must happen before those records are sent?",
       "options": [
         "Nothing more, provided the records are encrypted in transit and the provider deletes them after every single run",
         "A lawful purpose, a transfer risk assessment and safeguards under the data protection law, or self-hosting",
@@ -666,9 +666,9 @@
     {
       "id": "q-four-checks-01",
       "type": "single",
-      "prompt": "A candidate has an Apache-2.0 licence, can be self-hosted in Riyadh and costs little to run, but it was never evaluated on Bustan's data. What is the right decision today?",
+      "prompt": "A candidate has an Apache-2.0 licence, can be self-hosted in the Kingdom and costs little to run, but it was never evaluated on the wholesaler's data. What is the right decision today?",
       "options": [
-        "Not now: evaluate it on Bustan's data first",
+        "Not now: test it on the wholesaler's data first",
         "Go: the licence, residency and cost all allow it",
         "No-go: unevaluated models are never adopted",
         "Go with conditions: monitor it after adoption"
@@ -676,7 +676,7 @@
       "correct": [
         0
       ],
-      "explanation": "Accuracy is one of the four checks; without evidence on Bustan's data it is not met yet.",
+      "explanation": "Accuracy is one of the four checks; without evidence on the wholesaler's data it is not met yet.",
       "misconceptions": [
         "",
         "Skips the accuracy check",

@@ -9,7 +9,7 @@ data/reference/benchmarks.npz   rolling-origin backtests of three benchmarks: a 
                                 smoothing model (exponential smoothing on a weekday-adjusted series) and a tuned
                                 global LightGBM with quantile objectives; six origins, 28 days, quantiles 0.1/0.5/0.9
 data/reference/zero_shot.npz    zero-shot forecasts with and without holiday covariates at the same origins,
-                                written by the STAND-IN (bustan.zero_shot outside Colab); rerun this script in a
+                                written by the STAND-IN (wholesale.zero_shot outside Colab); rerun this script in a
                                 Colab runtime with chronos-forecasting installed to write Chronos-2's instead
 data/reference/curve_supplied.json  learning-curve scores at 50,000 orders (Lab 1.3), five repeats, both models
 data/reference/stack_pretrained.csv.gz  the pretrained slot's out-of-fold predictions on Lab 2.4's 8,000 training
@@ -28,7 +28,7 @@ import pandas as pd
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import bustan as U  # noqa: E402
+import wholesale as U  # noqa: E402
 
 REF = LABS / "data" / "reference"
 warnings.filterwarnings("ignore", category=RuntimeWarning)

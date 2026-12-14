@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 1 (Many categories: target statistics without leakage) · 25 min.
 #
-# Bustan has 1,500 customers in its established regions, and the customer is the strongest signal of a late
+# A fictional food wholesaler (the case organisation) has 1,500 customers in its established regions, and the customer is the strongest signal of a late
 # delivery that no column describes. One-hot encoding would add 1,500 columns. A **target statistic** adds one:
 # each customer's own late rate. Computed on all training rows, it leaks every row's own label. You build the
 # naive version, then an out-of-fold version shrunk toward the overall rate, and score both on three sets:
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 

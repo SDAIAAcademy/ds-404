@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 pd.set_option("display.width", 160)
@@ -205,7 +205,7 @@ ax.legend()
 plt.show()
 
 # %% [markdown]
-# **Look at.** The correlations in Bustan's past errors are small (0.09 across products, 0.04 across days);
+# **Look at.** The correlations in the past errors at a fictional food wholesaler (the case organisation) are small (0.09 across products, 0.04 across days);
 # the larger gap is the scale: the bands were too narrow (the supplied backtest measured 74% coverage for the zero-shot 80% bands), so the
 # chance that three or more in-stock products run short together nearly doubles. A shared shock adds little to the average
 # risk but fattens the tail: the bad week's shortage cost (95th percentile) grows again. Independence with

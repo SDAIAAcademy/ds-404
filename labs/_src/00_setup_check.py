@@ -38,7 +38,7 @@ for pkg in ["numpy", "pandas", "scipy", "sklearn", "lightgbm", "matplotlib", "pu
 print("Python", sys.version.split()[0], "| Colab" if IN_COLAB else "| local")
 
 # %%
-import bustan as U
+import wholesale as U
 
 o = U.orders()
 Y = U.demand()

@@ -69,8 +69,8 @@
     }
   ],
   "case_study": {
-    "name": "Bustan Food Wholesale",
-    "summary": "Bustan Food Wholesale is a fictional food wholesaler with four depots in three established regions and a new northern region. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, strengthen the baseline with out-of-fold customer statistics, monotone constraints, a loss chosen for each decision and a stack of four models, turn supplied quantile forecasts of daily demand over three Hijri years into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed."
+    "name": "A fictional food wholesaler",
+    "summary": "The case organisation has four depots in three established regions and a new northern region. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, strengthen the baseline with out-of-fold customer statistics, monotone constraints, a loss chosen for each decision and a stack of four models, turn supplied quantile forecasts of daily demand over three Hijri years into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -680,7 +680,7 @@
                 "minutes": 7
               }
             ],
-            "stretch": "Validate on Hail only and predict Tabuk"
+            "stretch": "Validate on depot D3 only and predict depot D6"
           },
           "summary": "The validation scheme that matches the deployment shift is the one whose error you can promise"
         },
@@ -736,7 +736,7 @@
             "id": "4.4",
             "title": "Licence, cost and residency",
             "minutes": 25,
-            "summary": "Complete a licence, cost and residency table and choose the capstone task: two candidates per task, Bustan's classification register, deployment options and a go or no-go with reasons.",
+            "summary": "Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons.",
             "href": "D4_4_complete_licence_cost.ipynb",
             "steps": [
               {

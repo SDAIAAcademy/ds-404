@@ -11,7 +11,7 @@
 # **AI policy: AI-tutor.**
 #
 # **Reference state.** `data/adoption/candidates.json` (licences checked on the official model pages in
-# November 2026), `data/adoption/classification_register.csv` (Bustan's register, kept by the data protection officer),
+# November 2026), `data/adoption/classification_register.csv` (the register of the case organisation, a fictional food wholesaler, kept by the data protection officer),
 # `data/adoption/cost_sheet.csv` (synthetic rates) and the results of Days 1 and 3 (`data/reference/`).
 #
 # **Tasks**
@@ -39,7 +39,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 pd.set_option("display.width", 180)
 pd.set_option("display.max_colwidth", 70)
@@ -51,7 +51,7 @@ print(cands[["task", "model", "weights_licence", "commercial_use", "outputs_rest
 # %% [markdown]
 # ## 1 · The candidates and their licences (6')
 #
-# Bustan's use is commercial: the predictions steer orders and deliveries that earn money. A licence allows
+# The wholesaler's use is commercial: the predictions steer orders and deliveries that earn money. A licence allows
 # production only if the weights may be used commercially **and** the outputs are not restricted.
 #
 # ✏️ **Exercise** · Add a column `licence_ok` (True or False) and a column `licence_note` that says why.
@@ -82,14 +82,14 @@ U.check(cands.set_index("model").licence_ok.to_dict() == {"TabICLv2": True, "Tab
 # - late-delivery risk reads **orders (with customer ids, depot, distance)**: Restricted, personal data;
 # - daily demand reads **daily demand by product and depot**: Restricted, no personal data.
 #
-# The rules Bustan applies:
+# The rules the wholesaler applies:
 #
 # - **Personal data leaving the Kingdom.** The Personal Data Protection Law (Article 29) allows a transfer only for
 #   listed purposes, with an adequate level of protection and the minimum data needed; the Regulation on Personal
 #   Data Transfer outside the Kingdom requires a risk assessment before it (Article 7) and appropriate safeguards
 #   (standard contractual clauses, binding common rules or a certificate) in the exempted cases (Article 4).
-# - **Restricted data.** Bustan's policy, which follows the levels of the National Data Governance Policies, keeps
-#   Restricted data on systems Bustan controls in the Kingdom unless the data protection officer approves an exception.
+# - **Restricted data.** The wholesaler's policy, which follows the levels of the National Data Governance Policies, keeps
+#   Restricted data on systems the wholesaler controls in the Kingdom unless the data protection officer approves an exception.
 # - Any option whose location the user does not choose (such as Google Colab) counts as outside the Kingdom; it is
 #   fine for the course's synthetic data and nothing else.
 #
@@ -106,14 +106,14 @@ rows = rows.merge(register, left_on="dataset", right_on="dataset", how="left")
 
 def residency(r) -> str:
     # BEGIN SOLUTION
-    inside = "in Riyadh" in r.deployment
+    inside = "in the Kingdom" in r.deployment
     if inside:
         return "allowed"
     if r.personal_data == "yes":
         return ("not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk "
                 "assessment and safeguards; Restricted data also needs the data protection officer's exception")
     if r.level == "Restricted":
-        return "conditions: Restricted data outside Bustan's systems needs the data protection officer's written exception"
+        return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception"
     return "allowed"
     # END SOLUTION
 
@@ -122,14 +122,14 @@ try:
     rows["residency"] = rows.apply(residency, axis=1)
 except NotImplementedError:
     def residency(r):
-        if "in Riyadh" in r.deployment:
+        if "in the Kingdom" in r.deployment:
             return "allowed"
         if r.personal_data == "yes":
             return "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk assessment and safeguards; Restricted data also needs the data protection officer's exception"
-        return "conditions: Restricted data outside Bustan's systems needs the data protection officer's written exception" if r.level == "Restricted" else "allowed"
+        return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception" if r.level == "Restricted" else "allowed"
     rows["residency"] = rows.apply(residency, axis=1)
 print(rows[["model", "deployment", "level", "personal_data", "residency"]].to_string(index=False))
-U.check(rows[rows.deployment.str.contains("Riyadh")].residency.eq("allowed").all(), "self-hosting in Riyadh is allowed for every candidate")
+U.check(rows[rows.deployment.str.contains("in the Kingdom")].residency.eq("allowed").all(), "self-hosting in the Kingdom is allowed for every candidate")
 
 # %% [markdown]
 # ## 3 · Cost per run (5')
@@ -194,9 +194,9 @@ def decision() -> pd.DataFrame:
     # BEGIN SOLUTION
     return pd.DataFrame([
         {"model": "TabICLv2", "decision": "not now",
-         "memo": "Licence and self-hosting allow it, but the course run cannot tell the pretrained slot from tuned LightGBM at any size; retest on Bustan's data with the real model."},
+         "memo": "Licence and self-hosting allow it, but the course run cannot tell the pretrained slot from tuned LightGBM at any size; retest on the wholesaler's data with the real model."},
         {"model": "TabPFN-2.6", "decision": "no-go",
-         "memo": "Non-commercial licence: weights and outputs may not steer Bustan's deliveries without a separate commercial licence."},
+         "memo": "Non-commercial licence: weights and outputs may not steer the wholesaler's deliveries without a separate commercial licence."},
         {"model": "Chronos-2", "decision": "go with conditions",
          "memo": "Apache-2.0 and self-hosted in the Kingdom; a trial beside LightGBM on regret, since twelve weeks could not separate them."},
         {"model": "TimesFM 2.5", "decision": "not now",
@@ -245,7 +245,7 @@ U.save_reference("d4_4", {"licences": cands[["model", "licence_ok", "licence_not
 # <details><summary>Answers</summary>
 #
 # 1. No: the data, its residency and the evidence of accuracy still decide.
-# 2. The user does not choose where the machine runs, so Bustan cannot show the data stayed in the Kingdom.
+# 2. The user does not choose where the machine runs, so the wholesaler cannot show the data stayed in the Kingdom.
 # 3. The licence: TabPFN-2.6's outputs are for non-commercial use only.
 #
 # </details>

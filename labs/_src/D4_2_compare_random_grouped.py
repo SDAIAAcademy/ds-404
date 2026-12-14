@@ -17,7 +17,7 @@
 # - [ ] 2 · Deployed error in the north (5')
 # - [ ] 3 · Which scheme was honest (5')
 # - [ ] 4 · Error by region and segment (7')
-# - [ ] ✱ Stretch · Validate on Hail only and predict Tabuk
+# - [ ] ✱ Stretch · Validate on depot D3 only and predict depot D6
 
 # %%
 import os, sys, subprocess
@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 pd.set_option("display.width", 160)
 o = U.orders()
@@ -188,10 +188,10 @@ U.save_reference("d4_2", {"estimates": est.reset_index().to_dict("records"), "de
                           "by_region_old": reg.reset_index(names="region").to_dict("records")})
 
 # %% [markdown]
-# ## ✱ Stretch · Hail to Tabuk
+# ## ✱ Stretch · Depot D3 to depot D6
 #
-# Train on the old depots and Hail (`depot == "HAS"`), test on Tabuk (`"TUU"`). Does adding a few months of the
-# new region fix the calibration? Compare the predicted and observed late rate in Tabuk.
+# Train on the old depots and depot D3 (`depot == "D3"`), test on depot D6 (`"D6"`). Does adding a few months of the
+# new region fix the calibration? Compare the predicted and observed late rate at depot D6.
 
 # %% [markdown]
 # ## Checkpoint

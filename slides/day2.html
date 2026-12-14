@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 stays on Bustan's late deliveries and makes the fair baseline of Day 1 stronger. Four changes, each a place where a stronger model can fool the person who built it: a customer column that leaks its own label, shapes no planner would sign, a loss that estimates a different number from the one the decision needs, and a stack that pays less than it costs. Every change is scored in cross-validation, on customers the model never saw and on the new northern region. Forecasting belongs to DS-304; Day 3 uses supplied forecasts.</p></aside>
+  <aside class="notes"><p>Day 2 stays on the late deliveries of a fictional food wholesaler (the case organisation) and makes the fair baseline of Day 1 stronger. Four changes, each a place where a stronger model can fool the person who built it: a customer column that leaks its own label, shapes no planner would sign, a loss that estimates a different number from the one the decision needs, and a stack that pays less than it costs. Every change is scored in cross-validation, on customers the model never saw and on the new northern region. Forecasting belongs to DS-304; Day 3 uses supplied forecasts.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -11,12 +11,12 @@
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">Yesterday the two learning curves overlapped at every size, with paired intervals around zero. Which new evidence would justify writing "the pretrained model wins below 1,000 orders"?</p>
     <div class="opts">
-      <div class="opt" data-why="Counts someone else's datasets as Bustan's evidence: a benchmark sets a hypothesis, it does not settle it">A vendor table with 35 wins out of 36</div>
+      <div class="opt" data-why="Counts someone else's datasets as the wholesaler's evidence: a benchmark sets a hypothesis, it does not settle it">A vendor table with 35 wins out of 36</div>
       <div class="opt" data-why="Treats a higher mean as a win: without the interval the sign is not established">A higher mean area under the curve (AUC) at 500 orders in one more run</div>
       <div class="opt" data-ok>More repeats at 500 and 1,000 orders whose paired interval stays above zero</div>
       <div class="opt" data-why="Changes the question: random folds flatter both models and say nothing about new customers">Rerunning the curves with random K-fold instead of held-out customers</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A win at a size needs the paired interval to leave zero on Bustan's own held-out customers.</div>
+    <div class="callout tip why"><b>Why.</b> A win at a size needs the paired interval to leave zero on the wholesaler's own held-out customers.</div>
   </div>
   <aside class="notes"><p>Answer: C. Two minutes at most. If the room hesitates between B and C, show the 500-order row of yesterday's table again: a mean of +0.011 with an interval from -0.031 to +0.052.</p></aside>
 </section>
@@ -446,7 +446,7 @@ model = U.fast_lgbm(
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)  # out-of-fold (OOF), 8,000 x 4
 p = sigmoid(b + z @ w)          # b free, w >= 0
-minimize(log_loss(y, p),        # Bustan's judged loss
+minimize(log_loss(y, p),        # the wholesaler's judged loss
          method="L-BFGS-B",
          bounds=[(None, None)] + [(0, None)] * 4)</code></pre>
     <div class="stack">
@@ -454,7 +454,7 @@ minimize(log_loss(y, p),        # Bustan's judged loss
       <div class="card c-cyan flat"><h4>Why weights of zero or more</h4><p class="small mb0">A negative weight bets against a model; such bets rarely survive new data.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Breiman's stacked regressions found that non-negative weights were needed for stacking to work reliably. The judged loss is log loss because Bustan's memo uses the probabilities, not only the ranking. Fitting on AUC would ignore calibration.</p></aside>
+  <aside class="notes"><p>Breiman's stacked regressions found that non-negative weights were needed for stacking to work reliably. The judged loss is log loss because the wholesaler's memo uses the probabilities, not only the ranking. Fitting on AUC would ignore calibration.</p></aside>
 </section>
 
 <section class="slide" data-label="Weights" id="stack-weights" data-lo="LO3">

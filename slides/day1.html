@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. This is a 400-level course: participants already tune boosted trees, backtest forecasters and read intervals (DS-304 and DS-305 are the prerequisites). Calibrate with one question: who has run a pretrained tabular model or a pretrained forecaster on their own data, and who believed the result? Day 1 asks one question four ways: does a pretrained tabular model beat a fairly tuned baseline on Bustan's late deliveries, and at what size?</p></aside>
+  <aside class="notes"><p>Welcome the room. This is a 400-level course: participants already tune boosted trees, backtest forecasters and read intervals (DS-304 and DS-305 are the prerequisites). Calibrate with one question: who has run a pretrained tabular model or a pretrained forecaster on their own data, and who believed the result? Day 1 asks one question four ways: does a pretrained tabular model beat a fairly tuned baseline on the late deliveries of a fictional food wholesaler (the case organisation), and at what size?</p></aside>
 </section>
 
 <section class="slide" data-label="The week" id="four-days-one-decision">
@@ -28,10 +28,10 @@
   <aside class="notes"><p>Say the AI policy aloud and why: the baseline of Lab 1.1 is the yardstick for the whole day, and the supervised check asks participants to choose a validation scheme, compute a newsvendor quantity and read a learning curve without help. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
-<section class="slide" data-label="Case study" id="bustan-food-wholesale">
+<section class="slide" data-label="Case study" id="food-wholesaler">
   <div class="kicker">One case study all week</div>
-  <h2>Bustan Food Wholesale wants to know which new models earn their place</h2>
-  <p class="lead">A fictional food wholesaler with four depots in three established regions, and a new northern region.</p>
+  <h2>A fictional food wholesaler wants to know which new models earn their place</h2>
+  <p class="lead">The case organisation has four depots in three established regions, and a new northern region.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>80,000 orders</h4><p class="small mb0">Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.</p></div>
     <div class="card c-cyan flat"><h4>400 demand series</h4><p class="small mb0">100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.</p></div>
@@ -96,7 +96,7 @@ uv run jupyter lab</code></pre>
 <section class="slide" data-label="Search space" id="search-space" data-lo="LO1">
   <div class="kicker">What the search draws from</div>
   <h2>Six parameters, each with a range that a practitioner would defend</h2>
-  <pre class="code s" data-file="bustan.sample_config"><code class="language-python">{"learning_rate":     log-uniform 0.02 to 0.2,
+  <pre class="code s" data-file="wholesale.sample_config"><code class="language-python">{"learning_rate":     log-uniform 0.02 to 0.2,
  "num_leaves":        7, 15, 31 or 63,
  "min_child_samples": 10, 20, 50 or 100,
  "n_estimators":      100, 200 or 400,
@@ -151,7 +151,7 @@ uv run jupyter lab</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>AI-off lab: assistants closed. Walk the room. Usual problems: folds built on rows instead of customers (the check "no customer is on both sides" fails); a search that reuses one random generator per configuration and so draws the same configuration 20 times; forgetting to sort best first. Quick mode (BUSTAN_QUICK=1) runs 6 configurations on 3 folds for slow laptops. Early finishers take the stretch: a grid at the same budget.</p></aside>
+  <aside class="notes"><p>AI-off lab: assistants closed. Walk the room. Usual problems: folds built on rows instead of customers (the check "no customer is on both sides" fails); a search that reuses one random generator per configuration and so draws the same configuration 20 times; forgetting to sort best first. Quick mode (WHOLESALE_QUICK=1) runs 6 configurations on 3 folds for slow laptops. Early finishers take the stretch: a grid at the same budget.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -185,7 +185,7 @@ uv run jupyter lab</code></pre>
       <tr><td>Predict</td><td>walks trees: cheap</td><td>attends to training rows: grows with both sizes</td></tr>
       <tr><td>Hardware</td><td>CPU</td><td>graphics processor (GPU) for large tables</td></tr>
     </table>
-    <div class="card c-coral"><h4>For Bustan</h4><p class="small mb0">Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.</p></div>
+    <div class="card c-coral"><h4>For the wholesaler</h4><p class="small mb0">Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.</p></div>
   </div>
   <aside class="notes"><p>The TabICL README recommends a GPU for larger datasets. In Lab 1.2's course run the stand-in's predict step took about 0.07 seconds per fold against 0.008 for the trees: the shape, not the size, is what to notice. With the real model in Colab the gap is larger. Sources: TabICL repository README (github.com/soda-inria/tabicl).</p></aside>
 </section>
@@ -198,7 +198,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-purple"><h4>TabPFN family (TabPFN-2.5, 2.6)</h4><p class="small mb0">Weights under Prior Labs' non-commercial licences: testing and research, not production, without a commercial licence.</p></div>
   </div>
   <div class="callout warn small mt"><b>Names and licences change.</b> Checked on the official pages in November 2026. Check again before a cohort.</div>
-  <aside class="notes"><p>These are examples in a capability slot, not endorsements. The licence matters on Day 4: a non-commercial licence also restricts the outputs, so a model can be fine for this course and unusable for Bustan's nightly scoring. Sources: TabICL repository (BSD-3-Clause); Hugging Face model pages Prior-Labs/tabpfn_2_5 and tabpfn_2_6, licence files read on 15 November 2026.</p></aside>
+  <aside class="notes"><p>These are examples in a capability slot, not endorsements. The licence matters on Day 4: a non-commercial licence also restricts the outputs, so a model can be fine for this course and unusable for the wholesaler's nightly scoring. Sources: TabICL repository (BSD-3-Clause); Hugging Face model pages Prior-Labs/tabpfn_2_5 and tabpfn_2_6, licence files read on 15 November 2026.</p></aside>
 </section>
 
 <section class="slide" data-label="Same folds" id="same-folds-same-metric" data-lo="LO1">
@@ -216,7 +216,7 @@ U.mean_ci(diff)</code></pre>
       <div class="card c-coral flat"><h4>Unpaired</h4><p class="small mb0">Each model on its own split adds split noise to the comparison.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Walk through the code. The configuration comes from Lab 1.1's supplied file, so a participant who did not finish Lab 1.1 starts from the same point. Ask: if fold 3 contains Bustan's three most erratic customers, what happens to both AUCs on that fold, and to their difference?</p></aside>
+  <aside class="notes"><p>Walk through the code. The configuration comes from Lab 1.1's supplied file, so a participant who did not finish Lab 1.1 starts from the same point. Ask: if fold 3 contains the wholesaler's three most erratic customers, what happens to both AUCs on that fold, and to their difference?</p></aside>
 </section>
 
 <section class="slide" data-label="Lab 1.2 result" id="comparison-with-tuning" data-lo="LO1">
@@ -256,7 +256,7 @@ U.mean_ci(diff)</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> The baseline's single fit was bought with a search; the pretrained model ran with defaults. The table carries tuning time, fit time and predict time.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Then turn it around: if Bustan scores large batches nightly, the pretrained model's predict time is the bigger line, which option B hides.</p></aside>
+  <aside class="notes"><p>Answer: C. Then turn it around: if the wholesaler scores large batches nightly, the pretrained model's predict time is the bigger line, which option B hides.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
@@ -271,13 +271,13 @@ U.mean_ci(diff)</code></pre>
   <h2>A score at one training size is one point on a curve</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Bustan has <b>500 orders</b> for a new segment and <b>50,000</b> for its oldest depots.</li>
+      <li>The wholesaler has <b>500 orders</b> for a new segment and <b>50,000</b> for its oldest depots.</li>
       <li>Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.</li>
       <li>Where the curves cross, if they cross, is the decision.</li>
     </ul>
     <div class="card c-teal"><h4>Six sizes</h4><p class="small mb0">500, 1,000, 2,000, 5,000, 10,000 orders in the lab; 50,000 supplied.</p></div>
   </div>
-  <aside class="notes"><p>The TabICL paper reports TabPFNv2 excelling on tables with up to 10,000 samples and TabICL scaling to larger ones: published claims are about sizes, so Bustan's evidence must be too. Sources: TabICL (arXiv 2502.05564).</p></aside>
+  <aside class="notes"><p>The TabICL paper reports TabPFNv2 excelling on tables with up to 10,000 samples and TabICL scaling to larger ones: published claims are about sizes, so the wholesaler's evidence must be too. Sources: TabICL (arXiv 2502.05564).</p></aside>
 </section>
 
 <section class="slide" data-label="Repeats" id="repeats-make-intervals" data-lo="LO1">
@@ -292,13 +292,13 @@ U.mean_ci(diff)</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Repeat</b>with a new seed</div>
   </div>
-  <div class="callout tip small mt"><b>The interval is over samples.</b> It answers "what if Bustan had drawn other orders of this size?"</div>
+  <div class="callout tip small mt"><b>The interval is over samples.</b> It answers "what if the wholesaler had drawn other orders of this size?"</div>
   <aside class="notes"><p>Three repeats per size in the lab, five at 50,000 in the supplied file. The baseline is retuned at every size and repeat with U.tuned_ensemble, the procedure of Lab 1.1 in one call. Retuning matters: hyperparameters good at 500 rows are bad at 50,000.</p></aside>
 </section>
 
 <section class="slide" data-label="The curve" id="curves-overlap" data-lo="LO1" data-minutes="3">
   <div class="kicker">Lab 1.3, the course run (stand-in)</div>
-  <h2>On Bustan's late deliveries the two curves overlap at every size</h2>
+  <h2>On the wholesaler's late deliveries the two curves overlap at every size</h2>
   <table class="t small">
     <tr><th>Training orders</th><th>Tuned LightGBM, AUC (95% interval)</th><th>Stand-in, AUC (95% interval)</th></tr>
     <tr><td>500</td><td>0.740 (0.704 to 0.775)</td><td>0.750 (0.725 to 0.775)</td></tr>
@@ -350,7 +350,7 @@ U.mean_ci(diff)</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>This is the longest-running lab: about four minutes of computing in full mode on a laptop. Slow machines use quick mode (BUSTAN_QUICK=1: three sizes, two repeats, four configurations). Make sure participants start the scoring cell early and read while it runs. The supplied 50,000-order file says which model wrote it; in Colab with TabICL the participant's own sizes come from the real model and the 50,000 row stays the stand-in's: the plot legend says so.</p></aside>
+  <aside class="notes"><p>This is the longest-running lab: about four minutes of computing in full mode on a laptop. Slow machines use quick mode (WHOLESALE_QUICK=1: three sizes, two repeats, four configurations). Make sure participants start the scoring cell early and read while it runs. The supplied 50,000-order file says which model wrote it; in Colab with TabICL the participant's own sizes come from the real model and the 50,000 row stays the stand-in's: the plot legend says so.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -405,7 +405,7 @@ U.mean_ci(diff)</code></pre>
     <tr><td>3,000 rows or more</td><td>13</td><td>-0.008</td><td>-0.011 to -0.005</td></tr>
   </table>
   <p class="small mt-s">A bootstrap over datasets. Counting wins hid both effects.</p>
-  <aside class="notes"><p>From Lab 1.4's course run. The vendor table was generated to have a small-data advantage and a large-data disadvantage; Bustan's own curve did not show either at its sizes. That is the reply to the planning analyst: the claim shrinks to a small-table effect, and Bustan's own data does not confirm it.</p></aside>
+  <aside class="notes"><p>From Lab 1.4's course run. The vendor table was generated to have a small-data advantage and a large-data disadvantage; the wholesaler's own curve did not show either at its sizes. That is the reply to the planning analyst: the claim shrinks to a small-table effect, and the wholesaler's own data does not confirm it.</p></aside>
 </section>
 
 <section class="slide" data-label="Own evidence" id="own-curve-beats-claim" data-lo="LO1 LO6">
@@ -432,7 +432,7 @@ U.mean_ci(diff)</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>Short computations, so the lab is about reading and writing. Check every pair's three-line reply before they leave: does it say what was compared, what remains, and what Bustan's own curve says? The curve comes from the supplied data/reference/d1_3.json, so the lab does not depend on Lab 1.3 finishing.</p></aside>
+  <aside class="notes"><p>Short computations, so the lab is about reading and writing. Check every pair's three-line reply before they leave: does it say what was compared, what remains, and what the wholesaler's own curve says? The curve comes from the supplied data/reference/d1_3.json, so the lab does not depend on Lab 1.3 finishing.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->

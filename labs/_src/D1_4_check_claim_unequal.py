@@ -6,7 +6,7 @@
 # The planning analyst forwards a vendor's slide to the head of supply planning: "Our pretrained model beats gradient
 # boosting on 35 of 36 benchmark datasets." The vendor's table came with it. You recount the wins at equal
 # tuning budgets, remove the datasets the model was pretrained or selected on, put an interval on the paired
-# difference, and set the result beside Bustan's own learning curve.
+# difference, and set the result beside the learning curve of a fictional food wholesaler (the case organisation) on its own data.
 #
 # **AI policy: AI-tutor.**
 #
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 
@@ -140,17 +140,17 @@ U.save_reference("d1_4", {"claimed": claimed, "equal": equal, "clean_wins": clea
 # %% [markdown]
 # ## 5 · Set it beside your own curve (4')
 #
-# The vendor's table is someone else's data. Bustan's own evidence is the learning curve of Lab 1.3.
+# The vendor's table is someone else's data. The wholesaler's own evidence is the learning curve of Lab 1.3.
 # Compare the sign of the small-data and large-data slices with the verdicts per size.
 
 # %%
 own = pd.DataFrame(U.reference("d1_3")["diffs"])
-print("Bustan's learning curve (pretrained minus baseline), answered by:", U.reference("d1_3")["answered_by"])
+print("The wholesaler's learning curve (pretrained minus baseline), answered by:", U.reference("d1_3")["answered_by"])
 print(own.round(4).to_string(index=False))
 
 # %% [markdown]
 # **Write the reply to the planning analyst in three lines:** what the claim compared, what remains at equal budget and
-# without overlap, and what Bustan's own curve says.
+# without overlap, and what the wholesaler's own curve says.
 
 # %% [markdown]
 # ## ✱ Stretch · How strong would the claim need to be?
@@ -163,13 +163,13 @@ print(own.round(4).to_string(index=False))
 #
 # 1. Which single column of the table voids the "35 of 36" most?
 # 2. A dataset is public and the vendor's model card lists it among its validation suites. Keep it?
-# 3. The clean small-data slice favours the pretrained model. What would make you act on it at Bustan?
+# 3. The clean small-data slice favours the pretrained model. What would make you act on it at the wholesaler?
 #
 # <details><summary>Answers</summary>
 #
 # 1. `gbm_trials_as_claimed`: zero tuning trials against a model that ensembles eight passes.
 # 2. No: it was used to select the model, so it cannot also judge it.
-# 3. The same sign on Bustan's own curve at Bustan's sizes, with an interval that excludes zero.
+# 3. The same sign on the wholesaler's own curve at the wholesaler's sizes, with an interval that excludes zero.
 #
 # </details>
 #

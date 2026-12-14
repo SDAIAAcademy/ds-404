@@ -3,8 +3,8 @@
 #
 # Day 1 · Session 2 (In-context learning on tables) · 25 min.
 #
-# A tabular foundation model was pretrained on a very large number of synthetic tables. It reads Bustan's training
-# orders as context and predicts the late flag without being trained on them. You run it on exactly the
+# A tabular foundation model was pretrained on a very large number of synthetic tables. It reads the training
+# orders of a fictional food wholesaler (the case organisation) as context and predicts the late flag without being trained on them. You run it on exactly the
 # folds and the metric of the baseline, time it, and build a comparison table that counts the baseline's
 # tuning time too.
 #
@@ -45,7 +45,7 @@ sys.path.insert(0, os.getcwd())
 import time
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 plt = U.style()
 

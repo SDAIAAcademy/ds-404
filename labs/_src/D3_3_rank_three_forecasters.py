@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 3 (Scoring by regret) · 25 min.
 #
-# The head of supply planning must choose one forecaster for the weekly orders of the Riyadh depot. Backtests rank
+# The head of supply planning must choose one forecaster for the weekly orders of depot D5 (City C5) at a fictional food wholesaler (the case organisation). Backtests rank
 # forecasters by error. Here you rank them by what their orders cost: for twelve weeks (three origins, four weeks each),
 # each forecaster's quantiles become newsvendor orders for the 20 products, the orders meet the demand that
 # happened, and you compare the ranking by regret with the ranking by error.
@@ -40,7 +40,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bustan as U
+import wholesale as U
 
 pd.set_option("display.width", 160)
 Y = U.demand()

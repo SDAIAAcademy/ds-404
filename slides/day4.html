@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 4 asks whether the evidence of Days 1 to 3 still holds when the data changes under the model, and what else must be true before Bustan adopts a pretrained model. The case moves to the northern region Bustan opened in August 2025. End the day with every participant's capstone task chosen.</p></aside>
+  <aside class="notes"><p>Day 4 asks whether the evidence of Days 1 to 3 still holds when the data changes under the model, and what else must be true before a fictional food wholesaler (the case organisation) adopts a pretrained model. The case moves to the northern region the wholesaler opened in August 2025. End the day with every participant's capstone task chosen.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -28,7 +28,7 @@
   <div class="kicker">What can change between training and deployment</div>
   <h2>Inputs, outcomes or the link between them can move, and each needs its own test</h2>
   <table class="t small">
-    <tr><th>Shift</th><th>What changes</th><th>At Bustan's north</th><th>Test</th></tr>
+    <tr><th>Shift</th><th>What changes</th><th>At the wholesaler's north</th><th>Test</th></tr>
     <tr><td><b>Covariate</b></td><td>the features, p(x)</td><td>longer distances, new drivers</td><td>adversarial validation</td></tr>
     <tr><td><b>Label</b></td><td>the outcome rate, p(y)</td><td>more late deliveries</td><td>compare rates</td></tr>
     <tr><td><b>Concept</b></td><td>the link, p(y | x)</td><td>distance costs more on new routes</td><td>old model on new outcomes</td></tr>
@@ -71,7 +71,7 @@
     <tr><td>0.6 to 0.8</td><td>some features moved</td><td>check those features and the subgroups they define</td></tr>
     <tr><td>Above 0.9</td><td>most new rows have no look-alikes</td><td>expect untested predictions; plan for new labels</td></tr>
   </table>
-  <p class="small mt-s">Bustan's north scored 0.954. The features with the largest gain are the ones that moved.</p>
+  <p class="small mt-s">The wholesaler's north scored 0.954. The features with the largest gain are the ones that moved.</p>
   <aside class="notes"><p>The bands are rules of thumb for this course, not published thresholds: say so. The usual model-quality reading of AUC is reversed here, because the classifier is a detector of difference. Lab 4.1 reads the gain of each feature to name what moved.</p></aside>
 </section>
 
@@ -193,7 +193,7 @@
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>Fourteen LightGBM fits on 72,000 orders: about a minute and a half with one thread; quick mode uses a third of the old orders. Watch for a temporal split by order index instead of date, and for region-held-out folds that leave the north in training. The stretch (Hail to Tabuk) shows whether a few months of the new region fix the calibration.</p></aside>
+  <aside class="notes"><p>Fourteen LightGBM fits on 72,000 orders: about a minute and a half with one thread; quick mode uses a third of the old orders. Watch for a temporal split by order index instead of date, and for region-held-out folds that leave the north in training. The stretch (depot D3 to depot D6) shows whether a few months of the new region fix the calibration.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -299,7 +299,7 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="kicker">Checked on the official model pages, November 2026</div>
   <h2>Three candidates allow commercial use; TabPFN-2.6 restricts even its outputs</h2>
   <table class="t small">
-    <tr><th>Model</th><th>Task</th><th>Weights licence</th><th>Production at Bustan</th></tr>
+    <tr><th>Model</th><th>Task</th><th>Weights licence</th><th>Production at the wholesaler</th></tr>
     <tr><td>TabICLv2</td><td>tables</td><td>BSD-3-Clause</td><td>allowed</td></tr>
     <tr><td>TabPFN-2.6</td><td>tables</td><td>TabPFN-2.6 Non-Commercial License</td><td>blocked: outputs for non-commercial use only</td></tr>
     <tr><td>Chronos-2</td><td>series</td><td>Apache-2.0</td><td>allowed</td></tr>
@@ -312,12 +312,12 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="kicker">The data decides where the model may run</div>
   <h2>Orders hold personal data: leaving the Kingdom needs a purpose, a risk assessment and safeguards</h2>
   <table class="t small">
-    <tr><th>Dataset (Bustan's register)</th><th>Level</th><th>Personal data</th><th>Outside the Kingdom</th></tr>
+    <tr><th>Dataset (the wholesaler's register)</th><th>Level</th><th>Personal data</th><th>Outside the Kingdom</th></tr>
     <tr><td>Orders with customer ids</td><td>Restricted</td><td>yes: sole traders</td><td>Personal Data Protection Law (PDPL) Article 29 conditions, transfer risk assessment, safeguards</td></tr>
-    <tr><td>Daily demand by product and depot</td><td>Restricted</td><td>no</td><td>Bustan's policy: an approved exception</td></tr>
+    <tr><td>Daily demand by product and depot</td><td>Restricted</td><td>no</td><td>The wholesaler's policy: an approved exception</td></tr>
   </table>
-  <p class="small mt-s">Self-hosting in Riyadh is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.</p>
-  <aside class="notes"><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires a risk assessment before a transfer (Article 7) and, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4). The National Data Governance Policies define the classification levels for public entities; Bustan, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
+  <p class="small mt-s">Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.</p>
+  <aside class="notes"><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires a risk assessment before a transfer (Article 7) and, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4). The National Data Governance Policies define the classification levels for public entities; the wholesaler, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
 </section>
 
 <section class="slide" data-label="Adoption table" id="adoption-table" data-lo="LO6" data-minutes="3">
@@ -349,14 +349,14 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>Which option can Bustan use for late-delivery risk?</h2>
+  <h2>Which option can the wholesaler use for late-delivery risk?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads Bustan's orders with customer ids. What blocks it first?</p>
+    <p class="lead">A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?</p>
     <div class="opts">
       <div class="opt" data-why="Puts cost first: a few riyals per thousand predictions is trivial next to the other two checks">The price per prediction</div>
       <div class="opt" data-ok>The licence: its outputs are for non-commercial use only</div>
-      <div class="opt" data-why="Treats the benchmark as evidence for Bustan: it is a hypothesis to test on Bustan's own data">The benchmark score is not high enough</div>
-      <div class="opt" data-why="Names a real obstacle but not the first: even self-hosted in Riyadh, the licence forbids commercial use">Only the transfer of personal data outside the Kingdom</div>
+      <div class="opt" data-why="Treats the benchmark as evidence for the wholesaler: it is a hypothesis to test on the wholesaler's own data">The benchmark score is not high enough</div>
+      <div class="opt" data-why="Names a real obstacle but not the first: even self-hosted in the Kingdom, the licence forbids commercial use">Only the transfer of personal data outside the Kingdom</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Self-hosting would solve the residency question. A reseller cannot grant commercial rights it does not hold, so only an agreement with the model's maker solves the licence.</div>
   </div>
