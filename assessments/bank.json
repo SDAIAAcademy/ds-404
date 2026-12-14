@@ -786,7 +786,7 @@
     {
       "id": "q-claim-flaws-01",
       "type": "multi",
-      "prompt": "A vendor's slide says its pretrained tabular model won on 34 of 36 public datasets against gradient-boosted trees. The planning analyst forwards it and asks whether to switch. The appendix shows three facts. The boosted trees ran at default settings, with no tuning trials. The pretrained model's score is the average of eight passes with shuffled columns. Fourteen of the 36 datasets were used to choose the model's final checkpoint. The datasets hold 400 to 9,000 rows, and the wholesaler's own table holds 60,000 orders. Which two findings should the reply lead with? (Choose TWO.)",
+      "prompt": "A vendor's slide says its pretrained tabular model won on 34 of 36 public datasets against gradient-boosted trees. The planning analyst of a food wholesaler forwards it and asks whether to switch. The appendix shows four facts. The boosted trees ran at default settings, with no tuning trials. The pretrained model's score is the average of eight passes with shuffled columns. Fourteen of the 36 datasets were used to choose the model's final checkpoint. The datasets hold 400 to 9,000 rows, and the wholesaler's own table holds 60,000 orders. Which two findings should the reply lead with? (Choose TWO.)",
       "options": [
         "Thirty-four wins out of 36 are too many to be chance, so the advantage is settled for any table",
         "The comparison gave the baseline no tuning trials, while the pretrained model ensembled eight passes",
@@ -1177,19 +1177,19 @@
     {
       "id": "q-fill-rate-01",
       "type": "single",
-      "prompt": "A depot orders 500 cases of dates for each of five simulated weeks. Simulated demand is 450, 480, 500, 530 and 540 cases. Cases not in stock are lost sales. Finance asks for the fill rate, and the customer team asks how often a week runs short. What are the two figures?",
+      "prompt": "A depot orders 500 cases of dates for each of five simulated weeks. Simulated demand is 450, 480, 500, 530 and 540 cases. Cases not in stock are lost sales. Finance asks for the fill rate, and the customer team asks in how many weeks the depot loses sales. What are the two figures?",
       "options": [
-        "Fill rate 97.2% of cases, and a shortage in 3 of the 5 weeks, or 60%",
+        "Fill rate 97.2% of cases, and lost sales in 3 of the 5 weeks, or 60%",
         "Fill rate 100% of cases, because the average demand of 500 equals the order",
-        "Fill rate 97.2% of cases, and a shortage in 2 of the 5 weeks, or 40%",
-        "Fill rate 60% of weeks, and a shortage of 70 cases, or 2.8% of demand"
+        "Fill rate 97.2% of cases, and lost sales in 2 of the 5 weeks, or 40%",
+        "Fill rate 60% of weeks, and 70 cases of lost sales, or 2.8% of demand"
       ],
       "correct": [
         2
       ],
-      "explanation": "Cases delivered are the smaller of order and demand: 450 + 480 + 500 + 500 + 500 = 2,430. Fill rate = 2,430 / 2,500 = 97.2%. Weeks short: 530 and 540, so 2 of 5 = 40%. The week of exactly 500 is not short.",
+      "explanation": "Cases delivered are the smaller of order and demand: 450 + 480 + 500 + 500 + 500 = 2,430. Fill rate = 2,430 / 2,500 = 97.2%. Weeks with lost sales: 530 and 540, so 2 of 5 = 40%. The week of exactly 500 sells out but loses no sale.",
       "misconceptions": [
-        "A week whose demand equals the order has no case short",
+        "A week whose demand equals the order loses no sale",
         "Averages hide the busy weeks: 70 cases were short in total",
         "",
         "Fill rate counts cases served, not good weeks"
