@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-404/index.html"
@@ -13,9 +13,9 @@ source: "https://sdaiaacademy.github.io/ds-404/index.html"
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 400
 
-Decide when pretrained models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift
+Decide when pretrained models, stronger table models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift
 
-Participants decide when pretrained models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models and zero-shot forecasters against tuned baselines, stack ensembles, turn forecasts into orders by optimisation, score models by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.
+Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.
 
 **Who it is for:** Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.
 
@@ -23,7 +23,7 @@ Participants decide when pretrained models, ensembles and decision-aware pipelin
 
 ## The case study
 
-**Bustan Food Wholesale.** Bustan Food Wholesale is a fictional food wholesaler with depots in Riyadh, Buraidah, Jeddah and Dammam and a new northern region around Hail and Tabuk. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, score zero-shot forecasters with and without Ramadan and Eid covariates on 400 daily demand series over three Hijri years, stack forecasters, turn forecasts into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed.
+**A fictional food wholesaler.** The case organisation has four depots in three established regions and a new northern region. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, strengthen the baseline with out-of-fold customer statistics, monotone constraints, a loss chosen for each decision and a stack of four models, turn supplied quantile forecasts of daily demand over three Hijri years into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -31,10 +31,10 @@ Participants decide when pretrained models, ensembles and decision-aware pipelin
 
 Slides: https://sdaiaacademy.github.io/ds-404/slides/day1.md
 
-- **Session 1: Tuned boosted trees first**
+- **Session 1: A fair baseline under a stated budget**
   - State a tuning budget in fits and seconds before comparing models
-  - Tune a boosted-tree model by random search under grouped cross-validation
-  - Explain why random K-fold flatters a model when customers repeat
+  - Tune and ensemble a boosted-tree baseline under that budget, on folds grouped by customer
+  - Record the baseline's protocol so that a challenger is scored on the same folds
   - [Lab 1.1: A tuned baseline under a budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb)
 - **Session 2: In-context learning on tables**
   - Describe what a tabular foundation model learns in pretraining and what it does at prediction
@@ -52,30 +52,30 @@ Slides: https://sdaiaacademy.github.io/ds-404/slides/day1.md
   - Recount wins as a paired difference with an interval
   - [Lab 1.4: Check a leaderboard claim (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb)
 
-### Day 2: Forecasting with pretrained models
+### Day 2: Stronger tabular models, built honestly
 
 Slides: https://sdaiaacademy.github.io/ds-404/slides/day2.md
 
-- **Session 1: Zero-shot against a benchmark floor**
-  - Run a zero-shot forecaster on 400 series at four origins
-  - Score scaled point error and quantile loss on the same windows as supplied benchmarks
-  - Report each method against the seasonal naive floor
-  - [Lab 2.1: Zero-shot against the supplied backtests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_score_zero_shot.ipynb)
-- **Session 2: Where zero-shot loses**
-  - Classify series as smooth, intermittent or short from their own history
-  - Compare methods by series group, point and quantile
-  - Turn a group table into a routing rule
-  - [Lab 2.2: Where the benchmark wins (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_find_series_groups.ipynb)
-- **Session 3: Holidays that move**
-  - Show why a yearly lag must respect both the week and the Hijri year
-  - Supply Ramadan and Eid as known future covariates
-  - Measure error in holiday weeks separately from ordinary weeks
-  - [Lab 2.3: Ramadan and Eid as covariates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_add_ramadan_eid.ipynb)
-- **Session 4: Ensembles worth their cost**
-  - Build a stacking set from rolling-origin forecasts without leakage
-  - Fit non-negative stacking weights and test them on later windows
-  - Report the improvement over the best single model with a bootstrap interval
-  - [Lab 2.4: Stacking on rolling-origin windows (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_forecasters_rolling.ipynb)
+- **Session 1: Many categories: target statistics without leakage**
+  - Show how a target statistic computed on all rows leaks each row's label into cross-validation
+  - Encode a column with many categories out of fold, shrunk toward the overall rate
+  - Route customers the model never saw to a model without the encoded column
+  - [Lab 2.1: Customer late rates, out of fold (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_encode_customer_out_of_fold.ipynb)
+- **Session 2: Constraints that encode what you know**
+  - Count the orders whose predicted risk falls as the distance grows
+  - Fit monotone and interaction constraints in a boosted-tree model
+  - Measure what a constraint costs on grouped folds and on a new region
+  - [Lab 2.2: A model that respects distance (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_constrain_monotone_distance.ipynb)
+- **Session 3: The loss decides what is estimated**
+  - Name the statistic each loss estimates: the mean, the median or a quantile
+  - Fit one boosted model with squared, absolute, Poisson and quantile objectives
+  - Match each model to the decision it serves and score it with a consistent rule
+  - [Lab 2.3: Four objectives, one target (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_fit_four_objectives.ipynb)
+- **Session 4: Stacking worth its cost**
+  - Build out-of-fold predictions from four table models on the same grouped folds
+  - Fit non-negative stacking weights on the judged loss
+  - Compare the stack, the simple average and the best single model with a customer bootstrap and run time
+  - [Lab 2.4: A stack of four table models (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_four_table_models.ipynb)
 
 ### Day 3: From forecast to order
 
@@ -148,8 +148,8 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 ## Outcomes
 
 - **LO1** Evaluate a pretrained tabular model against a tuned, ensembled boosted-tree baseline across training-set sizes, given late-delivery records from 500 to 50,000 orders and a fixed compute budget (Performance) Evidence: learning curves with intervals showing where each approach wins
-- **LO2** Evaluate zero-shot pretrained forecasters, with and without covariates, against statistical and tuned learned benchmarks by rolling-origin backtests, given 400 demand series with Hijri holiday covariates (Performance) Evidence: point and quantile accuracy by series group
-- **LO3** Implement a stacked ensemble from out-of-fold or rolling-origin predictions and measure its improvement over the best single model, given four fitted candidate models (Applied) Evidence: a stacking run with the improvement and its interval
+- **LO2** Evaluate out-of-fold target statistics, monotone constraints and the choice of loss for a boosted-tree model, measured in grouped folds, on new customers and on a new region, given 80,000 late-delivery orders from 1,750 customers (Performance) Evidence: each change scored in-fold, on new customers and on the new region, with the rule it leads to
+- **LO3** Implement a stacked ensemble of table models from out-of-fold predictions and judge its gain over the best single model against its interval and its run time, given four candidate models including a pretrained model's supplied predictions (Applied) Evidence: a stacking run with its weights, the gain with a customer-bootstrap interval and the run time
 - **LO4** Build a predict-then-optimise pipeline and judge forecasters by the decision cost they cause, given capacity limits, holding costs and shortage costs (Performance) Evidence: regret per forecaster compared with the error ranking
 - **LO5** Diagnose distribution shift between training and deployment data and validate a model under it, given a new depot region and a holiday season that moves between years (Performance) Evidence: a shift report with adversarial, grouped and temporal validation and a corrected error estimate
 - **LO6** Decide whether to adopt a pretrained model for one task, weighing accuracy, cost, licence and data residency, given two candidate models, their licences and the wholesaler's data classification (Performance) Evidence: a defended adoption memo with a reusable evaluation protocol
@@ -158,7 +158,7 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 
 - **Pretrained tabular models:** TabICL, TabPFN family (non-commercial weights)
 - **Pretrained forecasters:** Chronos family, TimesFM
-- **Baselines and ensembling:** LightGBM, StatsForecast, AutoGluon
+- **Baselines, encoders and ensembling:** LightGBM, scikit-learn, StatsForecast, AutoGluon
 - **Optimisation modelling and solvers:** Pyomo or PuLP with HiGHS, OR-Tools
 - **Conformal prediction:** MAPIE, course-provided implementations
 
@@ -198,6 +198,16 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 - [Hyndman and Athanasopoulos: FPP3, evaluating point forecast accuracy (scaled errors)](https://otexts.com/fpp3/accuracy.html)
 - [Hyndman and Athanasopoulos: FPP3, forecast combinations](https://otexts.com/fpp3/combinations.html)
 
+### Stronger table models
+
+- [Micci-Barreca (2001): A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems](https://doi.org/10.1145/507533.507538)
+- [Prokhorenkova and others: CatBoost: unbiased boosting with categorical features (target leakage in target statistics)](https://arxiv.org/abs/1706.09516)
+- [scikit-learn user guide: target encoder and its cross fitting](https://scikit-learn.org/stable/modules/preprocessing.html#target-encoder)
+- [LightGBM parameters: objectives, monotone and interaction constraints](https://lightgbm.readthedocs.io/en/stable/Parameters.html)
+- [Gneiting (2011): Making and Evaluating Point Forecasts](https://arxiv.org/abs/0912.0902)
+- [Wolpert (1992): Stacked generalization](https://doi.org/10.1016/S0893-6080(05)80023-1)
+- [Breiman (1996): Stacked regressions](https://doi.org/10.1007/BF00117832)
+
 ### Decisions and optimisation
 
 - [Elmachtoub and Grigas: Smart "Predict, then Optimize"](https://arxiv.org/abs/1710.08005)
@@ -221,4 +231,4 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 
 SDAIA Academy · Data Science Track · Advanced Modelling for Structured Data
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit f78a9a7
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 2e8255d

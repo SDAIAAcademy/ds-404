@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 3*
 
-**Question:** Over twelve weeks LightGBM's orders cost SAR 2,972 a week less than the zero-shot forecaster's, with a 95% interval from -7,820 to +506. Its scaled quantile loss is clearly lower. What do you report?
+**Question:** Over twelve weeks, LightGBM's orders cost 2,972 Saudi riyals (SAR) a week less than the zero-shot forecaster's. The 95% interval runs from -7,820 to +506. Its scaled quantile loss is clearly lower. What do you report?
 
 - A. LightGBM is better: its error is lower
 - B. LightGBM probably costs less, but twelve weeks cannot separate the two; keep both on test
@@ -57,7 +57,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *What can change between training and deployment*
 
-| Shift | What changes | At Bustan's north | Test |
+| Shift | What changes | At the wholesaler's north | Test |
 | --- | --- | --- | --- |
 | **Covariate** | the features, p(x) | longer distances, new drivers | adversarial validation |
 | **Label** | the outcome rate, p(y) | more late deliveries | compare rates |
@@ -70,7 +70,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 1. **Stack** old orders and northern orders
 2. **Label** north = 1, old = 0
 3. **Classify** grouped by customer, out of fold
-4. **Read** AUC and the features it used
+4. **Read** AUC (area under the curve) and the features it used
 
 > **Same period on both sides.** Old orders from before the north opened would let the classifier separate by date.
 
@@ -86,6 +86,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern orders, 47% of old.
 
+#### [day4#reading-adversarial-auc] Here a high AUC is bad news: the two sets are easy to tell apart
+
+*How to read the adversarial score*
+
+| Adversarial AUC | What it means | What to do |
+| --- | --- | --- |
+| About 0.5 | the classifier cannot tell old from new | old validation is a fair guide |
+| 0.6 to 0.8 | some features moved | check those features and the subgroups they define |
+| Above 0.9 | most new rows have no look-alikes | expect untested predictions; plan for new labels |
+
+The wholesaler's north scored 0.954. The features with the largest gain are the ones that moved.
+
 #### [day4#label-concept] The new inputs explain less than half of the extra lateness
 
 *Lab 4.1, separating the shifts*
@@ -96,7 +108,7 @@ Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern ord
 | North, predicted by the old model | 29.2% |
 | North, observed | 43.6% |
 
-Covariate shift accounts for +10.6 points; the other +14.4 points are a changed link between the features and lateness.
+Covariate shift, a change in the inputs, accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.
 
 #### [day4#checkpoint-1] What does an adversarial AUC of 0.95 tell the northern region's operations manager?
 
@@ -144,6 +156,16 @@ Run adversarial validation between old depots and the new region: a classifier t
 | Temporal | the last 20% of days | the next months, same customers |
 | Region-held-out | one unseen old region | a region the model has not seen |
 
+#### [day4#region-held-out-folds] Region-held-out: train on two old regions, test on the third, three times
+
+*The scheme that imitates the deployment*
+
+1. **Fold 1** train western + eastern, test central
+2. **Fold 2** train central + eastern, test western
+3. **Fold 3** train central + western, test eastern
+
+> **Why it fits.** Every test row comes from a region the model never saw, as the northern orders will.
+
 #### [day4#honest-scheme] Region-held-out came within 0.01 AUC of the north; no scheme saw the calibration fail
 
 *Lab 4.2, the course run, one LightGBM, 72,000 old orders*
@@ -156,6 +178,15 @@ Run adversarial validation between old depots and the new region: a classifier t
 | Region-held-out | 0.770 | 0.389 | 17.9% | 18.3% |
 | **Deployed in the north** | **0.763** | **0.618** | **31.0%** | **43.6%** |
 
+#### [day4#ranking-vs-calibration] Ranking held in the north; the probabilities did not
+
+*Two different promises*
+
+- **Ranking: AUC.** Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763.
+- **Probabilities: calibration.** Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north.
+
+> **For the operations manager.** Use the scores to sort orders for checks; do not use them to set budgets until northern outcomes arrive.
+
 #### [day4#subgroup-error] The average hides a segment the model barely ranks
 
 *Lab 4.2, deployed in the north, by segment*
@@ -166,6 +197,8 @@ Run adversarial validation between old depots and the new region: a classifier t
 | HoReCa | 1,194 | 0.817 | 39.2% | 56.5% |
 | Hypermarket | 608 | 0.837 | 34.3% | 29.3% |
 | Institutional | 956 | 0.651 | 25.3% | 45.6% |
+
+HoReCa: hotels, restaurants and cafés. Institutional customers, such as hospitals and schools, are ranked worst: an AUC of 0.651 is weak, where 0.5 is a coin toss.
 
 #### [day4#checkpoint-2] Which promise can you make the northern region's operations manager?
 
@@ -190,7 +223,7 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 - [ ] Deployed error in the north (5 min)
 - [ ] Which scheme was honest (5 min)
 - [ ] Error by region and segment (7 min)
-- [ ] ✱ Stretch: Validate on Hail only and predict Tabuk
+- [ ] ✱ Stretch: Validate on depot D3 only and predict depot D6
 
 ### Session 3: Correcting for shift
 
@@ -204,7 +237,7 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 
 #### [day4#recap-conformal] Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders
 
-*Recap from DS-305, then what breaks*
+*Recall from DS-305, then what breaks*
 
 ```python
 # file: labs/_src/D4_3_apply_weighted_conformal.py
@@ -225,6 +258,18 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 
 > **Takeaway.** If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".
 
+#### [day4#weights-worked-example] A calibration order that looks northern counts more; one that looks old counts less
+
+*The weights in numbers*
+
+| p(north \| order) | Weight p / (1 - p) | Counts like |
+| --- | --- | --- |
+| 0.8 | 4.0 | four ordinary calibration orders |
+| 0.5 | 1.0 | one |
+| 0.2 | 0.25 | a quarter of one |
+
+Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.
+
 #### [day4#coverage-result] Weighting restores 90% overall, and leaves institutional customers short
 
 *Lab 4.3, the course run, 90% intervals for delivery hours in the north*
@@ -238,6 +283,14 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 | Institutional | 78.7% | 81.0% |
 
 Median width 61 hours split, 67 weighted. Effective sample size 1,082 of 22,325 calibration orders.
+
+#### [day4#marginal-coverage] Conformal coverage is a promise over all new orders, not over each segment
+
+*What "90%" promises*
+
+- **Marginal:** of all northern orders, about 90 in 100 fall inside their interval.
+- **Not conditional:** one segment can sit at 81% while others sit above 90%.
+- **Per segment:** calibrate each segment on its own outcomes (group-conditional, or Mondrian, conformal).
 
 #### [day4#checkpoint-3] What did the weights correct?
 
@@ -287,7 +340,7 @@ Apply weighted conformal intervals and check coverage in the new region: deliver
 
 *Checked on the official model pages, November 2026*
 
-| Model | Task | Weights licence | Production at Bustan |
+| Model | Task | Weights licence | Production at the wholesaler |
 | --- | --- | --- | --- |
 | TabICLv2 | tables | BSD-3-Clause | allowed |
 | TabPFN-2.6 | tables | TabPFN-2.6 Non-Commercial License | blocked: outputs for non-commercial use only |
@@ -298,12 +351,12 @@ Apply weighted conformal intervals and check coverage in the new region: deliver
 
 *The data decides where the model may run*
 
-| Dataset (Bustan's register) | Level | Personal data | Outside the Kingdom |
+| Dataset (the wholesaler's register) | Level | Personal data | Outside the Kingdom |
 | --- | --- | --- | --- |
-| Orders with customer ids | Restricted | yes: sole traders | PDPL Article 29 conditions, transfer risk assessment, safeguards |
-| Daily demand by product and depot | Restricted | no | Bustan's policy: an approved exception |
+| Orders with customer ids | Restricted | yes: sole traders | Personal Data Protection Law (PDPL) Article 29 conditions, transfer risk assessment, safeguards |
+| Daily demand by product and depot | Restricted | no | The wholesaler's policy: an approved exception |
 
-Self-hosting in Riyadh is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
+Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
 
 #### [day4#adoption-table] One go with conditions, two not now, one no-go
 
@@ -313,16 +366,27 @@ Self-hosting in Riyadh is allowed for every candidate. Google Colab counts as ou
 | --- | --- | --- |
 | TabICLv2 | not now | the course run cannot tell it from tuned LightGBM; retest with the real model |
 | TabPFN-2.6 | no-go | non-commercial licence |
-| Chronos-2 | go with conditions | self-hosted in Riyadh, for holiday windows, if its stacking weight pays its cost |
+| Chronos-2 | go with conditions | self-hosted in the Kingdom, as a trial beside LightGBM scored on regret: twelve weeks could not separate them |
 | TimesFM 2.5 | not now | not evaluated in this course |
 
 Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small next to SAR 3,000 a week of regret between two forecasters.
 
-#### [day4#checkpoint-4] Which option can Bustan use for late-delivery risk?
+#### [day4#memo-line] Decision, reason, condition, and the date the evidence was checked
+
+*How to write one line of the memo*
+
+| Part | Example |
+| --- | --- |
+| Decision | No-go for TabPFN-2.6 on late-delivery risk. |
+| Reason | Its licence restricts outputs to non-commercial use. |
+| Condition | Revisit only with a commercial agreement from its maker. |
+| Checked | Licence page read in November 2026. |
+
+#### [day4#checkpoint-4] Which option can the wholesaler use for late-delivery risk?
 
 *Checkpoint*
 
-**Question:** A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom, at SAR 6 per 1,000 predictions, with a strong benchmark score. The task reads Bustan's orders with customer ids. What blocks it first?
+**Question:** A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?
 
 - A. The price per prediction
 - B. The licence: its outputs are for non-commercial use only
@@ -333,7 +397,7 @@ Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small ne
 
 Lab 4.4 · 25 min
 
-Complete a licence, cost and residency table and choose the capstone task: two candidates per task, Bustan's classification register, deployment options and a go or no-go with reasons.
+Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons.
 
 [D4_4_complete_licence_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_4_complete_licence_cost.ipynb)
 

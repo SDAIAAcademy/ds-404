@@ -1,16 +1,17 @@
 """Helpers shared by every lab of DS-404 Advanced Modelling for Structured Data.
 
-The case: Bustan Food Wholesale, a fictional food wholesaler (depots in Riyadh, Jeddah, Dammam and Buraidah,
-and a new northern region around Hail and Tabuk). All data is synthetic (prepare_data.py, seed 404).
+The case: a fictional food wholesaler, the case organisation (four depots in three established regions and a
+new northern region). All data is synthetic (prepare_data.py, seed 404).
 
-    import bustan as U
+    import wholesale as U
     o = U.orders()                         # 80,000 orders: features, delivery hours, late
     X, y = U.xy(o)                         # the model features and the late flag
+    S = U.day2_split()                     # Day 2: training orders, later orders, new customers, the north
     Y = U.demand()                         # 400 daily series, one column each
     q, info = U.zero_shot(contexts, ...)   # a pretrained forecaster in Colab, the stand-in elsewhere
     U.check(cond, "what is true")          # a tick, or stops with what went wrong
 
-Quick mode: BUSTAN_QUICK=1 makes every lab smaller (fewer rows, series, repeats, configurations).
+Quick mode: WHOLESALE_QUICK=1 makes every lab smaller (fewer rows, series, repeats, configurations).
 """
 from __future__ import annotations
 
@@ -27,8 +28,8 @@ import pandas as pd
 LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 REF = DATA / "reference"
-QUICK = os.getenv("BUSTAN_QUICK", "0") == "1"
-WRITE_REF = os.getenv("BUSTAN_WRITE_REF", "0") == "1"
+QUICK = os.getenv("WHOLESALE_QUICK", "0") == "1"
+WRITE_REF = os.getenv("WHOLESALE_WRITE_REF", "0") == "1"
 IN_COLAB = "google.colab" in sys.modules
 SEED = 404
 
@@ -44,7 +45,7 @@ warnings.filterwarnings("ignore", message=".*non-interactive.*")    # scripts dr
 
 
 def pick(full, quick):
-    """The small value in quick mode (BUSTAN_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (WHOLESALE_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -138,7 +139,7 @@ def reference(name: str):
 
 
 def save_reference(name: str, obj) -> None:
-    """Write a reference result; only the course's own run does this (BUSTAN_WRITE_REF=1)."""
+    """Write a reference result; only the course's own run does this (WHOLESALE_WRITE_REF=1)."""
     if WRITE_REF and not QUICK:
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_text(json.dumps(_plain(obj), indent=1, ensure_ascii=False) + "\n",
@@ -163,9 +164,11 @@ def random_folds(n: int, k: int = 5, seed: int = SEED):
 
 
 def lgbm(**params):
+    """The course's LightGBM classifier. One thread by default: on busy Windows test machines several threads were far
+    slower, never faster, and one thread gives the same trees on every run."""
     import lightgbm as lgb
     base = dict(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20, subsample=0.8,
-                subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, verbose=-1, n_jobs=4, random_state=SEED)
+                subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, verbose=-1, n_jobs=1, random_state=SEED)
     base.update(params)
     return lgb.LGBMClassifier(**base)
 
@@ -173,7 +176,7 @@ def lgbm(**params):
 def lgbm_reg(**params):
     import lightgbm as lgb
     base = dict(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20, subsample=0.8,
-                subsample_freq=1, colsample_bytree=0.8, verbose=-1, n_jobs=4, random_state=SEED)
+                subsample_freq=1, colsample_bytree=0.8, verbose=-1, n_jobs=1, random_state=SEED)
     base.update(params)
     return lgb.LGBMRegressor(**base)
 
@@ -229,7 +232,7 @@ def tabular_model():
 
     Returns (model, info). info["live"] is True only when a real pretrained model answers.
     """
-    if os.getenv("BUSTAN_PRETRAINED", "auto") != "standin":
+    if os.getenv("WHOLESALE_PRETRAINED", "auto") != "standin":
         try:
             from tabicl import TabICLClassifier       # installed only in Colab: its weights download there
             return TabICLClassifier(n_estimators=pick(8, 4)), {"model": "TabICL (pretrained)", "live": True}
@@ -300,6 +303,66 @@ def bootstrap_ci(d, n: int = 2000, level: float = 0.95, seed: int = SEED):
     rng = np.random.default_rng(seed)
     b = rng.choice(d, (n, len(d)), replace=True).mean(axis=1)
     return float(d.mean()), float(np.quantile(b, (1 - level) / 2)), float(np.quantile(b, (1 + level) / 2))
+
+
+# ------------------------------------------------------------------ Day 2: stronger table models
+def fast_lgbm(**params):
+    """A LightGBM classifier with column-wise histograms (one thread, like every course model): the Day 2 labs use it."""
+    return lgbm(**{"n_jobs": 1, "force_col_wise": True, **params})
+
+
+def fast_lgbm_reg(**params):
+    """The regression twin of fast_lgbm (any LightGBM objective: regression, regression_l1, poisson, quantile...)."""
+    return lgbm_reg(**{"n_jobs": 1, "force_col_wise": True, **params})
+
+
+CUT = pd.Timestamp("2025-09-01")                # Day 2: models are trained on orders before this date
+HOURS_CAP = 48                                  # the delivery contract charges at most 48 late hours an order
+
+
+def hours_late(o: pd.DataFrame) -> pd.Series:
+    """Hours delivered after the promise, 0 when on time, capped at HOURS_CAP (the contract's penalty limit)."""
+    return np.minimum(np.maximum(o.delivery_hours - o.promised_hours, 0), HOURS_CAP).round(1)
+
+
+def day2_split(n_train: int | None = None, new_customers: int = 300) -> dict:
+    """Day 2's four sets of orders, from the established regions unless stated.
+
+    train        a sample of orders before CUT from the known customers (16,000; 8,000 in quick mode)
+    later_known  every order on or after CUT from those same customers: the model meets them again
+    new_cust     every order on or after CUT from 300 held-out customers the model never saw
+    north        every order of the new northern region: new customers in a new region
+    """
+    o = orders(OLD_REGIONS)
+    rng = np.random.default_rng(SEED)
+    held = set(rng.choice(np.sort(o.customer.unique()), new_customers, replace=False))
+    is_held = o.customer.isin(held)
+    n = n_train or pick(16000, 8000)
+    pool = o[~is_held & (o.date < CUT)]
+    return {"train": pool.sample(min(n, len(pool)), random_state=SEED).reset_index(drop=True),
+            "later_known": o[~is_held & (o.date >= CUT)].reset_index(drop=True),
+            "new_cust": o[is_held & (o.date >= CUT)].reset_index(drop=True),
+            "north": orders("northern")}
+
+
+def row_logloss(y, p) -> np.ndarray:
+    """Log loss of each row: what a stack is fitted on and what the customer bootstrap resamples."""
+    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
+    y = np.asarray(y, float)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def customer_bootstrap(d, customers, n: int = 2000, level: float = 0.95, seed: int = SEED):
+    """Mean of a per-order difference d and a percentile interval that resamples whole customers.
+
+    Orders of one customer are not independent (they share the customer's hidden habits), so the unit of the
+    bootstrap is the customer, not the order."""
+    g = pd.DataFrame({"c": np.asarray(customers), "d": np.asarray(d, float)}).groupby("c").d.agg(["sum", "size"])
+    s, k = g["sum"].to_numpy(), g["size"].to_numpy()
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(g), (n, len(g)))
+    b = s[idx].sum(axis=1) / k[idx].sum(axis=1)
+    return float(s.sum() / k.sum()), float(np.quantile(b, (1 - level) / 2)), float(np.quantile(b, (1 + level) / 2))
 
 
 # ------------------------------------------------------------------ series: states, scales, scores
@@ -457,7 +520,7 @@ def zero_shot(contexts, index, h: int = H, covariates: bool = False):
     past = state_codes(index) if covariates else None
     fut_days = pd.date_range(index[-1] + pd.Timedelta(days=1), periods=h, freq="D")
     fut = state_codes(fut_days) if covariates else None
-    if os.getenv("BUSTAN_PRETRAINED", "auto") != "standin":
+    if os.getenv("WHOLESALE_PRETRAINED", "auto") != "standin":
         try:
             q = _chronos(contexts, index, h, past, fut)
             return np.clip(q, 0, None), {"model": "Chronos-2 (pretrained)", "live": True, "seconds": time.perf_counter() - t0}
@@ -515,10 +578,10 @@ def week_inputs(model: str = "zero_shot_cov", origin_index: int = PLAN_ORIGIN, w
 
 
 def day3_products() -> pd.DataFrame:
-    """The 20 products Day 3 plans for, at the Riyadh depot, with their costs per case."""
+    """The 20 products Day 3 plans for, at depot D5, with their costs per case."""
     p = products()
     pick20 = p[p.group.isin(["smooth", "seasonal"])].groupby("supplier").head(5).reset_index(drop=True)
-    pick20["series"] = pick20["product"] + "-RUH"
+    pick20["series"] = pick20["product"] + "-D5"
     margin = pick20.price - pick20.unit_cost
     weekly_hold = pick20.unit_cost * 0.004 * 7                                  # cost of capital and space per week
     spoil = np.where(pick20.shelf_days <= 30, 0.6 * pick20.unit_cost, 0.0)       # a chilled leftover is mostly lost

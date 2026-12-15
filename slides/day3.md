@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -32,16 +32,29 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Scoring by regret**: Judge a forecaster by the cost of the decisions it causes, not only by its error
 - **Session 4 · Uncertainty in the plan**: A plan that works on the forecast can still run short: simulate demand and report the risk
 
-#### [day3#review-day2] Is a 0.4% gain worth four models?
+#### [day3#review-day2] Is a 0.001 gain worth four models?
 
 *Review of Day 2*
 
-**Question:** Yesterday's stack beat the tuned LightGBM by 0.4% in scaled quantile loss, with a 95% interval from +0.0012 to +0.0028. What is still missing before the head of supply planning can decide?
+**Question:** Yesterday's stack lowered log loss by 0.0010 per order against the boosted model. Its 95% interval ran from -0.0021 to +0.0002. It runs four models instead of one. What do you tell the head of supply planning?
 
-- A. Nothing: the interval excludes zero, so adopt the stack
-- B. Six more origins to narrow the interval
-- C. What 0.4% less loss is worth in riyals, against the cost of running four models
-- D. A comparison with the seasonal naive floor
+- A. Adopt the stack, because its log loss is lower
+- B. Keep the single model: the gain is inside the noise and costs four models
+- C. Use the simple average instead, because it needs no weights
+- D. Wait for more customers before deciding anything at all
+
+#### [day3#recall-supplied-forecasts] Today's quantile forecasts are supplied, made with DS-304's methods
+
+*Recall from DS-304, not retaught*
+
+| Forecaster | What it is | Scaled quantile loss | 80% band held |
+| --- | --- | --- | --- |
+| Seasonal naive | last week repeated: the floor | 0.811 | 75% |
+| Smoothing | exponential smoothing, weekday-adjusted | 0.676 | 71% |
+| LightGBM, tuned | one global boosted model, quantile objectives | 0.491 | 81% |
+| Zero-shot + covariates | a pretrained forecaster's slot, with Ramadan and Eid | 0.559 | 74% |
+
+Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.
 
 ### Session 1: Asymmetric costs
 
@@ -60,7 +73,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Underage: one case short.** The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.
 - **Overage: one case left over.** Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.
 
-> Bustan's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.
+> The wholesaler's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.
 
 #### [day3#critical-ratio] Order up to the demand quantile at underage / (underage + overage)
 
@@ -75,7 +88,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day3#ratios-by-category] Same forecaster, opposite decisions: dry goods above the median, dairy below it
 
-*Lab 3.1, the course run, 20 products at the Riyadh depot*
+*Lab 3.1, the course run, 20 products at depot D5*
 
 | Category | Critical ratio | Order |
 | --- | --- | --- |
@@ -95,7 +108,20 @@ sd = np.sqrt((((q[:, 2] - q[:, 0]) / 2.563) ** 2).sum(axis=1))  # 0.1 to 0.9 spa
 order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))
 ```
 
-> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on Bustan's own errors.
+> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on the wholesaler's own errors.
+
+#### [day3#worked-order-p001] Rice P001: from two costs to an order of 527 cases
+
+*One product, step by step*
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| 1. Critical ratio | 14.10 / (14.10 + 1.85) | 0.884 |
+| 2. The week's median | sum of seven daily medians | 459.75 cases |
+| 3. The week's spread | daily variances added, then the square root | 56.0 cases |
+| 4. The quantile | 459.75 + 1.195 × 56.0 = 526.6 | order 527 cases |
+
+1.195 is the standard normal value with 88.4% below it. Expected cost: 175 Saudi riyals (SAR) a week, against SAR 360 for ordering the median.
 
 #### [day3#median-costs-more] Ordering the median costs a third more than ordering the critical quantile
 
@@ -150,7 +176,15 @@ Compute newsvendor quantities from quantile forecasts for 20 products: underage 
 
 - **Trucks.** 60 m3 and 20 tonnes, SAR 2,400 a trip, one supplier per truck.
 - **Reefers.** Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.
-- **Depot space.** 200 m3 received a week at Riyadh. The newsvendor orders need 218.8.
+- **Depot space.** 200 m3 received a week at depot D5. The newsvendor orders need 218.8.
+
+#### [day3#programme-in-words] What the solver may change, what it pays, and what it must respect
+
+*The programme in plain words*
+
+- **It may change.** Cases of each of the 20 products, and how many trucks and reefers each supplier sends. All whole numbers.
+- **It pays.** Each trip, plus the newsvendor's rate for each case below or above the target.
+- **It must respect.** 60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.
 
 #### [day3#integer-programme] Variables, an objective and constraints, solved together by HiGHS
 
@@ -243,6 +277,19 @@ Solve an order and truck-allocation programme for one depot week: 20 products, f
 
 > **Takeaway.** Without capacity limits the hindsight order is the demand itself, so regret is the realised cost.
 
+DS-401's Bayesian decision table chooses an action by its expected cost before demand is known; regret scores the chosen action after demand is known.
+
+#### [day3#regret-one-week] The same 27-case miss costs SAR 50 one way and SAR 381 the other
+
+*Regret for one product-week*
+
+| Rice P001, order 527 cases | Demand | Miss | Cost per case | Regret |
+| --- | --- | --- | --- | --- |
+| A quiet week | 500 | 27 left over | SAR 1.85 | SAR 50 |
+| A busy week | 554 | 27 short | SAR 14.10 | SAR 381 |
+
+With no capacity limit, the best order in hindsight equals the demand and costs nothing. So the regret is the whole cost.
+
 #### [day3#error-vs-regret] Error weighs every quantile and product alike; regret weighs them by what they cost
 
 *Why the two scores can disagree*
@@ -276,12 +323,12 @@ Mean difference in weekly regret with a 95% bootstrap interval over the 12 weeks
 
 *Checkpoint*
 
-**Question:** At the origin 2026-05-10 the zero-shot forecaster has the lower scaled quantile loss of the two, yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?
+**Question:** At the origin 2026-05-10, the zero-shot forecaster has the lower scaled quantile loss of the two. Yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?
 
 - A. The scaled quantile loss was computed wrongly
 - B. Regret depends on demand, not on the forecaster
 - C. Its errors fell where they cost most: dairy overage and the Eid al-Adha week
-- D. Smoothing is the better forecaster for Bustan
+- D. Smoothing is the better forecaster for the wholesaler
 
 #### [day3#lab-3-3] Regret against error
 
@@ -315,6 +362,15 @@ Rank three forecasters by regret and by error: plans from each forecaster's quan
 - **Report** per product: the share of weeks with a shortage and the fill rate.
 - **Check the assumptions** on past errors: are the bands the right width, are days and products independent?
 
+#### [day3#shortage-and-fill] Shortage probability counts bad weeks; fill rate counts cases served
+
+*Two ways to report shortage*
+
+- **Shortage probability.** The share of weeks with any case short. A week 1 case short counts like a week 300 short.
+- **Fill rate.** Cases delivered divided by cases demanded. Order 527, demand 554: 527 / 554 = 95.1%.
+
+> **Report both.** Customers feel the weeks; finance feels the cases.
+
 #### [day3#shared-shocks] One shock shared by all products, one per product-week, one per day
 
 *Building correlated scenarios*
@@ -332,7 +388,7 @@ daily = np.maximum(mu + scale * sd * z, 0)
 
 *Lab 3.4, the course run, the zero-shot forecaster's past errors*
 
-- **Scale 1.29.** Errors spread 29% wider than the bands say, as Day 2's 74% coverage warned.
+- **Scale 1.29.** Errors spread 29% wider than the bands say, as the backtest's 74% coverage warned.
 - **Across products 0.09.** Same-day errors of two products move together a little.
 - **Across days 0.04.** Within a week, one product's days are nearly independent.
 

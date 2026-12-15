@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -28,8 +28,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *The course at a glance*
 
 - **Day 1 · Tables.** A tuned baseline, a pretrained tabular model, learning curves, a leaderboard claim.
-- **Day 2 · Series.** Zero-shot forecasts on 400 series, by group, with Ramadan and Eid, and stacking.
-- **Day 3 · Decisions.** Quantiles into orders and trucks; forecasters ranked by the regret they cause.
+- **Day 2 · Stronger tables.** Customer rates out of fold, constraints, the loss for each decision, and stacking.
+- **Day 3 · Decisions.** Supplied quantile forecasts into orders and trucks; forecasters ranked by regret.
 - **Day 4 · Shift and adoption.** A new region: shift found, validated, corrected; licence, cost and residency.
 
 > **Day 5 · Capstone.** An evaluation protocol and an adoption decision for one task, in a public repository, defended before two assessors.
@@ -42,13 +42,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Sized.** A difference without an interval is an anecdote.
 - **Decided.** Accuracy is one column. Cost, licence and the data's classification are the others.
 
-> **AI policy.** AI off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
+> **AI policy.** Artificial intelligence (AI) off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
 
-#### [day1#bustan-food-wholesale] Bustan Food Wholesale wants to know which new models earn their place
+#### [day1#food-wholesaler] A fictional food wholesaler wants to know which new models earn their place
 
 *One case study all week*
 
-A fictional food wholesaler with depots in Riyadh, Jeddah, Dammam and Buraidah, and a new northern region around Hail and Tabuk.
+The case organisation has four depots in three established regions, and a new northern region.
 
 - **80,000 orders.** Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.
 - **400 demand series.** 100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.
@@ -75,20 +75,20 @@ uv run jupyter lab
 
 *Today*
 
-- **Session 1 · Tuned boosted trees first**: A pretrained model is judged against a baseline tuned under a stated budget and validated by customer groups
+- **Session 1 · A fair baseline under a stated budget**: A pretrained model is judged against a baseline tuned under a stated budget, on the folds the challenger will use
 - **Session 2 · In-context learning on tables**: A tabular foundation model reads the training rows as context and predicts without training on them
 - **Session 3 · Learning curves decide**: One score is one point on a curve: compare models across training sizes with intervals
 - **Session 4 · Reading a leaderboard claim**: A benchmark win counts only at equal tuning budgets, without pretraining overlap and with an interval
 
-### Session 1: Tuned boosted trees first
+### Session 1: A fair baseline under a stated budget
 
-#### [day1#s1] Tuned boosted trees first
+#### [day1#s1] A fair baseline under a stated budget
 
 *Session 1*
 
 - State a tuning budget in fits and seconds before comparing models
-- Tune a boosted-tree model by random search under grouped cross-validation
-- Explain why random K-fold flatters a model when customers repeat
+- Tune and ensemble a boosted-tree baseline under that budget, on folds grouped by customer
+- Record the baseline's protocol so that a challenger is scored on the same folds
 
 #### [day1#new-model-old-baseline] "Is the new model better?" means better than what, tuned how much?
 
@@ -110,16 +110,16 @@ uv run jupyter lab
 | Configurations | 20, drawn at random | More draws always find a luckier one |
 | Folds | 5, grouped by customer | The estimate the search optimises |
 | Fits | 100, plus 3 refits | The unit a pretrained model is compared in |
-| Seconds | measured, on a laptop CPU | The cost the adoption memo reports |
+| Seconds | measured, on a laptop's central processor (CPU) | The cost the adoption memo reports |
 
-> **A budget is part of the result.** "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot.
+> **A budget is part of the result.** "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot. AUC is the area under the receiver operating characteristic curve.
 
 #### [day1#search-space] Six parameters, each with a range that a practitioner would defend
 
 *What the search draws from*
 
 ```python
-# file: bustan.sample_config
+# file: wholesale.sample_config
 {"learning_rate":     log-uniform 0.02 to 0.2,
  "num_leaves":        7, 15, 31 or 63,
  "min_child_samples": 10, 20, 50 or 100,
@@ -130,28 +130,15 @@ uv run jupyter lab
 
 The best of 20 in the course run: 7 leaves, learning rate 0.021, 400 trees, 60% of features per tree. Small trees and many of them.
 
-#### [day1#customers-repeat] A customer seen in training is recognised, not predicted
+#### [day1#recall-validation-tuning] Grouped folds and random search come from AE-201; here they build the yardstick
 
-*Why the folds must be grouped*
+*Recall from AE-201, not retaught*
 
-- A customer's **distance and segment never change**: together they fingerprint the customer.
-- Some customers are late more often for reasons in no column: their street, their receiving hours.
-- Random folds put the same customer on both sides; the model learns the fingerprint.
-- Bustan predicts for **new and changing customers**, so the folds keep each customer on one side.
+- Customers repeat, and a customer's distance and segment never change.
+- Random folds let the model recognise them, so the folds keep each customer on one side.
+- The search draws 20 configurations at random and scores each on those folds.
 
-- **In the sample.** 5,000 orders from fewer than 1,500 customers: most customers appear more than once.
-
-#### [day1#random-folds-flatter] Random K-fold flattered the same model by 0.02 AUC
-
-*Lab 1.1, the course run*
-
-| Item | Value |
-| --- | --- |
-| Random 5-fold | 0.799 |
-| Grouped 5-fold | 0.779 |
-| Held-out customers | 0.785 |
-
-Same configuration, same 5,000 orders. The held-out set is 14,289 orders of customers the model never saw.
+- **Measured in Lab 1.1.** Same model, 5,000 orders: random 5-fold 0.799, grouped 5-fold 0.779, held-out customers 0.785.
 
 #### [day1#top-three-ensemble] Average the top three configurations to make the baseline stable, not lucky
 
@@ -164,16 +151,16 @@ Same configuration, same 5,000 orders. The held-out set is 14,289 orders of cust
 
 > Here the average did not raise the score. It is kept because the catalog asks for a tuned, ensembled baseline: a pretrained model must beat the strongest version.
 
-#### [day1#checkpoint-1] Which estimate goes in the memo?
+#### [day1#checkpoint-1] What must the baseline's record contain?
 
 *Checkpoint*
 
-**Question:** The data scientist's baseline scores 0.80 AUC under random 5-fold and 0.78 under 5-fold grouped by customer. Bustan will use the model on next quarter's orders, many from new customers. Which number goes in the memo?
+**Question:** Next week a colleague will score a pretrained model against your baseline. Which record lets that comparison be fair?
 
-- A. 0.80, because it is the model's best result
-- B. 0.78, because the folds keep each customer on one side
-- C. 0.79, the average of the two schemes
-- D. Either, as long as the memo names the scheme
+- A. The baseline's best AUC and its winning configuration
+- B. The customer folds, the metric, the search space, and the fits and seconds spent
+- C. The trained model file, so the challenger can be compared on any data
+- D. The refitted ensemble and its held-out AUC of 0.784
 
 #### [day1#lab-1-1] A tuned baseline under a budget
 
@@ -211,6 +198,8 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 
 > **No parameter updates.** "Fit" stores the rows; the work happens at prediction.
 
+**Recall AE-201:** a challenger meets the baseline on the same folds. Today the challenger is pretrained, and we look inside it.
+
 #### [day1#cost-moves-to-predict] The cost moves from fitting to predicting
 
 *Where the seconds go*
@@ -220,9 +209,9 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 | Fit | builds trees | stores rows |
 | Tuning | many fits | usually none |
 | Predict | walks trees: cheap | attends to training rows: grows with both sizes |
-| Hardware | CPU | GPU for large tables |
+| Hardware | CPU | graphics processor (GPU) for large tables |
 
-- **For Bustan.** Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.
+- **For the wholesaler.** Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.
 
 #### [day1#two-families] Two families of tabular foundation models, with different licences
 
@@ -311,7 +300,7 @@ Run a pretrained tabular model on the same splits; compare accuracy and run time
 
 *Why one comparison is not enough*
 
-- Bustan has **500 orders** for a new segment and **50,000** for its oldest depots.
+- The wholesaler has **500 orders** for a new segment and **50,000** for its oldest depots.
 - Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.
 - Where the curves cross, if they cross, is the decision.
 
@@ -326,9 +315,9 @@ Run a pretrained tabular model on the same splits; compare accuracy and run time
 3. **Score** both on the same held-out customers
 4. **Repeat** with a new seed
 
-> **The interval is over samples.** It answers "what if Bustan had drawn other orders of this size?"
+> **The interval is over samples.** It answers "what if the wholesaler had drawn other orders of this size?"
 
-#### [day1#curves-overlap] On Bustan's late deliveries the two curves overlap at every size
+#### [day1#curves-overlap] On the wholesaler's late deliveries the two curves overlap at every size
 
 *Lab 1.3, the course run (stand-in)*
 
@@ -481,11 +470,11 @@ Check a claim for unequal tuning budgets and pretraining overlap: recount a vend
 - **Curves, not points.** Compare across sizes, with intervals of the paired difference.
 - **Claims are hypotheses.** Equal budgets, no overlap, an interval; then your own data.
 
-#### [day1#next] Forecasting with pretrained models
+#### [day1#next] Stronger tabular models, built honestly
 
 *Tomorrow · Day 2*
 
-Zero-shot forecasts on 400 series against supplied backtests, the groups where a benchmark wins, Ramadan and Eid as covariates, and stacking.
+The same orders, made stronger. Customer rates without leakage, constraints a planner signs, the loss each decision needs, and a stack that pays.
 
-- Recall DS-304: the benchmark floor, rolling origins, MASE.
-- Colab users: Lab 2.1 installs a pretrained forecaster; start it early.
+- Keep today's protocol: Day 2 scores every change on the same held-out customers.
+- No download tomorrow: every lab runs on a laptop CPU.

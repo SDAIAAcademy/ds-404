@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:18:48Z",
-    "version": "2027.1.0",
-    "commit": "f78a9a7"
+    "at": "2026-12-15T09:58:34Z",
+    "version": "2027.2.0",
+    "commit": "2e8255d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-404",
     "code": "DS-404",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Advanced Modelling for Structured Data",
-    "tagline": "Decide when pretrained models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift",
-    "description": "Participants decide when pretrained models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models and zero-shot forecasters against tuned baselines, stack ensembles, turn forecasts into orders by optimisation, score models by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.",
+    "tagline": "Decide when pretrained models, stronger table models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift",
+    "description": "Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 400,
@@ -59,15 +59,15 @@
       },
       {
         "id": "LO2",
-        "text": "Evaluate zero-shot pretrained forecasters, with and without covariates, against statistical and tuned learned benchmarks by rolling-origin backtests, given 400 demand series with Hijri holiday covariates",
+        "text": "Evaluate out-of-fold target statistics, monotone constraints and the choice of loss for a boosted-tree model, measured in grouped folds, on new customers and on a new region, given 80,000 late-delivery orders from 1,750 customers",
         "level": "Performance",
-        "evidence": "point and quantile accuracy by series group"
+        "evidence": "each change scored in-fold, on new customers and on the new region, with the rule it leads to"
       },
       {
         "id": "LO3",
-        "text": "Implement a stacked ensemble from out-of-fold or rolling-origin predictions and measure its improvement over the best single model, given four fitted candidate models",
+        "text": "Implement a stacked ensemble of table models from out-of-fold predictions and judge its gain over the best single model against its interval and its run time, given four candidate models including a pretrained model's supplied predictions",
         "level": "Applied",
-        "evidence": "a stacking run with the improvement and its interval"
+        "evidence": "a stacking run with its weights, the gain with a customer-bootstrap interval and the run time"
       },
       {
         "id": "LO4",
@@ -89,8 +89,8 @@
       }
     ],
     "case_study": {
-      "name": "Bustan Food Wholesale",
-      "summary": "Bustan Food Wholesale is a fictional food wholesaler with depots in Riyadh, Buraidah, Jeddah and Dammam and a new northern region around Hail and Tabuk. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, score zero-shot forecasters with and without Ramadan and Eid covariates on 400 daily demand series over three Hijri years, stack forecasters, turn forecasts into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed."
+      "name": "A fictional food wholesaler",
+      "summary": "The case organisation has four depots in three established regions and a new northern region. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, strengthen the baseline with out-of-fold customer statistics, monotone constraints, a loss chosen for each decision and a stack of four models, turn supplied quantile forecasts of daily demand over three Hijri years into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -109,12 +109,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Tuned boosted trees first",
-            "summary": "A pretrained model is judged against a baseline tuned under a stated budget and validated by customer groups",
+            "title": "A fair baseline under a stated budget",
+            "summary": "A pretrained model is judged against a baseline tuned under a stated budget, on the folds the challenger will use",
             "outcomes": [
               "State a tuning budget in fits and seconds before comparing models",
-              "Tune a boosted-tree model by random search under grouped cross-validation",
-              "Explain why random K-fold flatters a model when customers repeat"
+              "Tune and ensemble a boosted-tree baseline under that budget, on folds grouped by customer",
+              "Record the baseline's protocol so that a challenger is scored on the same folds"
             ],
             "lo": [
               "LO1"
@@ -294,8 +294,8 @@
         "n": 2,
         "number": 2,
         "label": "Day 2",
-        "title": "Forecasting with pretrained models",
-        "subtitle": "Zero-shot forecasts on 400 series, by group, with holidays and stacking",
+        "title": "Stronger tabular models, built honestly",
+        "subtitle": "Customer statistics, constraints, the loss and a stack, each tested on new customers",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -304,12 +304,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Zero-shot against a benchmark floor",
-            "summary": "A zero-shot forecaster is one more method in the same rolling-origin backtest, scored on the same windows",
+            "title": "Many categories: target statistics without leakage",
+            "summary": "A customer's late rate helps only when no row's own label is inside it, and only for known customers",
             "outcomes": [
-              "Run a zero-shot forecaster on 400 series at four origins",
-              "Score scaled point error and quantile loss on the same windows as supplied benchmarks",
-              "Report each method against the seasonal naive floor"
+              "Show how a target statistic computed on all rows leaks each row's label into cross-validation",
+              "Encode a column with many categories out of fold, shrunk toward the overall rate",
+              "Route customers the model never saw to a model without the encoded column"
             ],
             "lo": [
               "LO2"
@@ -317,44 +317,44 @@
             "minutes": 50,
             "lab": {
               "id": "2.1",
-              "title": "Zero-shot against the supplied backtests",
-              "summary": "Score zero-shot forecasts for 400 series against supplied benchmark backtests: the same four origins and 28-day horizon, scaled error, quantile loss and 80% coverage against a seasonal naive, a smoothing model and a tuned LightGBM.",
+              "title": "Customer late rates, out of fold",
+              "summary": "Encode 1,500 customers by their late rate without leakage: the naive rate against an out-of-fold rate shrunk toward the overall rate, scored in cross-validation, on later orders, on new customers and on the new region.",
               "minutes": 25,
-              "href": "../labs/D2_1_score_zero_shot.ipynb",
+              "href": "../labs/D2_1_encode_customer_out_of_fold.ipynb",
               "steps": [
                 {
-                  "text": "Who answers, and the supplied backtests",
-                  "minutes": 3
-                },
-                {
-                  "text": "Zero-shot at four origins",
-                  "minutes": 7
-                },
-                {
-                  "text": "Scaled error and quantile loss",
-                  "minutes": 8
-                },
-                {
-                  "text": "Against the floor",
+                  "text": "Three test sets and the high-cardinality column",
                   "minutes": 4
                 },
                 {
-                  "text": "Coverage of the 80% band",
-                  "minutes": 3
+                  "text": "The naive encoding and its cross-validation",
+                  "minutes": 5
+                },
+                {
+                  "text": "Out-of-fold encoding with shrinkage",
+                  "minutes": 7
+                },
+                {
+                  "text": "Known customers, new customers, the new region",
+                  "minutes": 5
+                },
+                {
+                  "text": "A routing rule for new customers",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Shorten the context to 120 days and score again"
+              "stretch": "Vary the shrinkage weight m from 1 to 200 and plot the score on new customers"
             }
           },
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Where zero-shot loses",
-            "summary": "An average over 400 series hides the groups where a benchmark wins",
+            "title": "Constraints that encode what you know",
+            "summary": "A constraint fixes the direction a planner can defend; it cannot supply the slope beyond the training range",
             "outcomes": [
-              "Classify series as smooth, intermittent or short from their own history",
-              "Compare methods by series group, point and quantile",
-              "Turn a group table into a routing rule"
+              "Count the orders whose predicted risk falls as the distance grows",
+              "Fit monotone and interaction constraints in a boosted-tree model",
+              "Measure what a constraint costs on grouped folds and on a new region"
             ],
             "lo": [
               "LO2"
@@ -362,82 +362,89 @@
             "minutes": 50,
             "lab": {
               "id": "2.2",
-              "title": "Where the benchmark wins",
-              "summary": "Find the series groups, such as intermittent items, where the benchmark wins: classify by zero share and variability, compare methods per group and write a routing rule.",
+              "title": "A model that respects distance",
+              "summary": "Find the orders an unconstrained model treats as safer when farther away, forbid it with monotone constraints, and score both on grouped folds and on the new northern region, where three orders in ten lie beyond the old distances.",
               "minutes": 25,
-              "href": "../labs/D2_2_find_series_groups.ipynb",
+              "href": "../labs/D2_2_constrain_monotone_distance.ipynb",
               "steps": [
                 {
-                  "text": "Classify the series",
-                  "minutes": 7
-                },
-                {
-                  "text": "Scores by group",
-                  "minutes": 7
-                },
-                {
-                  "text": "Where does the benchmark win?",
+                  "text": "Sweep distance and count the reversals",
                   "minutes": 6
                 },
                 {
-                  "text": "A routing rule",
+                  "text": "Fit the monotone constraints",
                   "minutes": 5
+                },
+                {
+                  "text": "Grouped folds: what the constraint cost",
+                  "minutes": 5
+                },
+                {
+                  "text": "The new region and the far orders",
+                  "minutes": 5
+                },
+                {
+                  "text": "Interaction constraints, and the rule to keep",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Score the routed forecast as a fifth method"
+              "stretch": "Constrain the promised hours too and explain why the sign is not obvious"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Holidays that move",
-            "summary": "Ramadan comes about eleven days earlier each Gregorian year, so a yearly lag misses it and a covariate finds it",
+            "title": "The loss decides what is estimated",
+            "summary": "The decision names the statistic: a total needs the mean, a promise needs a quantile",
             "outcomes": [
-              "Show why a yearly lag must respect both the week and the Hijri year",
-              "Supply Ramadan and Eid as known future covariates",
-              "Measure error in holiday weeks separately from ordinary weeks"
+              "Name the statistic each loss estimates: the mean, the median or a quantile",
+              "Fit one boosted model with squared, absolute, Poisson and quantile objectives",
+              "Match each model to the decision it serves and score it with a consistent rule"
             ],
             "lo": [
-              "LO2",
-              "LO5"
+              "LO2"
             ],
             "minutes": 50,
             "lab": {
               "id": "2.3",
-              "title": "Ramadan and Eid as covariates",
-              "summary": "Add Ramadan and Eid covariates and measure holiday-week error: the 364-, 357- and 354-day lags, future covariates for the zero-shot model, and error split by holiday and ordinary weeks.",
+              "title": "Four objectives, one target",
+              "summary": "Fit one boosted model of hours late with four objectives, score each with four consistent rules, and check the totals for a penalty budget and the coverage for a promised delay.",
               "minutes": 25,
-              "href": "../labs/D2_3_add_ramadan_eid.ipynb",
+              "href": "../labs/D2_3_fit_four_objectives.ipynb",
               "steps": [
                 {
-                  "text": "Three lags: 364, 357 and 354 days",
+                  "text": "Hours late: zeros and a long tail",
+                  "minutes": 4
+                },
+                {
+                  "text": "Four objectives on the same rows",
+                  "minutes": 6
+                },
+                {
+                  "text": "Each score rewards its own objective",
+                  "minutes": 6
+                },
+                {
+                  "text": "Totals for the budget, coverage for the promise",
                   "minutes": 5
                 },
                 {
-                  "text": "Build the future covariates",
-                  "minutes": 6
-                },
-                {
-                  "text": "Zero-shot with covariates",
-                  "minutes": 6
-                },
-                {
-                  "text": "Holiday weeks against ordinary weeks",
-                  "minutes": 8
+                  "text": "Write which model serves which decision",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Drop the pre-Eid flag and see which weeks suffer"
+              "stretch": "Fit a Tweedie objective with power 1.5 and compare its total with the Poisson model's"
             }
           },
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Ensembles worth their cost",
-            "summary": "A stack learned on earlier windows must beat the best single model on later windows by more than its interval",
+            "title": "Stacking worth its cost",
+            "summary": "A stack learned out of fold must beat the best single model beyond its interval, and pay for its models",
             "outcomes": [
-              "Build a stacking set from rolling-origin forecasts without leakage",
-              "Fit non-negative stacking weights and test them on later windows",
-              "Report the improvement over the best single model with a bootstrap interval"
+              "Build out-of-fold predictions from four table models on the same grouped folds",
+              "Fit non-negative stacking weights on the judged loss",
+              "Compare the stack, the simple average and the best single model with a customer bootstrap and run time"
             ],
             "lo": [
               "LO3"
@@ -445,29 +452,33 @@
             "minutes": 50,
             "lab": {
               "id": "2.4",
-              "title": "Stacking on rolling-origin windows",
-              "summary": "Stack forecasters on rolling-origin windows and test the improvement against its interval: four fitted candidates, weights learned on earlier origins, a series bootstrap for the gain over the best single model.",
+              "title": "A stack of four table models",
+              "summary": "Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pretrained model's supplied predictions out of fold, then test the gain over the best single model on new customers against its interval and its run time.",
               "minutes": 25,
-              "href": "../labs/D2_4_stack_forecasters_rolling.ipynb",
+              "href": "../labs/D2_4_stack_four_table_models.ipynb",
               "steps": [
                 {
-                  "text": "The four candidates and the windows",
-                  "minutes": 4
-                },
-                {
-                  "text": "Weights from earlier windows only",
-                  "minutes": 8
-                },
-                {
-                  "text": "Best single, average and stack on later windows",
+                  "text": "Four candidates, one set of folds",
                   "minutes": 6
                 },
                 {
-                  "text": "The gain and its interval",
-                  "minutes": 7
+                  "text": "Out-of-fold predictions",
+                  "minutes": 5
+                },
+                {
+                  "text": "Weights on the judged loss",
+                  "minutes": 5
+                },
+                {
+                  "text": "Best single, average and stack on new customers",
+                  "minutes": 4
+                },
+                {
+                  "text": "The gain, its interval and its run time",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Learn one weight set per series group"
+              "stretch": "Drop the weakest candidate and refit the weights; in Colab, recompute the pretrained column"
             }
           }
         ]
@@ -747,7 +758,7 @@
                   "minutes": 7
                 }
               ],
-              "stretch": "Validate on Hail only and predict Tabuk"
+              "stretch": "Validate on depot D3 only and predict depot D6"
             }
           },
           {
@@ -808,7 +819,7 @@
             "lab": {
               "id": "4.4",
               "title": "Licence, cost and residency",
-              "summary": "Complete a licence, cost and residency table and choose the capstone task: two candidates per task, Bustan's classification register, deployment options and a go or no-go with reasons.",
+              "summary": "Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons.",
               "minutes": 25,
               "href": "../labs/D4_4_complete_licence_cost.ipynb",
               "steps": [
@@ -901,9 +912,10 @@
         ]
       },
       {
-        "slot": "Baselines and ensembling",
+        "slot": "Baselines, encoders and ensembling",
         "examples": [
           "LightGBM",
+          "scikit-learn",
           "StatsForecast",
           "AutoGluon"
         ]
@@ -1000,6 +1012,39 @@
           {
             "title": "Hyndman and Athanasopoulos: FPP3, forecast combinations",
             "url": "https://otexts.com/fpp3/combinations.html"
+          }
+        ]
+      },
+      {
+        "group": "Stronger table models",
+        "items": [
+          {
+            "title": "Micci-Barreca (2001): A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems",
+            "url": "https://doi.org/10.1145/507533.507538"
+          },
+          {
+            "title": "Prokhorenkova and others: CatBoost: unbiased boosting with categorical features (target leakage in target statistics)",
+            "url": "https://arxiv.org/abs/1706.09516"
+          },
+          {
+            "title": "scikit-learn user guide: target encoder and its cross fitting",
+            "url": "https://scikit-learn.org/stable/modules/preprocessing.html#target-encoder"
+          },
+          {
+            "title": "LightGBM parameters: objectives, monotone and interaction constraints",
+            "url": "https://lightgbm.readthedocs.io/en/stable/Parameters.html"
+          },
+          {
+            "title": "Gneiting (2011): Making and Evaluating Point Forecasts",
+            "url": "https://arxiv.org/abs/0912.0902"
+          },
+          {
+            "title": "Wolpert (1992): Stacked generalization",
+            "url": "https://doi.org/10.1016/S0893-6080(05)80023-1"
+          },
+          {
+            "title": "Breiman (1996): Stacked regressions",
+            "url": "https://doi.org/10.1007/BF00117832"
           }
         ]
       },

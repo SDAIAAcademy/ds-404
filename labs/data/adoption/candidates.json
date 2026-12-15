@@ -7,7 +7,7 @@
   "commercial_use": "yes",
   "outputs_restricted": "no",
   "deployment": [
-   "self-hosted in Bustan's data centre in Riyadh",
+   "self-hosted in the wholesaler's data centre in the Kingdom",
    "Google Colab (Google-run machines, location not chosen by the user)"
   ],
   "source": "https://github.com/soda-inria/tabicl"
@@ -20,7 +20,7 @@
   "commercial_use": "no: needs a separate commercial licence",
   "outputs_restricted": "yes: outputs for non-commercial purposes only",
   "deployment": [
-   "self-hosted in Bustan's data centre in Riyadh",
+   "self-hosted in the wholesaler's data centre in the Kingdom",
    "the vendor's hosted service outside the Kingdom"
   ],
   "source": "https://huggingface.co/Prior-Labs/tabpfn_2_6"
@@ -33,7 +33,7 @@
   "commercial_use": "yes",
   "outputs_restricted": "no",
   "deployment": [
-   "self-hosted in Bustan's data centre in Riyadh",
+   "self-hosted in the wholesaler's data centre in the Kingdom",
    "a cloud endpoint in a region outside the Kingdom"
   ],
   "source": "https://huggingface.co/amazon/chronos-2"
@@ -46,7 +46,7 @@
   "commercial_use": "yes",
   "outputs_restricted": "no",
   "deployment": [
-   "self-hosted in Bustan's data centre in Riyadh"
+   "self-hosted in the wholesaler's data centre in the Kingdom"
   ],
   "source": "https://huggingface.co/google/timesfm-2.5-200m-pytorch"
  }

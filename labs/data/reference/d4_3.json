@@ -26,12 +26,12 @@
    "weighted": 0.80962
   },
   {
-   "group": "HAS",
+   "group": "D3",
    "split": 0.8784,
    "weighted": 0.90267
   },
   {
-   "group": "TUU",
+   "group": "D6",
    "split": 0.87576,
    "weighted": 0.89906
   },

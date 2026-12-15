@@ -1,0 +1,9 @@
+{
+ "model": "stand-in (spline logistic + nearest neighbours; not a pretrained model)",
+ "live": false,
+ "n_train": 8000,
+ "n_test": 14289,
+ "seconds_oof": 53.8397,
+ "seconds_refit": 42.11426,
+ "note": "written by _tools/make_reference.py stack; the timings are from the machine that wrote it"
+}

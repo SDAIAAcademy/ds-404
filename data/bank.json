@@ -6,28 +6,28 @@
     "code": "DS-404",
     "title": "Advanced Modelling for Structured Data",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The data scientist's baseline scores 0.80 AUC under random 5-fold and 0.78 under 5-fold grouped by customer. Bustan will use the model on next quarter's orders, many from new customers. Which number goes in the memo?",
+      "prompt": "Next week a colleague will score a pretrained model against your baseline. Which record lets that comparison be fair?",
       "options": [
-        "0.80, because it is the model's best result",
-        "0.78, because the folds keep each customer on one side",
-        "0.79, the average of the two schemes",
-        "Either, as long as the memo names the scheme"
+        "The baseline's best AUC and its winning configuration",
+        "The customer folds, the metric, the search space, and the fits and seconds spent",
+        "The trained model file, so the challenger can be compared on any data",
+        "The refitted ensemble and its held-out AUC of 0.784"
       ],
       "correct": [
         1
       ],
-      "explanation": "The model will meet customers it has not seen. Only grouped folds measure that; random folds let it recognise customers by their fixed fields.",
+      "explanation": "A fair comparison reuses the same folds and metric, and states what the baseline's tuning cost.",
       "misconceptions": [
-        "Takes the higher score as the better one: a higher estimate from a leaky split is only more optimistic",
+        "Gives a number without the folds or the budget: the challenger cannot be scored the same way",
         "",
-        "Averages two estimates as if both were honest: the average keeps half of the leak",
-        "Treats the choice of split as a matter of taste: the deployment, not preference, decides which split is honest"
+        "Invites scoring on any rows: without the folds the two models meet different data",
+        "One number from one split hides the tuning effort and cannot be paired fold by fold"
       ],
       "lo": [
         "LO1"
@@ -132,19 +132,19 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "Yesterday the learning curves of the tuned baseline and the pretrained model overlapped at every size, with paired intervals around zero. Which new evidence would justify writing \"the pretrained model wins below 1,000 orders\"?",
+      "prompt": "Yesterday the two learning curves overlapped at every size, with paired intervals around zero. Which new evidence would justify writing \"the pretrained model wins below 1,000 orders\"?",
       "options": [
         "A vendor table with 35 wins out of 36",
-        "A higher mean AUC at 500 orders in one more run",
+        "A higher mean area under the curve (AUC) at 500 orders in one more run",
         "More repeats at 500 and 1,000 orders whose paired interval stays above zero",
         "Rerunning the curves with random K-fold instead of held-out customers"
       ],
       "correct": [
         2
       ],
-      "explanation": "A win at a size needs the interval of the paired difference to leave zero on Bustan's own data, with the same held-out customers.",
+      "explanation": "A win at a size needs the paired interval to leave zero on the wholesaler's own held-out customers.",
       "misconceptions": [
-        "Counts someone else's datasets as Bustan's evidence: a benchmark sets a hypothesis, it does not settle it",
+        "Counts someone else's datasets as the wholesaler's evidence: a benchmark sets a hypothesis, it does not settle it",
         "Treats a higher mean as a win: without the interval the sign is not established",
         "",
         "Changes the question: random folds flatter both models and say nothing about new customers"
@@ -161,22 +161,22 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The zero-shot forecaster scores 0.75 of the floor's quantile loss; the tuned LightGBM scores 0.61. The head of supply planning asks whether the pretrained model is worth keeping. What is the best answer today?",
+      "prompt": "An analyst encodes 900 suppliers by each supplier's mean target on all training rows, then cross-validates with five folds: AUC 0.95. Next month, on the same suppliers, the model scores 0.86. What went wrong first?",
       "options": [
-        "Not as a replacement; test where it wins and what it adds to an ensemble first",
-        "No: it loses to LightGBM, so it has no use",
-        "Yes: it needs no training, so it should replace LightGBM",
-        "Yes: it beats the floor, which is all a forecaster must do"
+        "Each row's own label was inside its supplier's mean before the folds were cut",
+        "Five folds were too few; ten folds would have given an honest estimate",
+        "The supplier column should have been one-hot encoded instead",
+        "The suppliers' behaviour shifted between the two months"
       ],
       "correct": [
         0
       ],
-      "explanation": "The average hides groups (Session 2) and a weaker model can still lower an ensemble's loss (Session 4). Both are measured today.",
+      "explanation": "A target statistic computed on all rows gives every validation row its own answer; compute it out of fold.",
       "misconceptions": [
         "",
-        "Equates second place with no value: a model can still win in a group or help an ensemble",
-        "Ignores the measured gap because the model needs no training: cheap to run is not the same as good enough",
-        "Moves the goalposts: the floor is the minimum, not the target"
+        "Thinks more folds remove the leak: the means were computed on all rows before any fold existed",
+        "Treats one-hot as the only safe choice: an out-of-fold mean is safe too, with one column",
+        "Blames shift first: the gap appears on the same suppliers, which the leak explains without any shift"
       ],
       "lo": [
         "LO2"
@@ -191,22 +191,22 @@
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "For 60 short series the zero-shot forecaster and smoothing differ by -0.009 in scaled quantile loss, with a 95% interval from -0.064 to +0.050. Both trail LightGBM by about 0.19. What do you recommend for new products?",
+      "prompt": "A credit team forces risk to fall as \"months since the last missed payment\" grows. Grouped AUC moves from 0.812 to 0.809; the fold-to-fold spread is 0.010. What should they do?",
       "options": [
-        "Switch new products to the zero-shot model, which scored lower",
-        "Keep smoothing because the two are proven equal",
-        "Treat short series as unforecastable and order by hand",
-        "Use the tuned LightGBM, which wins the group, and retest the pretrained model later"
+        "Drop the constraint, because any loss of AUC shows the direction is wrong",
+        "Keep it: the direction is defensible and the cost is inside the noise",
+        "Remove the column, so that no constraint is needed",
+        "Constrain every column, so that the whole model is monotone"
       ],
       "correct": [
-        3
+        1
       ],
-      "explanation": "The only difference that leaves zero in this group is LightGBM's lead. The zero-shot against smoothing comparison is undecided.",
+      "explanation": "A defensible direction is worth a cost inside the noise: it holds where data is thin and the memo can explain it.",
       "misconceptions": [
-        "Reads a negative mean as a win: the interval crosses zero",
-        "Reads a tie as proof of equality and chooses on habit: the evidence says nothing about which is better",
-        "Drops the evidence for a guess: the group is measured, and LightGBM wins it clearly",
-        ""
+        "Treats a drop inside the noise as proof",
+        "",
+        "Throws away a strong signal to avoid choosing a shape for it",
+        "Forces signs nobody can defend; an unknown direction is often wrong"
       ],
       "lo": [
         "LO2"
@@ -221,26 +221,25 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "A planner forecasts dates (the fruit) for next Ramadan by copying last year. Bustan's demand is low on Fridays. Which single lag gives the smallest error over Ramadan and Eid?",
+      "prompt": "A team predicts daily returns with a squared-error model and promises stores a buffer \"that covers returns on most days\". Over 30 days, returns exceeded the buffer on 13 days. What is the first fix?",
       "options": [
-        "364 days, one Gregorian year in whole weeks",
-        "357 days, 51 whole weeks",
-        "354 days, one Hijri year",
-        "365 days, one calendar year"
+        "Refit with absolute error so that outliers matter less",
+        "Add more trees so that the model fits the returns better",
+        "Refit with a pinball loss at the share of days to cover, then check coverage",
+        "Refit with Poisson deviance because returns are counts"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "357 days keeps the weekday and lands within three days of the same Hijri date: both cycles are close to aligned.",
+      "explanation": "\"Covers most days\" names a quantile; only a quantile loss estimates it.",
       "misconceptions": [
-        "Keeps the weekday but forgets that Ramadan moves about eleven days earlier each Gregorian year",
+        "Moves from the mean to the median: a median is exceeded on about half of the days",
+        "More trees sharpen the mean; they do not move it to a quantile",
         "",
-        "Aligns the Hijri date but lands on another weekday, so every Friday dip is misplaced",
-        "Ignores both cycles: a Gregorian year of 365 days fits neither the week nor Ramadan"
+        "Poisson still estimates the mean, which is exceeded far too often"
       ],
       "lo": [
-        "LO2",
-        "LO5"
+        "LO2"
       ],
       "day": 2,
       "session": 3,
@@ -252,22 +251,22 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "An analyst fits stacking weights on all six origins and reports that the stack beats the best single model on origins three to six. What is wrong?",
+      "prompt": "A team fits stacking weights for five churn models on the refitted models' predictions for the training rows. On those rows the stack beats the best single model by 0.012 log loss. What should they do first?",
       "options": [
-        "Four members are too many for six origins",
-        "The weights were fitted on quantile loss",
-        "The weights saw the windows they are scored on",
-        "The best single model was the tuned LightGBM"
+        "Adopt the stack, because a 0.012 gain is large for log loss",
+        "Add a sixth model to see whether the gain grows",
+        "Replace the stack with a simple average of the five models",
+        "Refit the weights on out-of-fold predictions, then test on held-out customers"
       ],
       "correct": [
-        2
+        3
       ],
-      "explanation": "Weights for an origin must come from windows that ended before it; otherwise the stack is scored on its own training data.",
+      "explanation": "Weights learned from predictions on seen rows favour the model that memorises most; only out-of-fold predictions show what each adds.",
       "misconceptions": [
-        "Blames the number of models, not the procedure: four members are fine when the weights are fitted honestly",
-        "Thinks the loss choice is the flaw: the judged loss is the right one to fit on",
-        "",
-        "Confuses the comparison: the best single model must be chosen on earlier windows too, but that is not the main fault here"
+        "Accepts a gain measured on rows the members memorised",
+        "Adds room to memorise: more members make an in-sample stack look even better",
+        "Avoids the leak by dropping the question: an average can lose clearly when candidates are unequal",
+        ""
       ],
       "lo": [
         "LO3"
@@ -282,22 +281,22 @@
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Yesterday's stack beat the tuned LightGBM by 0.4% in scaled quantile loss, with a 95% interval from +0.0012 to +0.0028. What is still missing before the head of supply planning can decide?",
+      "prompt": "Yesterday's stack lowered log loss by 0.0010 per order against the boosted model. Its 95% interval ran from -0.0021 to +0.0002. It runs four models instead of one. What do you tell the head of supply planning?",
       "options": [
-        "Nothing: the interval excludes zero, so adopt the stack",
-        "Six more origins to narrow the interval",
-        "What 0.4% less loss is worth in riyals, against the cost of running four models",
-        "A comparison with the seasonal naive floor"
+        "Adopt the stack, because its log loss is lower",
+        "Keep the single model: the gain is inside the noise and costs four models",
+        "Use the simple average instead, because it needs no weights",
+        "Wait for more customers before deciding anything at all"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "Error and running cost are in different units. Today puts forecast error into riyals: regret.",
+      "explanation": "A gain inside its interval, bought with four models, does not pay. Today puts errors into riyals: regret.",
       "misconceptions": [
-        "Treats a significant gain as a decision: a real gain can still be too small to pay for itself",
-        "Asks for more of the same evidence: more origins would narrow the interval, not price the gain",
+        "Reads a lower mean as a proven gain: the interval reaches zero",
         "",
-        "Changes the comparison: the floor is not the alternative the head of supply planning is choosing between"
+        "Swaps in a method that measured clearly worse: the average lost 0.0117 per order",
+        "Asks for more of the same evidence: more customers narrow the interval but do not price the cost"
       ],
       "lo": [
         "LO3"
@@ -371,12 +370,12 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "At the origin 2026-05-10 the zero-shot forecaster has the lower scaled quantile loss of the two, yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?",
+      "prompt": "At the origin 2026-05-10, the zero-shot forecaster has the lower scaled quantile loss of the two. Yet its orders cost SAR 5,000 more than smoothing's over the four weeks. Which explanation fits?",
       "options": [
         "The scaled quantile loss was computed wrongly",
         "Regret depends on demand, not on the forecaster",
         "Its errors fell where they cost most: dairy overage and the Eid al-Adha week",
-        "Smoothing is the better forecaster for Bustan"
+        "Smoothing is the better forecaster for the wholesaler"
       ],
       "correct": [
         2
@@ -431,7 +430,7 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Over twelve weeks LightGBM's orders cost SAR 2,972 a week less than the zero-shot forecaster's, with a 95% interval from -7,820 to +506. Its scaled quantile loss is clearly lower. What do you report?",
+      "prompt": "Over twelve weeks, LightGBM's orders cost 2,972 Saudi riyals (SAR) a week less than the zero-shot forecaster's. The 95% interval runs from -7,820 to +506. Its scaled quantile loss is clearly lower. What do you report?",
       "options": [
         "LightGBM is better: its error is lower",
         "LightGBM probably costs less, but twelve weeks cannot separate the two; keep both on test",
@@ -550,7 +549,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom, at SAR 6 per 1,000 predictions, with a strong benchmark score. The task reads Bustan's orders with customer ids. What blocks it first?",
+      "prompt": "A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?",
       "options": [
         "The price per prediction",
         "The licence: its outputs are for non-commercial use only",
@@ -560,12 +559,12 @@
       "correct": [
         1
       ],
-      "explanation": "Self-hosting would solve the residency question; a reseller cannot grant commercial rights it does not hold, so only a separate commercial agreement with the model's maker solves the licence.",
+      "explanation": "Self-hosting would solve the residency question. A reseller cannot grant commercial rights it does not hold, so only an agreement with the model's maker solves the licence.",
       "misconceptions": [
         "Puts cost first: a few riyals per thousand predictions is trivial next to the other two checks",
         "",
-        "Treats the benchmark as evidence for Bustan: it is a hypothesis to test on Bustan's own data",
-        "Names a real obstacle but not the first: even self-hosted in Riyadh, the licence forbids commercial use"
+        "Treats the benchmark as evidence for the wholesaler: it is a hypothesis to test on the wholesaler's own data",
+        "Names a real obstacle but not the first: even self-hosted in the Kingdom, the licence forbids commercial use"
       ],
       "lo": [
         "LO6"
@@ -598,11 +597,11 @@
         "Uses half the absolute error, the loss of the median"
       ],
       "lo": [
-        "LO4"
+        "LO2"
       ],
       "day": 2,
-      "session": 1,
-      "slide": "pinball-loss",
+      "session": 3,
+      "slide": "each-score-its-own",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -675,9 +674,9 @@
       "type": "single",
       "prompt": "Pre-work. A forecaster's 80% bands held the actual demand on 62 of 100 days. What does that tell you?",
       "options": [
-        "The bands are too wide",
+        "The bands are too wide, so the forecaster is less confident than it should be",
         "The bands are too narrow: the forecaster is more confident than it should be",
-        "The median forecast is biased",
+        "The median forecast is biased, since coverage measures the centre of the forecast",
         "Nothing: 62% is close enough to 80%"
       ],
       "correct": [
@@ -691,12 +690,11 @@
         "Ignores the size of the gap: 18 points on 100 days is far outside sampling noise"
       ],
       "lo": [
-        "LO2",
         "LO4"
       ],
-      "day": 2,
+      "day": 3,
       "session": 1,
-      "slide": "scaled-scores",
+      "slide": "recall-supplied-forecasts",
       "level": "understand",
       "pool": "practice",
       "weight": 1,
@@ -707,7 +705,7 @@
       "type": "single",
       "prompt": "A pretrained tabular model scores 0.781 AUC in one 40-second run. Your LightGBM scores 0.779 after a search of 103 fits that took 25 seconds. Which comparison is fair?",
       "options": [
-        "The pretrained model wins: it scored higher",
+        "The pretrained model wins: it scored 0.002 higher, and its single run needed no search of any kind",
         "LightGBM wins: it needed less time",
         "Accuracy with intervals for both, and the full time each took, tuning included, on the same folds",
         "Neither: models of different families cannot be compared"
@@ -736,10 +734,10 @@
     {
       "id": "q-grouped-cv-01",
       "type": "single",
-      "prompt": "Bustan's 1,500 customers each place dozens of orders. The late-delivery model will score orders from customers it has never seen. Which cross-validation estimates that?",
+      "prompt": "The wholesaler's 1,500 customers each place dozens of orders. The late-delivery model will score orders from customers it has never seen. Which cross-validation estimates that?",
       "options": [
         "Folds grouped by customer, so that no customer is on both sides",
-        "Random 5-fold, because it uses every order",
+        "Random 5-fold, because it uses every order and gives the most stable estimate",
         "Stratified folds on the late flag",
         "Leave-one-order-out"
       ],
@@ -759,7 +757,7 @@
       ],
       "day": 1,
       "session": 1,
-      "slide": "customers-repeat",
+      "slide": "recall-validation-tuning",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -771,7 +769,7 @@
       "prompt": "At 1,000 orders the pretrained model scores 0.760 and the tuned baseline 0.752; the paired difference is +0.008 with a 95% interval from -0.019 to +0.035. What do you report?",
       "options": [
         "The pretrained model wins at 1,000 orders",
-        "The baseline wins: its interval is wider",
+        "The baseline wins: its interval is wider, so its true score could be higher",
         "The models are proven equal at 1,000 orders",
         "No difference can be told apart at 1,000 orders with these repeats"
       ],
@@ -803,7 +801,7 @@
       "options": [
         "Accept the claim: 20 of 24 is a large majority",
         "Drop the 8 overlapping datasets and recount with paired intervals",
-        "Ask for more datasets of the same kind",
+        "Ask the vendor for more datasets of the same kind, to make the count more stable",
         "Rerun only the 4 losses"
       ],
       "correct": [
@@ -828,169 +826,14 @@
       "timer": 30
     },
     {
-      "id": "q-scaled-error-01",
-      "type": "single",
-      "prompt": "Why are forecast errors divided by each series' own naive error before averaging over 400 series?",
-      "options": [
-        "So that high-volume staples do not decide the average alone",
-        "To turn the errors into percentages",
-        "Because pretrained models need scaled inputs",
-        "To remove the effect of holidays"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Unscaled, a staple selling hundreds of cases a day outweighs a specialty item selling two.",
-      "misconceptions": [
-        "",
-        "Confuses scaling by a naive error with a percentage error, which fails on zero days",
-        "Mixes up scaling the inputs of a model with scaling the scores",
-        "Scaling changes the units, not which days are hard"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 1,
-      "slide": "scaled-scores",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-same-windows-01",
-      "type": "single",
-      "prompt": "A zero-shot forecaster was scored on the last four weeks of data; the supplied benchmarks on six rolling origins over eight months. The zero-shot score is better. What do you conclude?",
-      "options": [
-        "The zero-shot forecaster is better",
-        "The benchmarks are better: they were tested more",
-        "Nothing yet: score the zero-shot forecaster at the same six origins and horizon",
-        "Average the two scores"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Different windows have different difficulty; only the same origins, horizon and series make the comparison.",
-      "misconceptions": [
-        "Compares scores from different windows as if the windows were equally hard",
-        "Rewards the number of tests, not their content",
-        "",
-        "Averages scores that measure different things"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 1,
-      "slide": "same-windows",
-      "level": "evaluate",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-intermittent-01",
-      "type": "single",
-      "prompt": "Over the last year a catering product sold on one day in three on average (ADI 3.0), with sizes that vary little. How does the lab classify it at that origin?",
-      "options": [
-        "Regular",
-        "Short",
-        "Ramadan item",
-        "Intermittent"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "An average gap of 1.32 days or more between sales marks a series as intermittent in the lab.",
-      "misconceptions": [
-        "Looks at the size variability only, not at how often it sells",
-        "Confuses many zero days with a short history",
-        "Uses a product-master group that this product does not belong to",
-        ""
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 2,
-      "slide": "classify-from-history",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-future-covariate-01",
-      "type": "single",
-      "prompt": "Which input may be passed as a known future covariate when forecasting the next 28 days of dates (the fruit) at Riyadh?",
-      "options": [
-        "The Ramadan and Eid days in the next 28 days from the Umm al-Qura calendar",
-        "Next week's actual sales of dates at Jeddah",
-        "The actual temperature of the next 28 days",
-        "The total of next month's orders"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The calendar is published in advance, so it is known at the origin.",
-      "misconceptions": [
-        "",
-        "Uses another series' future, which is not known at the origin",
-        "Uses actual weather that only a weather forecast could stand in for",
-        "Leaks the target itself"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 2,
-      "session": 3,
-      "slide": "known-future-covariates",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-stack-leak-01",
-      "type": "single",
-      "prompt": "Stacking weights for the origin 2026-03-15 are fitted on the forecasts of all six origins. What is wrong?",
-      "options": [
-        "Nothing: more origins give better weights",
-        "The weights saw the window they are scored on",
-        "Six origins are too few for four weights",
-        "Weights must be fitted per series"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Weights for an origin may use only windows that ended before it.",
-      "misconceptions": [
-        "Treats more data as always better, even when it includes the test window",
-        "",
-        "Blames the count of origins instead of the leak",
-        "Adds a requirement the method does not have"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": 2,
-      "session": 4,
-      "slide": "rolling-origin-stacking",
-      "level": "analyze",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
       "id": "q-simple-average-01",
       "type": "single",
-      "prompt": "When is the simple average of four forecasters most likely to lose to the best single one?",
+      "prompt": "When is the simple average of four classifiers most likely to lose to the best single one?",
       "options": [
-        "When the four forecasters are about equally good",
-        "When the series are long",
-        "When one forecaster is far better than the others",
-        "When the forecasts are quantiles"
+        "When the four classifiers are about equally good and differ in their errors",
+        "When the training set is large",
+        "When one classifier is far better than the others",
+        "When the predictions are probabilities"
       ],
       "correct": [
         2
@@ -998,16 +841,16 @@
       "explanation": "Equal weights give a weak member as much say as the best one; that costs most when quality differs a lot.",
       "misconceptions": [
         "Describes the case where the simple average does well",
-        "Series length does not decide whether equal weights fit",
+        "Size alone does not decide; the spread in quality among the members does",
         "",
-        "Quantile forecasts can be averaged like point forecasts"
+        "Averaging probabilities is common; it loses when the members differ a lot in quality"
       ],
       "lo": [
         "LO3"
       ],
       "day": 2,
       "session": 4,
-      "slide": "recap-simple-average",
+      "slide": "when-stacking-pays",
       "level": "understand",
       "pool": "practice",
       "weight": 1,
@@ -1016,12 +859,12 @@
     {
       "id": "q-gain-interval-01",
       "type": "single",
-      "prompt": "A stack beats the best single model by 0.3% in scaled quantile loss, with a 95% bootstrap interval over series from -0.1% to +0.7%. What do you tell the head of supply planning?",
+      "prompt": "A stack beats the best single model by 0.3% in log loss on new customers, with a 95% bootstrap interval over customers from -0.1% to +0.7%. What do you tell the head of supply planning?",
       "options": [
-        "Adopt the stack: it is better on average",
-        "Drop the stack: it is worse",
-        "The stack is proven equal to the best model",
-        "The gain is not established; keep the single model unless more windows separate them"
+        "Adopt the stack: it is better on average across the new customers",
+        "Drop the stack: its interval shows that it is worse than the single model",
+        "The stack is proven equal to the best model, since the interval contains zero",
+        "Not established: keep the single model unless more customers separate them"
       ],
       "correct": [
         3
@@ -1038,7 +881,7 @@
       ],
       "day": 2,
       "session": 4,
-      "slide": "stack-gain-interval",
+      "slide": "stack-on-new-customers",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1,
@@ -1047,21 +890,21 @@
     {
       "id": "q-judged-loss-01",
       "type": "single",
-      "prompt": "Forecasts will be judged by scaled quantile loss. On which loss should the stacking weights be fitted?",
+      "prompt": "Late-delivery probabilities will be judged by log loss. On which loss, and which predictions, should the stacking weights be fitted?",
       "options": [
-        "Scaled quantile loss, on earlier windows",
-        "Squared error of the medians, because it is smooth",
-        "Accuracy of the 0.5 quantile only",
+        "Log loss, on out-of-fold predictions",
+        "Squared error of the probabilities, because it is smooth",
+        "Accuracy at a 0.5 threshold, on the training predictions",
         "Whichever loss gives the largest weight to the newest model"
       ],
       "correct": [
         0
       ],
-      "explanation": "Weights fitted on the judged loss optimise what will be scored; least squares chases large spikes instead.",
+      "explanation": "Weights fitted on the judged loss optimise what will be scored, and out-of-fold predictions keep every model honest about rows it did not see.",
       "misconceptions": [
         "",
-        "Prefers a convenient loss to the one that is judged",
-        "Ignores the 0.1 and 0.9 quantiles that are judged too",
+        "Squared error is a proper score too, but it is not the loss the stack will be judged on",
+        "Accuracy at one threshold throws away the probabilities, and training predictions leak",
         "Chooses the loss by the answer it gives"
       ],
       "lo": [
@@ -1069,7 +912,7 @@
       ],
       "day": 2,
       "session": 4,
-      "slide": "fit-the-judged-loss",
+      "slide": "stacker-on-logits",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1083,7 +926,7 @@
         "Regret does not depend on the forecaster",
         "A's errors fall on products and quantiles where errors cost most",
         "The loss was computed on the wrong days",
-        "B was tuned on the test quarter"
+        "B was tuned on the test quarter, so its costs there look lower than they will be"
       ],
       "correct": [
         1
@@ -1204,7 +1047,7 @@
       "type": "single",
       "prompt": "An adversarial classifier separates last year's orders from this month's with AUC 0.52. What can you conclude?",
       "options": [
-        "The model will work this month",
+        "The late-delivery model will work this month, since its inputs look the same as last year's",
         "The features show no shift the classifier can see; outcomes may still have shifted",
         "There is no shift of any kind",
         "The classifier is broken"
@@ -1268,7 +1111,7 @@
       "options": [
         "A change in how the features are distributed, with the same link to the outcome",
         "A change in the link between distance and lateness",
-        "Any shift, if the weights are clipped",
+        "Any shift at all, provided that the weights are clipped to a sensible maximum value",
         "A change in the late rate with the same features"
       ],
       "correct": [
@@ -1297,7 +1140,7 @@
       "type": "single",
       "prompt": "A demand model was validated on January and February 2026 and will forecast the weeks before Eid al-Fitr 1448. Which validation estimates that error?",
       "options": [
-        "The January and February scores, since they are recent",
+        "The January and February scores, since they are the most recent evidence of the model's error",
         "Random days from the last year",
         "Rolling origins whose test windows covered the weeks before the past Eids al-Fitr",
         "A split by product"
@@ -1313,12 +1156,11 @@
         "Holds products out, which answers a different question"
       ],
       "lo": [
-        "LO2",
         "LO5"
       ],
-      "day": 2,
-      "session": 3,
-      "slide": "two-cycles",
+      "day": 4,
+      "session": 2,
+      "slide": "four-schemes",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1327,10 +1169,10 @@
     {
       "id": "q-licence-outputs-01",
       "type": "single",
-      "prompt": "A model's weights are free to download, but its licence says its outputs may be used for non-commercial purposes only. Bustan wants it to set weekly orders. What follows?",
+      "prompt": "A model's weights are free to download, but its licence says its outputs may be used for non-commercial purposes only. The wholesaler wants it to set weekly orders. What follows?",
       "options": [
         "Allowed: downloading was free",
-        "Allowed if it runs on Bustan's own servers",
+        "Allowed if it runs on the wholesaler's own servers",
         "Allowed once its accuracy beats the baseline",
         "Not allowed without a separate commercial licence"
       ],
@@ -1358,17 +1200,17 @@
     {
       "id": "q-residency-01",
       "type": "single",
-      "prompt": "Bustan's order records hold customer ids of sole traders. A candidate runs only as a cloud endpoint outside the Kingdom. What must happen before those records are sent?",
+      "prompt": "The wholesaler's order records hold customer ids of sole traders. A candidate runs only as a cloud endpoint outside the Kingdom. What must happen before those records are sent?",
       "options": [
-        "Nothing, if the data is encrypted in transit",
-        "A purpose allowed by the Personal Data Protection Law, a transfer risk assessment and appropriate safeguards, or self-hosting instead",
+        "Nothing more, provided the records are encrypted in transit and the provider deletes them after every single run",
+        "A lawful purpose, a transfer risk assessment and safeguards under the data protection law, or self-hosting",
         "Only the customers' consent by email",
         "A faster network link"
       ],
       "correct": [
         1
       ],
-      "explanation": "The PDPL's Article 29 and the transfer regulation set the conditions; self-hosting in the Kingdom avoids the transfer.",
+      "explanation": "Article 29 of the Personal Data Protection Law (PDPL) and the transfer regulation set the conditions; self-hosting in the Kingdom avoids the transfer.",
       "misconceptions": [
         "Treats encryption as a substitute for the legal conditions",
         "",
@@ -1392,14 +1234,14 @@
       "prompt": "Running a pretrained forecaster costs about SAR 50 a month self-hosted. The course's evidence shows it does not beat the tuned LightGBM overall. What is the adoption decision?",
       "options": [
         "Adopt it: it is cheap",
-        "Adopt it for every series: it needs no training",
-        "Not as a replacement; at most as a member where it adds measured value, such as holiday windows",
+        "Adopt it for every series, since it needs no training and costs little to run",
+        "Not as a replacement; at most a trial beside LightGBM, judged on regret",
         "Reject pretrained forecasters for good"
       ],
       "correct": [
         2
       ],
-      "explanation": "Low cost does not make a model useful; adopt where the evidence shows value, with that condition written down.",
+      "explanation": "Low cost does not make a model useful. The evidence shows no overall win, so at most a trial where it is scored on the decision, with that condition written down.",
       "misconceptions": [
         "Lets a low price stand in for evidence",
         "Takes no training for no cost of being wrong",
@@ -1420,9 +1262,9 @@
     {
       "id": "q-four-checks-01",
       "type": "single",
-      "prompt": "A candidate has an Apache-2.0 licence, can be self-hosted in Riyadh and costs little to run, but it was never evaluated on Bustan's data. What is the right decision today?",
+      "prompt": "A candidate has an Apache-2.0 licence, can be self-hosted in the Kingdom and costs little to run, but it was never evaluated on the wholesaler's data. What is the right decision today?",
       "options": [
-        "Not now: evaluate it on Bustan's data first",
+        "Not now: test it on the wholesaler's data first",
         "Go: the licence, residency and cost all allow it",
         "No-go: unevaluated models are never adopted",
         "Go with conditions: monitor it after adoption"
@@ -1430,7 +1272,7 @@
       "correct": [
         0
       ],
-      "explanation": "Accuracy is one of the four checks; without evidence on Bustan's data it is not met yet.",
+      "explanation": "Accuracy is one of the four checks; without evidence on the wholesaler's data it is not met yet.",
       "misconceptions": [
         "",
         "Skips the accuracy check",
@@ -1444,6 +1286,659 @@
       "session": 4,
       "slide": "four-checks",
       "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-tuning-budget-01",
+      "type": "single",
+      "prompt": "A data scientist writes down a tuning budget before a pretrained model is compared with boosted trees. The record reads:\nSearch: 30 configurations, drawn at random;\nFolds: 5, grouped by customer;\nTime per fit: 0.6 seconds on a laptop processor;\nFinal step: the top 3 configurations refit on all training orders, 1.5 seconds each.\nThe pretrained model must get the same budget. How many fits and seconds should the record state?",
+      "options": [
+        "150 fits and 90 seconds: the refits reuse settings already found, so they are not part of the budget",
+        "153 fits and about 95 seconds: the 150 searched fits plus the 3 refits of the final ensemble",
+        "30 fits and about 23 seconds: each configuration counts once, whatever the number of folds it was scored on",
+        "3 fits and about 5 seconds: only the final ensemble runs again, so only it is compared with the pretrained model"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Each of the 30 configurations is fitted once per fold: 30 × 5 = 150 fits, at 0.6 seconds each, 90 seconds. The top 3 are refit at 1.5 seconds each, 4.5 seconds more. The record states 153 fits and about 95 seconds, as the course writes \"103 fits\" next to its score.",
+      "misconceptions": [
+        "Leaves out the refits: they are fits that cost seconds, and the course counts them (100 plus 3)",
+        "",
+        "Counts configurations, not fits: each configuration is fitted once per fold, five times",
+        "Counts only the deployed ensemble: the search that chose it is part of the baseline's cost"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "budget-before-search",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-context-cost-01",
+      "type": "single",
+      "prompt": "A distributor scores 30,000 new orders every night. Its tuned boosted trees take 4 minutes to retrain once a week. An in-context tabular model would use 40,000 labelled orders as its context and needs no training. The operations team expects the new model to be cheaper, because nothing is trained. Where will the in-context model spend its compute?",
+      "options": [
+        "At prediction: every nightly run reads the 40,000 context rows again to score the 30,000 new orders",
+        "At training: storing the 40,000 labelled rows is the costly step, and scoring afterwards is nearly free",
+        "At pretraining: the vendor's training cost is repeated each time the distributor loads the model weights",
+        "Nowhere new: without training, its nightly cost is close to walking 30,000 orders through boosted trees"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "An in-context model stores its training rows and attends to them while it predicts. Its work grows with both the context size and the number of rows scored. So the cost moves from the weekly fit to every nightly run, and large runs need a graphics processor.",
+      "misconceptions": [
+        "",
+        "Storing rows is cheap; the work happens when the model attends to them at prediction",
+        "Pretraining is done once by the vendor; the buyer does not pay it again",
+        "Walking trees is cheap; attending to 40,000 rows for each scored order is not"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "cost-moves-to-predict",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-curve-interval-01",
+      "type": "single",
+      "prompt": "An analyst compares a pretrained tabular model with tuned boosted trees at four training sizes. Each size was repeated five times on fresh samples and scored on the same held-out customers. The paired difference is pretrained minus baseline, in area under the curve (AUC):\n500 orders: +0.021, 95% interval +0.008 to +0.034;\n2,000 orders: +0.006, interval -0.004 to +0.016;\n10,000 orders: -0.003, interval -0.011 to +0.005;\n50,000 orders: -0.012, interval -0.019 to -0.005.\nWhat can the analyst report?",
+      "options": [
+        "The pretrained model wins up to 2,000 orders, since its difference there is still positive",
+        "The pretrained model wins at 500 orders, the baseline at 50,000, and the sizes between cannot be told apart",
+        "The curves cross near 5,000 orders, where the difference changes sign between the two middle sizes",
+        "Nothing can be reported yet, because two of the four intervals contain zero, so the curve as a whole is unclear"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A size counts as a win only where the whole interval of the paired difference is on one side of zero. At 500 orders it is above zero (+0.008 to +0.034), so the pretrained model wins. At 50,000 it is below zero (-0.019 to -0.005), so the baseline wins. At 2,000 and 10,000 the interval contains zero: say so.",
+      "misconceptions": [
+        "Reads the point, not the interval: at 2,000 orders the interval runs from -0.004 to +0.016",
+        "",
+        "Places a crossover between sizes that were not measured and whose intervals both contain zero",
+        "Two clear sizes are evidence; the unclear ones are reported as unclear, not hidden"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "reading-a-crossover",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-claim-flaws-01",
+      "type": "multi",
+      "prompt": "A vendor's slide says its pretrained tabular model won on 34 of 36 public datasets against gradient-boosted trees. The planning analyst of a food wholesaler forwards it and asks whether to switch. The appendix shows four facts. The boosted trees ran at default settings, with no tuning trials. The pretrained model's score is the average of eight passes with shuffled columns. Fourteen of the 36 datasets were used to choose the model's final checkpoint. The datasets hold 400 to 9,000 rows, and the wholesaler's own table holds 60,000 orders. Which two findings should the reply lead with? (Choose TWO.)",
+      "options": [
+        "Thirty-four wins out of 36 are too many to be chance, so the advantage is settled for any table",
+        "The comparison gave the baseline no tuning trials, while the pretrained model ensembled eight passes",
+        "Public datasets are smaller than the wholesaler's, so the advantage holds even more strongly at 60,000 rows",
+        "Fourteen datasets helped select the model, so its scores on those datasets grade its own homework"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Two flaws inflate the claim before any size question. Untuned trees against an eight-pass ensemble is an unequal budget. Fourteen of 36 datasets were used for selection, so those scores are optimistic. In the course's own table, 35 wins of 36 shrank to 11 of 23 after both fixes. The wins also come from tables of at most 9,000 rows, far below 60,000.",
+      "misconceptions": [
+        "Counting wins ignores how the comparison was set up; an unfair setup can win almost every time",
+        "",
+        "Reverses the evidence: in the course, the advantage turned negative on tables of 3,000 rows or more",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "unequal-budgets",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-shrunk-rate-01",
+      "type": "single",
+      "prompt": "A team encodes each customer by its late-delivery rate, shrunk toward the overall rate. Its settings and one customer read:\nOverall late rate in training: 0.20;\nShrinkage weight m: 20 orders;\nCustomer C-0412: 5 orders in training, 3 of them late;\nFormula: (late orders + m × overall rate) / (orders + m).\nWhat value does the encoded column give customer C-0412?",
+      "options": [
+        "0.60: the customer's own rate, because five orders are enough to trust it",
+        "0.40: the average of the customer's own rate of 0.60 and the overall rate of 0.20",
+        "0.28: three late orders plus four from the overall rate, divided by twenty-five",
+        "0.20: the overall rate, because customers with fewer than twenty orders are not encoded"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "m × overall rate = 20 × 0.20 = 4. (3 + 4) / (5 + 20) = 7 / 25 = 0.28. Equivalently, the customer's own rate of 0.60 gets the weight 5 / 25 = 0.2: 0.2 × 0.60 + 0.8 × 0.20 = 0.28.",
+      "misconceptions": [
+        "No shrinkage: a rate from five orders is noisy, and the model would trust it fully",
+        "Equal weights ignore the counts: the customer's own rate gets 5 / 25 of the weight, not half",
+        "",
+        "m is a weight in orders, not a cut-off; every customer with orders gets its own value"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "shrink-and-fold",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-naive-encoding-01",
+      "type": "single",
+      "prompt": "A pharmacy distributor predicts which orders will be returned. It encodes each of its 1,200 pharmacies by that pharmacy's return rate, computed on all training rows. Five-fold cross-validation gives an area under the curve (AUC) of 0.93. Without the pharmacy column it gives 0.80. On next month's orders from the same pharmacies, the encoded model scores 0.82. What explains the gap?",
+      "options": [
+        "Next month's orders come from new pharmacies, so the encoded rate carries no information for them",
+        "Five folds are too few for 1,200 pharmacies; ten folds would have given a score near 0.82",
+        "Return rates drift between months, so any encoding built on past rates loses most of its value",
+        "Each row's own label was inside its pharmacy's rate, so cross-validation rewarded copying it"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The rate was computed on all training rows, so each row's own label was part of its value. For pharmacies with few orders the column nearly equals the label, and random folds cannot detect it. On later orders the label is not inside the rate, and the gain shrinks from 0.93 - 0.80 = 0.13 to 0.82 - 0.80 = 0.02. Out-of-fold rates with shrinkage give an honest estimate.",
+      "misconceptions": [
+        "Contradicts the scenario: the later orders come from the same pharmacies",
+        "More folds do not help: in every fold the rate still contains the row's own label",
+        "Drift would not produce 0.93 in cross-validation, and the past rates still add 0.02",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "own-label-inside",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-constraint-vector-01",
+      "type": "single",
+      "prompt": "A late-delivery model's columns are, in order: distance in km, driver tenure in months, customer segment and truck utilisation. Planners agree that risk rises with distance and with utilisation, and falls with tenure. They make no claim about segment. Which monotone constraint vector should be passed to the gradient-boosting library?",
+      "options": [
+        "[1, -1, 0, 1]: rising with distance and utilisation, falling with tenure, and segment left free",
+        "[1, 1, 0, 1]: every column that changes the risk must be constrained to rise with it",
+        "[1, -1, 1, 1]: segment must be constrained too, or the library will not train the model",
+        "[-1, 1, 0, -1]: a negative number marks a column that is expected to raise the risk"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "+1 means the prediction may only rise with the column, -1 that it may only fall, and 0 leaves it free. Distance and utilisation get +1, tenure gets -1, and segment, with no agreed direction, gets 0: [1, -1, 0, 1].",
+      "misconceptions": [
+        "",
+        "Ignores the agreed direction for tenure: more experienced drivers are expected to lower the risk",
+        "0 is allowed and right for a column with no agreed direction; forcing one invents knowledge",
+        "Reverses the convention: +1 means the prediction may only rise as the column rises"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "monotone-in-lightgbm",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-constraint-keep-01",
+      "type": "single",
+      "prompt": "A team tests a monotone constraint on distance in its late-delivery model. Its results, with log loss where lower is better:\nUnconstrained: grouped folds 0.412, new region 0.598;\nMonotone: grouped folds 0.415, new region 0.596;\nSpread of the grouped-fold difference across five folds: ±0.006;\nOrders predicted safer when moved 10 km farther: 27% unconstrained, 0% monotone.\nShould the team keep the constraint?",
+      "options": [
+        "Drop it: the grouped log loss is worse, and the model should follow the data, not the planners",
+        "Keep it: the 0.003 cost is inside the fold-to-fold spread, and no order now gets safer with distance",
+        "Drop it: a constraint that changes the new-region loss by only 0.002 has no measurable effect",
+        "Keep it, and add interaction groups as well, since constraints always generalise better to new regions"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The constrained model is 0.415 - 0.412 = 0.003 worse on grouped folds, inside the ±0.006 spread, and 0.002 better on the new region. In exchange, the 27% of orders that looked safer farther away drop to 0%, a shape planners can defend. A direction that costs nothing measurable and removes an indefensible shape is worth keeping.",
+      "misconceptions": [
+        "Reads a 0.003 difference inside a ±0.006 spread as a real loss",
+        "",
+        "The constraint's value is in the 27% of reversed orders it removes, not only in the loss",
+        "Over-generalises: a constraint helps when its direction is right, and interaction groups must win their own test"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "constraint-cost",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-loss-median-01",
+      "type": "single",
+      "prompt": "A delay model is trained with absolute error on hours late. In the training data, 80% of orders arrive on time, so their hours late are zero. What will most of its predictions be close to?",
+      "options": [
+        "The mean delay, because every regression objective estimates the average of the outcome",
+        "The 0.8 quantile, because 80% of the orders share the same value of zero",
+        "Zero hours, because absolute error is minimised by the median, and most orders are on time",
+        "A small negative value, because absolute error pulls predictions below the bulk of the data"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Absolute error is minimised by the median. When 80% of the outcomes are zero, the median is zero for most orders. The model is right on typical orders and useless for a budget, which needs the mean.",
+      "misconceptions": [
+        "Only squared error, Poisson and Tweedie objectives estimate the mean",
+        "The loss chooses the quantile, not the share of zeros; absolute error gives the 0.5 quantile",
+        "",
+        "A median of values that are never negative cannot be negative"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "loss-to-statistic",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-penalty-budget-01",
+      "type": "single",
+      "prompt": "A wholesaler pays customers 20 Saudi riyals (SAR) for every hour an order is late. Finance needs next quarter's total. Four models of hours late were scored on held-out customers:\nActual hours late on the test orders: 52,000;\nSquared error model: total 46,800;\nAbsolute error model: total 16,900, the lowest mean absolute error;\nPoisson model: total 50,300;\nQuantile 0.9 model: total 118,000.\nWhich budget should finance plan from?",
+      "options": [
+        "SAR 338,000 from the absolute error model, because it has the lowest mean absolute error",
+        "SAR 2,360,000 from the quantile model, because a budget should cover nine orders in ten",
+        "SAR 936,000 from the squared error model, because squared error is the standard objective for amounts",
+        "SAR 1,006,000 from the Poisson model, whose total of 50,300 hours is closest to the actual"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A budget is a total, so it needs a model of the mean whose predictions add up. The Poisson total is 50,300 / 52,000 = 97% of the actual; the squared error total is 46,800 / 52,000 = 90%. 50,300 × 20 = SAR 1,006,000. The absolute error model estimates medians and covers only 16,900 / 52,000 = 33%.",
+      "misconceptions": [
+        "The best median is not the best total: medians of mostly on-time orders add up to a third",
+        "Covering each order nine times in ten overstates the sum of all orders more than twice",
+        "Both are models of the mean, but here the squared error total is 90% of the actual, against 97%",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "totals-and-balance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-quote-quantile-01",
+      "type": "single",
+      "prompt": "Sales wants to quote each customer a delay that the order beats 9 times in 10. Three models were checked on new customers. Orders delivered within the predicted delay: Poisson model 86%, squared error model 82%, pinball loss at 0.9 model 90%. The Poisson model also has the lowest Poisson deviance. Which model should produce the quote, and why?",
+      "options": [
+        "The pinball loss model at 0.9: its predictions are 0.9 quantiles, and 90% of orders came in within them",
+        "The Poisson model: its deviance is the lowest, so its quotes are the most accurate of the three",
+        "The squared error model plus a margin: add 10% to each prediction to raise its coverage to 90%",
+        "The Poisson model: 86% is close enough to 90% for a promise that is made to customers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A quote beaten 9 times in 10 is a 0.9 quantile, and the pinball loss at 0.9 is minimised by that quantile. Its coverage was 90%. The Poisson model estimates the mean: 86% coverage means 14 orders in 100 break the promise, not 10. Its low deviance scores the mean, not the quote.",
+      "misconceptions": [
+        "",
+        "Each score rewards its own statistic: Poisson deviance scores means, not 0.9 quantiles",
+        "A fixed margin moves every quote by the same share; the right margin differs from order to order",
+        "14 broken promises in 100 are 40% more than the 10 promised"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "quote-coverage",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-oof-weights-01",
+      "type": "single",
+      "prompt": "An analyst stacks four classifiers. Each is fitted on all 8,000 training orders and then predicts those same orders. The stacking weights are fitted on these predictions. The weights give 0.81 to a deep tree ensemble whose log loss on its training orders is 0.12. On held-out customers its log loss is 0.41, worse than the other three. What went wrong?",
+      "options": [
+        "Four classifiers are too many for 8,000 orders; with two candidates the weights would have been stable",
+        "The weights were fitted on in-sample predictions, which reward the model that memorises its rows",
+        "The stacker needed a negative weight on the deep ensemble, which non-negative bounds would forbid",
+        "The deep ensemble is the best model, and the held-out customers happen to be unusually hard to predict"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A model that predicts rows it was trained on looks better than it is. The deep ensemble's 0.12 on its own rows against 0.41 on new customers shows memorising. Stacking weights must be fitted on out-of-fold predictions, from folds grouped by customer, so that every candidate is judged on rows it did not see.",
+      "misconceptions": [
+        "The number of candidates is not the problem; the leak is in which predictions the weights saw",
+        "",
+        "A negative weight bets against a model; the fix is honest predictions, not a hedge",
+        "A gap from 0.12 to 0.41 is the sign of memorising, not of a hard test set"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "oof-rule",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-stack-decision-01",
+      "type": "single",
+      "prompt": "A distributor's data scientist tested a stack for its late-delivery alerts. The members were boosted trees, a logistic regression, nearest neighbours and a pretrained model on a rented graphics server. On 12,000 orders of 250 held-out customers, the stack's log loss was 0.0040 lower than the boosted trees alone. The 95% interval, from resampling whole customers, ran from 0.0025 to 0.0055 lower. Each 0.001 of log loss is worth about 900 Saudi riyals (SAR) a month in avoided penalties. The server costs SAR 1,500 a month, and the other members cost little. What should the data scientist recommend?",
+      "options": [
+        "Keep the boosted trees alone: a stack's gain on new customers is usually inside the noise",
+        "Adopt the stack only if its gain also holds on the out-of-fold training predictions used for the weights",
+        "Adopt the stack: even the interval's low end, about SAR 2,250 a month, exceeds the SAR 1,500 server cost",
+        "Keep the boosted trees alone: a gain of 0.004 in log loss is too small for any customer to notice"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The interval excludes zero, so the gain is real on the customers the model will serve. Its value runs from 2.5 × 900 = SAR 2,250 to 5.5 × 900 = SAR 4,950 a month, with 4 × 900 = SAR 3,600 at the estimate. The server costs SAR 1,500, less than the lowest value. The stack earns its place, with every member monitored each cycle.",
+      "misconceptions": [
+        "Applies one course run as a rule: here the interval excludes zero",
+        "The weights were fitted on those predictions; held-out customers are the test that counts",
+        "",
+        "Small gains per order add up: here they are worth about SAR 3,600 a month"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "when-stacking-pays",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-newsvendor-yoghurt-01",
+      "type": "single",
+      "prompt": "A depot orders a yoghurt for next week. Each case short loses 3 Saudi riyals (SAR) of margin and goodwill. Each case left over loses SAR 5 to spoilage. The forecaster gives next week's demand quantiles: 0.3 at 410 cases, 0.375 at 425 cases, 0.5 at 450 cases and 0.625 at 475 cases. How many cases should the depot order?",
+      "options": [
+        "450 cases: the median, because a forecast should be used as the forecaster gives it",
+        "475 cases: the ratio is 5 / (3 + 5) = 0.625, because spoilage is the larger cost",
+        "410 cases: chilled products are always ordered at the 0.3 quantile to limit spoilage",
+        "425 cases: the critical ratio is 3 / (3 + 5) = 0.375, so the order sits at that quantile"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Critical ratio = underage / (underage + overage) = 3 / (3 + 5) = 0.375. A leftover costs more than a shortage, so the order sits below the median, at the 0.375 quantile: 425 cases.",
+      "misconceptions": [
+        "The median is right only when a case short and a case left over cost the same",
+        "Puts the overage cost on top: that ratio orders more when leftovers are dearer",
+        "The ratio comes from this product's two costs, not from a rule for its category",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "critical-ratio",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-truck-volume-01",
+      "type": "single",
+      "prompt": "One supplier's order for next week travels in trucks of 60 cubic metres each. The newsvendor targets are 700 cases of rice at 0.05 cubic metres a case and 420 cases of oil at 0.06 cubic metres a case. Each truck trip costs 900 Saudi riyals (SAR). How many trucks do the targets need, and what will the integer programme weigh?",
+      "options": [
+        "Two trucks for 60.2 cubic metres, so it weighs a SAR 900 trip against trimming a few cases below target",
+        "One truck: 60.2 cubic metres rounds down to 60, so the targets fit without any change",
+        "Two trucks, ordered exactly as the targets say, because newsvendor targets are fixed before the programme runs",
+        "Two trucks, then the spare 59.8 cubic metres are filled with extra cases to use the second trip fully"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "700 × 0.05 = 35 and 420 × 0.06 = 25.2, so the targets need 60.2 cubic metres, just over one truck. The programme sees both costs at once: a second trip at SAR 900, or about four cases below target at the newsvendor's rate. Trimming 0.2 cubic metres usually costs far less than a trip.",
+      "misconceptions": [
+        "",
+        "Capacity is a hard limit; 0.2 cubic metres over does not fit in one truck",
+        "The programme may move quantities away from their targets when capacity makes that cheaper",
+        "Cases above target add overage cost; spare space is not free to fill"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "programme-in-words",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-regret-ranking-01",
+      "type": "single",
+      "prompt": "A planning team compares two forecasters over the same 12 weeks for 20 products. Its summary reads:\nForecaster A: scaled quantile loss 0.48, total plan cost 412,000 Saudi riyals (SAR);\nForecaster B: scaled quantile loss 0.55, total plan cost SAR 389,000;\nCost of the best orders in hindsight: SAR 301,000;\nB's larger errors fall mostly on dry goods, whose leftovers cost little.\nWhich forecaster should the team prefer for ordering?",
+      "options": [
+        "A: its quantile loss is lower, and a lower forecast error always leads to cheaper orders",
+        "B: its regret is SAR 88,000 against A's SAR 111,000, because its misses fall where they are cheap",
+        "Neither: both costs include the hindsight cost of SAR 301,000, so the two cannot be compared",
+        "A: its regret of SAR 111,000 is the larger saving, measured against the hindsight cost of SAR 301,000"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Regret is the plan's cost minus the hindsight cost. A: 412,000 - 301,000 = SAR 111,000. B: 389,000 - 301,000 = SAR 88,000. B costs SAR 23,000 less over 12 weeks although its error is higher, because its misses fall on cheap leftovers. Check that the difference holds across weeks before switching.",
+      "misconceptions": [
+        "Error weighs every miss the same; regret prices each miss by what it costs",
+        "",
+        "The hindsight cost is the same for both, so subtracting it compares them fairly",
+        "Regret is a cost to minimise, not a saving: a higher regret is worse"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "error-vs-regret",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-fill-rate-01",
+      "type": "single",
+      "prompt": "A depot orders 500 cases of dates for each of five simulated weeks. Simulated demand is 450, 480, 500, 530 and 540 cases. Cases not in stock are lost sales. Finance asks for the fill rate, and the customer team asks in how many weeks the depot loses sales. What are the two figures?",
+      "options": [
+        "Fill rate 97.2% of cases, and lost sales in 3 of the 5 weeks, or 60%",
+        "Fill rate 100% of cases, because the average demand of 500 equals the order",
+        "Fill rate 97.2% of cases, and lost sales in 2 of the 5 weeks, or 40%",
+        "Fill rate 60% of weeks, and 70 cases of lost sales, or 2.8% of demand"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cases delivered are the smaller of order and demand: 450 + 480 + 500 + 500 + 500 = 2,430. Fill rate = 2,430 / 2,500 = 97.2%. Weeks with lost sales: 530 and 540, so 2 of 5 = 40%. The week of exactly 500 sells out but loses no sale.",
+      "misconceptions": [
+        "A week whose demand equals the order loses no sale",
+        "Averages hide the busy weeks: 70 cases were short in total",
+        "",
+        "Fill rate counts cases served, not good weeks"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "shortage-and-fill",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-shift-evidence-01",
+      "type": "multi",
+      "prompt": "Before a model is used at two new depots, a data scientist runs adversarial validation. Orders from the same months are labelled old or new, and the folds are grouped by customer. The classifier's area under the curve (AUC) is 0.93. Its largest gains come from distance, 48%, and customer segment, 31%. Which two conclusions follow? (Choose TWO.)",
+      "options": [
+        "Many new orders have few look-alikes in the old data, so old validation scores may not hold",
+        "The late-delivery model is 93% accurate at the new depots, so it can be used as it is",
+        "Distance and segment moved most, so error should be checked by distance band and by segment",
+        "The months differ between the two sets, so the classifier separated them mainly by date"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "An adversarial AUC of 0.93 means the classifier tells old from new orders almost perfectly: the inputs have shifted. It says nothing about the late-delivery model's accuracy. The features with the largest gain, distance and segment, are the ones that moved, so subgroup error should be read along them. The same months on both sides rule out a date effect.",
+      "misconceptions": [
+        "",
+        "Confuses the two models: the adversarial classifier measures shift, not the delivery model's accuracy",
+        "",
+        "Contradicts the design: both sets cover the same months"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "reading-adversarial-auc",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-north-calibration-01",
+      "type": "single",
+      "prompt": "A wholesaler's late-delivery model was validated with region-held-out folds, with an area under the curve (AUC) of 0.77. After three months in a new region, outcomes arrive, and the AUC there is 0.76. The model's mean predicted late rate for the region is 24%, but 39% of its orders were late. The regional operations manager wants to use the scores for two things. One is to choose which 200 orders a day get an extra check. The other is to set next quarter's penalty budget from the predicted rates. What should the data scientist tell the manager?",
+      "options": [
+        "Use the scores for both purposes: an AUC of 0.76 is close to the 0.77 that the validation promised",
+        "Use the scores for neither purpose: a model that misses the late rate by 15 points is not usable",
+        "Use the scores for the budget, but not for checks: the mean rate is what changed least",
+        "Use the scores to pick orders for checks, not for the budget: the ranking held, the rates did not"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AUC measures ranking: late orders still score above on-time ones, 0.76 against 0.77. Calibration asks whether a predicted 24% means 24 in 100; here 39 in 100 were late, 15 points more. Choosing orders for checks needs ranking only. A budget needs calibrated rates, so it waits for recalibration on the new region's outcomes.",
+      "misconceptions": [
+        "AUC measures ranking only; it says nothing about whether the predicted rates are right",
+        "The ranking held, so the scores still sort orders well for checks",
+        "Reverses the evidence: the rates moved by 15 points, while the ranking barely changed",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "ranking-vs-calibration",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-effective-size-01",
+      "type": "single",
+      "prompt": "A team weights its calibration orders for a conformal interval in a new region. Its weight summary reads:\nOrders that look old: 900, weight 0.5 each;\nOrders that look like the new region: 100, weight 4 each;\nEffective sample size: (sum of weights)² / sum of squared weights.\nWhat is the effective sample size, and what does it mean for the interval?",
+      "options": [
+        "About 396 orders: the interval rests on far fewer than 1,000, so it will be wider and less stable",
+        "1,000 orders: weighting changes how much each order counts, not how many orders there are",
+        "850 orders: the sum of the weights is the number of orders the interval effectively uses",
+        "About 100 orders: only the orders that look like the new region count toward the interval"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Sum of weights: 900 × 0.5 + 100 × 4 = 850. Sum of squared weights: 900 × 0.25 + 100 × 16 = 1,825. Effective size: 850² / 1,825 = 722,500 / 1,825 ≈ 396. Uneven weights make the weighted quantile rest on fewer orders, so the interval is wider and moves more between samples.",
+      "misconceptions": [
+        "",
+        "Uneven weights reduce the information: a few heavy orders dominate the quantile",
+        "The sum of weights is not a count; the formula divides its square by the sum of squares",
+        "Old-looking orders still count, with a weight of 0.5 each"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "weights-worked-example",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-adoption-case-01",
+      "type": "single",
+      "prompt": "A distributor considers a pretrained forecaster for daily demand. Its inputs include order records with customer identifiers, classified restricted. Option 1 is a hosted service outside the Kingdom at 1,200 Saudi riyals (SAR) a month, with no approved exception for transfer. Option 2 is open weights under Apache-2.0, self-hosted inside the Kingdom on a server at SAR 2,000 a month. Option 3 has a non-commercial licence. Over 12 weeks, the model's regret was SAR 2,000 a week lower than the current forecaster's, with an interval from SAR 600 to SAR 3,400. Which option should the memo recommend?",
+      "options": [
+        "Option 1: it is the cheapest, and the saving in regret covers its cost many times over",
+        "Option 2, with conditions: licence and residency allow it, and even SAR 600 a week exceeds its cost",
+        "Option 3: the licence limits only the weights, so its forecasts may steer real orders",
+        "None for now: an interval as wide as SAR 600 to SAR 3,400 a week means the saving is not established"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Option 1 sends restricted data with customer identifiers outside the Kingdom without an approved exception, so it fails the data check. Option 3 fails the licence check. Option 2 passes both. The interval excludes zero, and its low end, SAR 600 × 52 / 12 = SAR 2,600 a month, exceeds the SAR 2,000 server. Conditions: a monitored trial.",
+      "misconceptions": [
+        "Cost is one of four checks; the data check fails first, since restricted data would leave the Kingdom",
+        "",
+        "A non-commercial licence can restrict the use of outputs too; it must be read, not assumed",
+        "An interval that excludes zero establishes a gain; its width shows how large, not whether"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "four-checks",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30

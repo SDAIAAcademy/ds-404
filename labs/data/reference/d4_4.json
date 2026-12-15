@@ -24,7 +24,7 @@
  "residency": [
   {
    "model": "TabICLv2",
-   "deployment": "self-hosted in Bustan's data centre in Riyadh",
+   "deployment": "self-hosted in the wholesaler's data centre in the Kingdom",
    "residency": "allowed"
   },
   {
@@ -34,7 +34,7 @@
   },
   {
    "model": "TabPFN-2.6",
-   "deployment": "self-hosted in Bustan's data centre in Riyadh",
+   "deployment": "self-hosted in the wholesaler's data centre in the Kingdom",
    "residency": "allowed"
   },
   {
@@ -44,17 +44,17 @@
   },
   {
    "model": "Chronos-2",
-   "deployment": "self-hosted in Bustan's data centre in Riyadh",
+   "deployment": "self-hosted in the wholesaler's data centre in the Kingdom",
    "residency": "allowed"
   },
   {
    "model": "Chronos-2",
    "deployment": "a cloud endpoint in a region outside the Kingdom",
-   "residency": "conditions: Restricted data outside Bustan's systems needs the data protection officer's written exception"
+   "residency": "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception"
   },
   {
    "model": "TimesFM 2.5",
-   "deployment": "self-hosted in Bustan's data centre in Riyadh",
+   "deployment": "self-hosted in the wholesaler's data centre in the Kingdom",
    "residency": "allowed"
   }
  ],
@@ -86,21 +86,21 @@
    "model": "TabICLv2",
    "licence_ok": true,
    "decision": "not now",
-   "memo": "Licence and self-hosting allow it, but the course run cannot tell the pretrained slot from tuned LightGBM at any size; retest on Bustan's data with the real model."
+   "memo": "Licence and self-hosting allow it, but the course run cannot tell the pretrained slot from tuned LightGBM at any size; retest on the wholesaler's data with the real model."
   },
   {
    "task": "late-delivery risk (tables)",
    "model": "TabPFN-2.6",
    "licence_ok": false,
    "decision": "no-go",
-   "memo": "Non-commercial licence: weights and outputs may not steer Bustan's deliveries without a separate commercial licence."
+   "memo": "Non-commercial licence: weights and outputs may not steer the wholesaler's deliveries without a separate commercial licence."
   },
   {
    "task": "daily demand (series)",
    "model": "Chronos-2",
    "licence_ok": true,
    "decision": "go with conditions",
-   "memo": "Apache-2.0, self-hosted in Riyadh; as a member for holiday windows only, if its stacking weight pays for its running cost."
+   "memo": "Apache-2.0 and self-hosted in the Kingdom; a trial beside LightGBM on regret, since twelve weeks could not separate them."
   },
   {
    "task": "daily demand (series)",

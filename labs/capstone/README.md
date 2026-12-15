@@ -8,8 +8,8 @@ You chose it at the end of Lab 4.4 (`CAPSTONE_TASK`):
 
 | Task | Data | Pretrained candidates | Tuned baseline | Shift to validate under | Decision to price |
 |---|---|---|---|---|---|
-| Late-delivery risk (tables) | `data/orders.csv.gz` | two tabular models (in the course: TabICLv2, and a second of your choice whose licence you check) | LightGBM under a stated budget | the northern region, or a shift you justify | which orders to warn dispatchers about, or the promised hours |
-| Daily demand (series) | `data/demand.npz` | two forecasters (in the course: Chronos-2 and TimesFM 2.5) | the supplied LightGBM backtests or your own | holiday windows, short series, or one depot held out (the demand series have no northern depot) | the weekly orders of Day 3 |
+| Late-delivery risk (tables) | `data/orders.csv.gz` | two tabular models (in the course: TabICLv2, and a second of your choice whose licence you check) | LightGBM under a stated budget, with Day 2's out-of-fold encoding, constraints or loss where they help | the northern region, or a shift you justify | which orders to warn dispatchers about, or the promised hours |
+| Daily demand (series) | `data/demand.npz` | two forecasters (in the course: Chronos-2 and TimesFM 2.5), backtested as in DS-304 | the supplied LightGBM backtests or your own | holiday windows, short series, or one depot held out (the demand series have no northern depot) | the weekly orders of Day 3 |
 
 You may use another public structured dataset instead, if you state its shift and its decision as clearly. Never use real customer or personal data.
 
@@ -35,6 +35,6 @@ Copy `TEMPLATE.md` to your repository as its `README.md` and fill it in.
 
 ## Starting points in this repository
 
-- `labs/bustan.py`: loaders, grouped and random folds, the tuned-ensemble procedure, bootstrap intervals, the scoring functions and the zero-shot helper.
+- `labs/wholesale.py`: loaders, grouped and random folds, the tuned-ensemble procedure, bootstrap intervals (also over whole customers), the scoring functions and the zero-shot helper.
 - `labs/solutions/`: every lab as the course ran it. Reuse the code; cite which lab it came from.
 - `labs/data/adoption/`: the candidate cards and the classification register. Re-check every licence on the model's official page on the day you submit, and write the date.

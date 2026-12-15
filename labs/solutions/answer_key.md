@@ -1,21 +1,21 @@
 # Answer key
 
-For trainers. The answers to the checkpoint questions at the end of every lab notebook, and the letters of the right options in the decks' checkpoints. The reference numbers each lab produced are in `labs/data/reference/<lab>.json`.
+For trainers. The case is a fictional food wholesaler (the case organisation), called the wholesaler below. The answers to the checkpoint questions at the end of every lab notebook, and the letters of the right options in the decks' checkpoints. The reference numbers each lab produced are in `labs/data/reference/<lab>.json`.
 
 ## Deck checkpoints
 
 | Deck | Slide | Right option |
 |---|---|---|
-| day1 | checkpoint-1 | B: 0.78, because the folds keep each customer on one side |
+| day1 | checkpoint-1 | B: The customer folds, the metric, the search space, and the fits and seconds spent |
 | day1 | checkpoint-2 | C: The 103 fits the baseline's tuning cost before that fit |
 | day1 | checkpoint-3 | A: No difference detectable at 500 orders with three repeats |
 | day1 | checkpoint-4 | D: The boosted trees were run at default settings |
 | day2 | review-day1 | C: More repeats at 500 and 1,000 orders whose paired interval stays above zero |
-| day2 | checkpoint-1 | A: Not as a replacement; test where it wins and what it adds to an ensemble first |
-| day2 | checkpoint-2 | D: Use the tuned LightGBM, which wins the group, and retest the pretrained model later |
-| day2 | checkpoint-3 | B: 357 days, 51 whole weeks |
-| day2 | checkpoint-4 | C: The weights saw the windows they are scored on |
-| day3 | review-day2 | C: What 0.4% less loss is worth in riyals, against the cost of running four models |
+| day2 | checkpoint-1 | A: Each row's own label was inside its supplier's mean before the folds were cut |
+| day2 | checkpoint-2 | B: Keep it: the direction is defensible and the cost is inside the noise |
+| day2 | checkpoint-3 | C: Refit with a pinball loss at the share of days to cover, then check coverage |
+| day2 | checkpoint-4 | D: Refit the weights on out-of-fold predictions, then test on held-out customers |
+| day3 | review-day2 | B: Keep the single model: the gain is inside the noise and costs four models |
 | day3 | checkpoint-1 | D: The 0.25 quantile |
 | day3 | checkpoint-2 | B: Decline: re-solving with three reefers would not change the plan, because dairy already fits |
 | day3 | checkpoint-3 | C: Its errors fell where they cost most: dairy overage and the Eid al-Adha week |
@@ -30,7 +30,7 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 
 **Questions**
 
-1. A colleague reports 0.84 AUC from random 5-fold CV on the same orders. What do you tell him?
+1. A colleague reports 0.84 AUC from random 5-fold CV on the same orders. What do you reply?
 2. Your search took 100 fits. A pretrained model will be run once. Which numbers must the comparison table
    carry so that it is fair?
 3. Why are the three configurations averaged on probabilities, not on predicted classes?
@@ -38,7 +38,7 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 **Answers**
 
 1. Random folds put a customer's orders on both sides, and the model recognises customers by fixed fields
-   (distance, segment). New customers are what Bustan predicts for: use grouped folds or held-out customers.
+   (distance, segment). New customers are what the wholesaler predicts for: use grouped folds or held-out customers.
 2. The tuning budget in fits and seconds, the fit and predict time of each model, and the same folds and
    metric for both.
 3. AUC and the cost decisions of Day 3 use the ranking and the probability; averaging classes throws both away.
@@ -81,75 +81,76 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 
 1. Which single column of the table voids the "35 of 36" most?
 2. A dataset is public and the vendor's model card lists it among its validation suites. Keep it?
-3. The clean small-data slice favours the pretrained model. What would make you act on it at Bustan?
+3. The clean small-data slice favours the pretrained model. What would make you act on it at the wholesaler?
 
 **Answers**
 
 1. `gbm_trials_as_claimed`: zero tuning trials against a model that ensembles eight passes.
 2. No: it was used to select the model, so it cannot also judge it.
-3. The same sign on Bustan's own curve at Bustan's sizes, with an interval that excludes zero.
+3. The same sign on the wholesaler's own curve at the wholesaler's sizes, with an interval that excludes zero.
 
-## Lab 2.1 · Zero-shot against the supplied backtests
-
-**Questions**
-
-1. The zero-shot forecaster beats the floor but not the tuned LightGBM. Is it useless?
-2. Why is every series divided by its own scale before averaging?
-3. A method has the lowest quantile loss and 65% coverage of its 80% band. What do you report?
-
-**Answers**
-
-1. No: it needed no training, no features and no tuning. Its value depends on where it wins (Lab 2.2) and on
-   what it adds to an ensemble (Lab 2.4).
-2. Otherwise the fast-moving staples, in thousands of cases, decide the average alone.
-3. Both numbers: a low loss with bands that are too narrow; Day 3 shows what narrow bands cost.
-
-## Lab 2.2 · Where the benchmark wins
+## Lab 2.1 · Customer late rates, out of fold
 
 **Questions**
 
-1. Over all series the zero-shot forecaster is second best. In the short group it ties smoothing and trails
-   the tuned LightGBM most. What do you tell the planner who manages new products?
-2. Why is the routing rule chosen on earlier origins?
-3. A group holds 12 series. Its difference is large but the interval crosses zero. Act on it?
+1. A customer has one order in training, and it was late. What does the naive encoding put in its row?
+2. Why did the out-of-fold model score below the model without the column on new customers?
+3. Is the out-of-fold cross-validated AUC an estimate for known customers or for new customers?
 
 **Answers**
 
-1. For new products the tuned LightGBM is the method to beat; the zero-shot model is no better than smoothing
-   there. Test the real pretrained model in Colab before changing anything.
-2. A rule picked on the scored windows is tested on its own training data.
-3. Not yet: gather more origins first, or treat it as a hypothesis for the capstone.
+1. 1.0: the row's own label. The model learns to copy the column, and cross-validation rewards it.
+2. Every new customer gets the same prior, so the column carries nothing, and trees that split on it first
+   spend their capacity where it no longer helps.
+3. For known customers: random folds put each customer on both sides. For new customers, use grouped folds
+   or the held-out customers, as on Day 1.
 
-## Lab 2.3 · Ramadan and Eid as covariates
+## Lab 2.2 · A model that respects distance
 
 **Questions**
 
-1. Why does a 364-day lag miss Ramadan, and why does a 354-day lag not fix it alone?
-2. Is it leakage to give the forecaster the Eid dates of the next 28 days?
-3. Covariates help the zero-shot model on holiday days. What do you check on ordinary days?
+1. The unconstrained model says 30% of orders would be safer 10 km farther away. Is that a finding about
+   deliveries?
+2. Why can a constraint improve grouped cross-validation?
+3. The constrained model still under-predicts the far northern orders. What would fix it?
 
 **Answers**
 
-1. Ramadan follows the Hijri year of about 354 days, so it moves about eleven days earlier each Gregorian year;
-   354 days later is a different weekday, so the weekly pattern breaks. 357 days (51 weeks) keeps both close.
-2. No: the calendar is published in advance. Leakage is anything not known at the origin, such as next week's sales.
-3. That the ordinary-day error did not get worse: a covariate that adds noise elsewhere is not free.
+1. No: it is a finding about the model. The dips follow individual customers whose distance never changes.
+2. It forbids shapes that only fit the training customers; grouped folds score customers the model never saw.
+3. Northern labels: a model or a correction that learns the north's steeper cost of distance (Day 4).
 
-## Lab 2.4 · Stacking on rolling-origin windows
+## Lab 2.3 · Four objectives, one target
 
 **Questions**
 
-1. Why are the weights for origin 2026-03-15 fitted on the four earlier origins only?
-2. The stack beats the best single model by 2% with an interval from -0.5% to 4.5%. What do you recommend?
-3. Why choose the "best single model" on earlier windows too?
+1. The median model predicts zero for most orders. Is it a bad model?
+2. Why does the squared-error model sometimes predict negative hours, and the Poisson model never?
+3. The sales team asks for "the expected delay" on each quote. What do you ask them first?
 
 **Answers**
 
-1. Their windows end on or before 2026-03-15 (2026-02-15's reaches it exactly); a later window would hold the
-   days being scored.
-2. Keep the single model, or rerun with more origins: the gain is not distinguishable from zero and the stack
-   costs four models.
-3. Picking it on the test windows gives the single model an advantage the stack does not get.
+1. No: most orders are on time, so zero is the best median. It is the wrong model for a total.
+2. Squared error fits the hours directly; the Poisson objective fits the logarithm of the mean, so its
+   predictions are exponentials and stay above zero.
+3. Whether they will promise it to the customer: a promise needs a quantile that the delay beats most of the
+   time, not the mean.
+
+## Lab 2.4 · A stack of four table models
+
+**Questions**
+
+1. Why are the weights fitted on out-of-fold predictions and not on predictions of the refitted models?
+2. The stack's test log loss is 0.0010 lower, with an interval from -0.0021 to +0.0002. What do you recommend?
+3. Why is the simple average worse than the best single model here, when DS-304 found it hard to beat?
+
+**Answers**
+
+1. A refitted model has seen every training row, so its predictions there are too good, and the weights would
+   favour whichever candidate memorises most.
+2. Keep the single model: the gain is inside the noise and the stack runs more models.
+3. The average gives the two weak candidates half the weight. An average helps when candidates are about
+   equally good and err differently.
 
 ## Lab 3.1 · Newsvendor quantities
 
@@ -157,7 +158,7 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 
 1. A product's critical ratio is 0.27. Order above or below the median?
 2. Why is the weekly spread not seven times the daily spread?
-3. The forecaster's 80% bands held only 74% of the time on Day 2. What does that do to these orders?
+3. In their backtest, the zero-shot forecaster's 80% bands held only 74% of the days. What does that do to these orders?
 
 **Answers**
 
@@ -269,6 +270,6 @@ For trainers. The answers to the checkpoint questions at the end of every lab no
 **Answers**
 
 1. No: the data, its residency and the evidence of accuracy still decide.
-2. The user does not choose where the machine runs, so Bustan cannot show the data stayed in the Kingdom.
+2. The user does not choose where the machine runs, so the wholesaler cannot show the data stayed in the Kingdom.
 3. The licence: TabPFN-2.6's outputs are for non-commercial use only.
 
