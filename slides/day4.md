@@ -127,7 +127,7 @@ Lab 4.1 · 25 min
 
 Run adversarial validation between old depots and the new region: a classifier that separates them, its grouped AUC, the features that carry the shift, and the late rate and its link to distance on each side.
 
-[D4_1_run_adversarial_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_1_run_adversarial_validation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_1_run_adversarial_validation.ipynb)
 
 - [ ] Two samples: old depots and the north (3 min)
 - [ ] The adversarial classifier (8 min)
@@ -217,7 +217,7 @@ Lab 4.2 · 25 min
 
 Compare random, grouped and temporal validation with deployed error: the same model under four schemes, the error later measured in the north, and error by region and segment.
 
-[D4_2_compare_random_grouped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_2_compare_random_grouped.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_2_compare_random_grouped.ipynb)
 
 - [ ] One model, four schemes (8 min)
 - [ ] Deployed error in the north (5 min)
@@ -309,7 +309,7 @@ Lab 4.3 · 25 min
 
 Apply weighted conformal intervals and check coverage in the new region: delivery-hours intervals calibrated on old depots, weights from the adversarial classifier, coverage by region and segment.
 
-[D4_3_apply_weighted_conformal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_3_apply_weighted_conformal.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_3_apply_weighted_conformal.ipynb)
 
 - [ ] Split conformal on old depots (6 min)
 - [ ] Coverage in the north (4 min)
@@ -399,7 +399,7 @@ Lab 4.4 · 25 min
 
 Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons.
 
-[D4_4_complete_licence_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_4_complete_licence_cost.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D4_4_complete_licence_cost.ipynb)
 
 - [ ] The candidates and their licences (6 min)
 - [ ] Classification and residency (7 min)

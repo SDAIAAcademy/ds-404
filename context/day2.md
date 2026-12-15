@@ -182,7 +182,7 @@ Lab 2.1 · 25 min
 
 Encode 1,500 customers by their late rate without leakage: the naive rate against an out-of-fold rate shrunk toward the overall rate, scored in cross-validation, on later orders, on new customers and on the new region.
 
-[D2_1_encode_customer_out_of_fold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_encode_customer_out_of_fold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_1_encode_customer_out_of_fold.ipynb)
 
 - [ ] Three test sets and the high-cardinality column (4 min)
 - [ ] The naive encoding and its cross-validation (5 min)
@@ -312,7 +312,7 @@ Lab 2.2 · 25 min
 
 Find the orders an unconstrained model treats as safer when farther away, forbid it with monotone constraints, and score both on grouped folds and on the new northern region, where three orders in ten lie beyond the old distances.
 
-[D2_2_constrain_monotone_distance.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_constrain_monotone_distance.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_2_constrain_monotone_distance.ipynb)
 
 - [ ] Sweep distance and count the reversals (6 min)
 - [ ] Fit the monotone constraints (5 min)
@@ -423,7 +423,7 @@ Lab 2.3 · 25 min
 
 Fit one boosted model of hours late with four objectives, score each with four consistent rules, and check the totals for a penalty budget and the coverage for a promised delay.
 
-[D2_3_fit_four_objectives.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_fit_four_objectives.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_3_fit_four_objectives.ipynb)
 
 - [ ] Hours late: zeros and a long tail (4 min)
 - [ ] Four objectives on the same rows (6 min)
@@ -534,7 +534,7 @@ Lab 2.4 · 25 min
 
 Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pretrained model's supplied predictions out of fold, then test the gain over the best single model on new customers against its interval and its run time.
 
-[D2_4_stack_four_table_models.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_four_table_models.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D2_4_stack_four_table_models.ipynb)
 
 - [ ] Four candidates, one set of folds (6 min)
 - [ ] Out-of-fold predictions (5 min)

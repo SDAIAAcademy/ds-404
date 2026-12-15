@@ -168,7 +168,7 @@ Lab 1.1 · 25 min
 
 Tune a boosted-tree baseline under a fixed budget with grouped cross-validation: twenty random configurations on 5,000 orders, grouped by customer, against random K-fold, then a three-model ensemble (AI-off).
 
-[D1_1_tune_boosted_tree.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_1_tune_boosted_tree.ipynb)
 
 - [ ] Load the orders and fix the budget (3 min)
 - [ ] Grouped folds by customer (5 min)
@@ -277,7 +277,7 @@ Lab 1.2 · 25 min
 
 Run a pretrained tabular model on the same splits; compare accuracy and run time: the same grouped folds of 2,000 orders, the model's own preprocessing, and a table that counts the baseline's tuning time.
 
-[D1_2_run_pretrained_tabular.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_2_run_pretrained_tabular.ipynb)
 
 - [ ] Who answers: the model or the stand-in (3 min)
 - [ ] Same folds, same metric (6 min)
@@ -365,7 +365,7 @@ Lab 1.3 · 25 min
 
 Plot both models across six training sizes, using supplied scores for the largest: repeated subsamples at 500 to 10,000 orders, intervals per point, and the supplied 50,000-order scores.
 
-[D1_3_plot_both_across.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_3_plot_both_across.ipynb)
 
 - [ ] The sizes and the repeats (4 min)
 - [ ] Score both models at each size (9 min)
@@ -453,7 +453,7 @@ Lab 1.4 · 25 min
 
 Check a claim for unequal tuning budgets and pretraining overlap: recount a vendor benchmark table at equal budgets, drop overlapping datasets and put an interval on the paired difference.
 
-[D1_4_check_claim_unequal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-404/blob/main/labs/D1_4_check_claim_unequal.ipynb)
 
 - [ ] Read the claim and its table (4 min)
 - [ ] Equal budgets (6 min)

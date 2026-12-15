@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T09:58:34Z",
     "version": "2027.2.0",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "A tuned baseline under a budget",
-      "text": "Lab 1.1 · 25 min A tuned baseline under a budget Tune a boosted-tree baseline under a fixed budget with grouped cross-validation: twenty random configurations on 5,000 orders, grouped by customer, against random K-fold, then a three-model ensemble (AI-off). D1_1_tune_boosted_tree.ipynb Load the orders and fix the budget 3 min Grouped folds by customer 5 min Random search under the budget 8 min Grouped against random K-fold 5 min Ensemble the top three 4 min ✱ Stretch: Spend the same budget on a finer grid of two parameters",
+      "text": "Lab 1.1 · 25 min A tuned baseline under a budget Tune a boosted-tree baseline under a fixed budget with grouped cross-validation: twenty random configurations on 5,000 orders, grouped by customer, against random K-fold, then a three-model ensemble (AI-off). Open in Colab Load the orders and fix the budget 3 min Grouped folds by customer 5 min Random search under the budget 8 min Grouped against random K-fold 5 min Ensemble the top three 4 min ✱ Stretch: Spend the same budget on a finer grid of two parameters",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "A pretrained model on the same folds",
-      "text": "Lab 1.2 · 25 min A pretrained model on the same folds Run a pretrained tabular model on the same splits; compare accuracy and run time: the same grouped folds of 2,000 orders, the model's own preprocessing, and a table that counts the baseline's tuning time. D1_2_run_pretrained_tabular.ipynb Who answers: the model or the stand-in 3 min Same folds, same metric 6 min Fit and predict, timed 7 min The comparison table with tuning time 6 min What changed in the preprocessing 3 min ✱ Stretch: Give the pretrained model the raw categories and compare",
+      "text": "Lab 1.2 · 25 min A pretrained model on the same folds Run a pretrained tabular model on the same splits; compare accuracy and run time: the same grouped folds of 2,000 orders, the model's own preprocessing, and a table that counts the baseline's tuning time. Open in Colab Who answers: the model or the stand-in 3 min Same folds, same metric 6 min Fit and predict, timed 7 min The comparison table with tuning time 6 min What changed in the preprocessing 3 min ✱ Stretch: Give the pretrained model the raw categories and compare",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 3,
       "title": "Learning curves with intervals",
-      "text": "Lab 1.3 · 25 min Learning curves with intervals Plot both models across six training sizes, using supplied scores for the largest: repeated subsamples at 500 to 10,000 orders, intervals per point, and the supplied 50,000-order scores. D1_3_plot_both_across.ipynb The sizes and the repeats 4 min Score both models at each size 9 min Intervals per point 5 min Add the supplied largest size and plot 4 min Where each approach wins 3 min ✱ Stretch: Add the run time per size as a second panel",
+      "text": "Lab 1.3 · 25 min Learning curves with intervals Plot both models across six training sizes, using supplied scores for the largest: repeated subsamples at 500 to 10,000 orders, intervals per point, and the supplied 50,000-order scores. Open in Colab The sizes and the repeats 4 min Score both models at each size 9 min Intervals per point 5 min Add the supplied largest size and plot 4 min Where each approach wins 3 min ✱ Stretch: Add the run time per size as a second panel",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -357,7 +357,7 @@
       "n": 39,
       "session": 4,
       "title": "Check a leaderboard claim",
-      "text": "Lab 1.4 · 25 min Check a leaderboard claim Check a claim for unequal tuning budgets and pretraining overlap: recount a vendor benchmark table at equal budgets, drop overlapping datasets and put an interval on the paired difference. D1_4_check_claim_unequal.ipynb Read the claim and its table 4 min Equal budgets 6 min Drop overlap 5 min Paired difference with an interval 6 min Set it beside your own curve 4 min ✱ Stretch: Count how many datasets the claim would need to hold at equal budget",
+      "text": "Lab 1.4 · 25 min Check a leaderboard claim Check a claim for unequal tuning budgets and pretraining overlap: recount a vendor benchmark table at equal budgets, drop overlapping datasets and put an interval on the paired difference. Open in Colab Read the claim and its table 4 min Equal budgets 6 min Drop overlap 5 min Paired difference with an interval 6 min Set it beside your own curve 4 min ✱ Stretch: Count how many datasets the claim would need to hold at equal budget",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -501,7 +501,7 @@
       "n": 14,
       "session": 1,
       "title": "Customer late rates, out of fold",
-      "text": "Lab 2.1 · 25 min Customer late rates, out of fold Encode 1,500 customers by their late rate without leakage: the naive rate against an out-of-fold rate shrunk toward the overall rate, scored in cross-validation, on later orders, on new customers and on the new region. D2_1_encode_customer_out_of_fold.ipynb Three test sets and the high-cardinality column 4 min The naive encoding and its cross-validation 5 min Out-of-fold encoding with shrinkage 7 min Known customers, new customers, the new region 5 min A routing rule for new customers 4 min ✱ Stretch: Vary the shrinkage weight m from 1 to 200 and plot the score on new customers",
+      "text": "Lab 2.1 · 25 min Customer late rates, out of fold Encode 1,500 customers by their late rate without leakage: the naive rate against an out-of-fold rate shrunk toward the overall rate, scored in cross-validation, on later orders, on new customers and on the new region. Open in Colab Three test sets and the high-cardinality column 4 min The naive encoding and its cross-validation 5 min Out-of-fold encoding with shrinkage 7 min Known customers, new customers, the new region 5 min A routing rule for new customers 4 min ✱ Stretch: Vary the shrinkage weight m from 1 to 200 and plot the score on new customers",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 24,
       "session": 2,
       "title": "A model that respects distance",
-      "text": "Lab 2.2 · 25 min A model that respects distance Find the orders an unconstrained model treats as safer when farther away, forbid it with monotone constraints, and score both on grouped folds and on the new northern region, where three orders in ten lie beyond the old distances. D2_2_constrain_monotone_distance.ipynb Sweep distance and count the reversals 6 min Fit the monotone constraints 5 min Grouped folds: what the constraint cost 5 min The new region and the far orders 5 min Interaction constraints, and the rule to keep 4 min ✱ Stretch: Constrain the promised hours too and explain why the sign is not obvious",
+      "text": "Lab 2.2 · 25 min A model that respects distance Find the orders an unconstrained model treats as safer when farther away, forbid it with monotone constraints, and score both on grouped folds and on the new northern region, where three orders in ten lie beyond the old distances. Open in Colab Sweep distance and count the reversals 6 min Fit the monotone constraints 5 min Grouped folds: what the constraint cost 5 min The new region and the far orders 5 min Interaction constraints, and the rule to keep 4 min ✱ Stretch: Constrain the promised hours too and explain why the sign is not obvious",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -672,7 +672,7 @@
       "n": 33,
       "session": 3,
       "title": "Four objectives, one target",
-      "text": "Lab 2.3 · 25 min Four objectives, one target Fit one boosted model of hours late with four objectives, score each with four consistent rules, and check the totals for a penalty budget and the coverage for a promised delay. D2_3_fit_four_objectives.ipynb Hours late: zeros and a long tail 4 min Four objectives on the same rows 6 min Each score rewards its own objective 6 min Totals for the budget, coverage for the promise 5 min Write which model serves which decision 4 min ✱ Stretch: Fit a Tweedie objective with power 1.5 and compare its total with the Poisson model's",
+      "text": "Lab 2.3 · 25 min Four objectives, one target Fit one boosted model of hours late with four objectives, score each with four consistent rules, and check the totals for a penalty budget and the coverage for a promised delay. Open in Colab Hours late: zeros and a long tail 4 min Four objectives on the same rows 6 min Each score rewards its own objective 6 min Totals for the budget, coverage for the promise 5 min Write which model serves which decision 4 min ✱ Stretch: Fit a Tweedie objective with power 1.5 and compare its total with the Poisson model's",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -753,7 +753,7 @@
       "n": 42,
       "session": 4,
       "title": "A stack of four table models",
-      "text": "Lab 2.4 · 25 min A stack of four table models Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pretrained model's supplied predictions out of fold, then test the gain over the best single model on new customers against its interval and its run time. D2_4_stack_four_table_models.ipynb Four candidates, one set of folds 6 min Out-of-fold predictions 5 min Weights on the judged loss 5 min Best single, average and stack on new customers 4 min The gain, its interval and its run time 5 min ✱ Stretch: Drop the weakest candidate and refit the weights; in Colab, recompute the pretrained column",
+      "text": "Lab 2.4 · 25 min A stack of four table models Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pretrained model's supplied predictions out of fold, then test the gain over the best single model on new customers against its interval and its run time. Open in Colab Four candidates, one set of folds 6 min Out-of-fold predictions 5 min Weights on the judged loss 5 min Best single, average and stack on new customers 4 min The gain, its interval and its run time 5 min ✱ Stretch: Drop the weakest candidate and refit the weights; in Colab, recompute the pretrained column",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -888,7 +888,7 @@
       "n": 13,
       "session": 1,
       "title": "Newsvendor quantities",
-      "text": "Lab 3.1 · 25 min Newsvendor quantities Compute newsvendor quantities from quantile forecasts for 20 products: underage and overage from the cost table, the critical ratio, the matching quantile of weekly demand and the cost of ordering the median. D3_1_compute_newsvendor_quantities.ipynb Underage and overage from the cost table 5 min The critical ratio 4 min Weekly quantiles from daily ones 6 min Order quantities for 20 products 5 min What ordering the median costs 5 min ✱ Stretch: Change the shortage cost of dates and watch the quantity move",
+      "text": "Lab 3.1 · 25 min Newsvendor quantities Compute newsvendor quantities from quantile forecasts for 20 products: underage and overage from the cost table, the critical ratio, the matching quantile of weekly demand and the cost of ordering the median. Open in Colab Underage and overage from the cost table 5 min The critical ratio 4 min Weekly quantiles from daily ones 6 min Order quantities for 20 products 5 min What ordering the median costs 5 min ✱ Stretch: Change the shortage cost of dates and watch the quantity move",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -969,7 +969,7 @@
       "n": 22,
       "session": 2,
       "title": "Orders and trucks for one depot week",
-      "text": "Lab 3.2 · 25 min Orders and trucks for one depot week Solve an order and truck-allocation programme for one depot week: 20 products, four suppliers, integer trucks, reefer and depot-space limits, solved with HiGHS through PuLP. D3_2_solve_order_truck.ipynb Variables and objective 6 min Constraints: trucks, reefers, space 7 min Solve and read the plan 6 min Which constraint binds 6 min ✱ Stretch: Add a minimum order per supplier",
+      "text": "Lab 3.2 · 25 min Orders and trucks for one depot week Solve an order and truck-allocation programme for one depot week: 20 products, four suppliers, integer trucks, reefer and depot-space limits, solved with HiGHS through PuLP. Open in Colab Variables and objective 6 min Constraints: trucks, reefers, space 7 min Solve and read the plan 6 min Which constraint binds 6 min ✱ Stretch: Add a minimum order per supplier",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1041,7 +1041,7 @@
       "n": 30,
       "session": 3,
       "title": "Regret against error",
-      "text": "Lab 3.3 · 25 min Regret against error Rank three forecasters by regret and by error: plans from each forecaster's quantiles over twelve weeks, realised cost, regret against hindsight and the two rankings side by side. D3_3_rank_three_forecasters.ipynb Plans from three forecasters 6 min Realised cost 5 min Regret against hindsight 6 min Two rankings, side by side 8 min ✱ Stretch: Repeat with a lower shortage cost: does the ranking change?",
+      "text": "Lab 3.3 · 25 min Regret against error Rank three forecasters by regret and by error: plans from each forecaster's quantiles over twelve weeks, realised cost, regret against hindsight and the two rankings side by side. Open in Colab Plans from three forecasters 6 min Realised cost 5 min Regret against hindsight 6 min Two rankings, side by side 8 min ✱ Stretch: Repeat with a lower shortage cost: does the ranking change?",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1122,7 +1122,7 @@
       "n": 39,
       "session": 4,
       "title": "Stress-test the plan",
-      "text": "Lab 3.4 · 25 min Stress-test the plan Stress-test the plan with simulated demand and report shortage risk: 2,000 scenarios, correlated and independent, shortage probability and fill rate per product. D3_4_stress_test_plan.ipynb Scenarios from the forecast 6 min Run the plan through them 6 min Shortage risk per product 6 min Correlated against independent 7 min ✱ Stretch: Re-solve the plan on 200 scenarios and compare the risk",
+      "text": "Lab 3.4 · 25 min Stress-test the plan Stress-test the plan with simulated demand and report shortage risk: 2,000 scenarios, correlated and independent, shortage probability and fill rate per product. Open in Colab Scenarios from the forecast 6 min Run the plan through them 6 min Shortage risk per product 6 min Correlated against independent 7 min ✱ Stretch: Re-solve the plan on 200 scenarios and compare the risk",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 11,
       "session": 1,
       "title": "Adversarial validation",
-      "text": "Lab 4.1 · 25 min Adversarial validation Run adversarial validation between old depots and the new region: a classifier that separates them, its grouped AUC, the features that carry the shift, and the late rate and its link to distance on each side. D4_1_run_adversarial_validation.ipynb Two samples: old depots and the north 3 min The adversarial classifier 8 min Which features carry the shift 6 min Label and concept shift, checked apart 8 min ✱ Stretch: Drop the top shifted feature and run again",
+      "text": "Lab 4.1 · 25 min Adversarial validation Run adversarial validation between old depots and the new region: a classifier that separates them, its grouped AUC, the features that carry the shift, and the late rate and its link to distance on each side. Open in Colab Two samples: old depots and the north 3 min The adversarial classifier 8 min Which features carry the shift 6 min Label and concept shift, checked apart 8 min ✱ Stretch: Drop the top shifted feature and run again",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 19,
       "session": 2,
       "title": "Four schemes against deployed error",
-      "text": "Lab 4.2 · 25 min Four schemes against deployed error Compare random, grouped and temporal validation with deployed error: the same model under four schemes, the error later measured in the north, and error by region and segment. D4_2_compare_random_grouped.ipynb One model, four schemes 8 min Deployed error in the north 5 min Which scheme was honest 5 min Error by region and segment 7 min ✱ Stretch: Validate on depot D3 only and predict depot D6",
+      "text": "Lab 4.2 · 25 min Four schemes against deployed error Compare random, grouped and temporal validation with deployed error: the same model under four schemes, the error later measured in the north, and error by region and segment. Open in Colab One model, four schemes 8 min Deployed error in the north 5 min Which scheme was honest 5 min Error by region and segment 7 min ✱ Stretch: Validate on depot D3 only and predict depot D6",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 27,
       "session": 3,
       "title": "Weighted conformal intervals",
-      "text": "Lab 4.3 · 25 min Weighted conformal intervals Apply weighted conformal intervals and check coverage in the new region: delivery-hours intervals calibrated on old depots, weights from the adversarial classifier, coverage by region and segment. D4_3_apply_weighted_conformal.ipynb Split conformal on old depots 6 min Coverage in the north 4 min Weights from the classifier 7 min Weighted intervals and their coverage 8 min ✱ Stretch: Clip the weights and watch width and coverage",
+      "text": "Lab 4.3 · 25 min Weighted conformal intervals Apply weighted conformal intervals and check coverage in the new region: delivery-hours intervals calibrated on old depots, weights from the adversarial classifier, coverage by region and segment. Open in Colab Split conformal on old depots 6 min Coverage in the north 4 min Weights from the classifier 7 min Weighted intervals and their coverage 8 min ✱ Stretch: Clip the weights and watch width and coverage",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 35,
       "session": 4,
       "title": "Licence, cost and residency",
-      "text": "Lab 4.4 · 25 min Licence, cost and residency Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons. D4_4_complete_licence_cost.ipynb The candidates and their licences 6 min Classification and residency 7 min Cost per run 5 min Adoption table and memo lines 4 min Choose the capstone task 3 min ✱ Stretch: Write the evaluation protocol as a checklist another analyst could rerun",
+      "text": "Lab 4.4 · 25 min Licence, cost and residency Complete a licence, cost and residency table and choose the capstone task: two candidates per task, the wholesaler's classification register, deployment options and a go or no-go with reasons. Open in Colab The candidates and their licences 6 min Classification and residency 7 min Cost per run 5 min Adoption table and memo lines 4 min Choose the capstone task 3 min ✱ Stretch: Write the evaluation protocol as a checklist another analyst could rerun",
       "href": "../slides/day4.html#lab-4-4"
     },
     {
