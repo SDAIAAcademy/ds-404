@@ -56,7 +56,7 @@ Every lab starts from these supplied files and needs no other lab to have run.
 
 - Long paths: run `git config core.longpaths true` in the repository once.
 - Keep the uv environment outside a deeply nested folder: `set UV_PROJECT_ENVIRONMENT=C:\uv404` (cmd) or `$env:UV_PROJECT_ENVIRONMENT="C:/uv404"` (PowerShell) before `uv sync`.
-- The Day 2 and Day 4 labs fit LightGBM with one thread: on Windows test machines several threads were far slower, never faster.
+- Every lab fits LightGBM with one thread: on busy Windows test machines several threads were far slower, never faster, and one thread gives the same trees on every run.
 
 ## Solutions
 

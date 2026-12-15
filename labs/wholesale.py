@@ -164,9 +164,11 @@ def random_folds(n: int, k: int = 5, seed: int = SEED):
 
 
 def lgbm(**params):
+    """The course's LightGBM classifier. One thread by default: on busy Windows test machines several threads were far
+    slower, never faster, and one thread gives the same trees on every run."""
     import lightgbm as lgb
     base = dict(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20, subsample=0.8,
-                subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, verbose=-1, n_jobs=4, random_state=SEED)
+                subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, verbose=-1, n_jobs=1, random_state=SEED)
     base.update(params)
     return lgb.LGBMClassifier(**base)
 
@@ -174,7 +176,7 @@ def lgbm(**params):
 def lgbm_reg(**params):
     import lightgbm as lgb
     base = dict(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=20, subsample=0.8,
-                subsample_freq=1, colsample_bytree=0.8, verbose=-1, n_jobs=4, random_state=SEED)
+                subsample_freq=1, colsample_bytree=0.8, verbose=-1, n_jobs=1, random_state=SEED)
     base.update(params)
     return lgb.LGBMRegressor(**base)
 
@@ -305,8 +307,7 @@ def bootstrap_ci(d, n: int = 2000, level: float = 0.95, seed: int = SEED):
 
 # ------------------------------------------------------------------ Day 2: stronger table models
 def fast_lgbm(**params):
-    """A LightGBM classifier on one thread with column-wise histograms: the Day 2 labs use it because on busy
-    Windows laptops several threads were far slower, never faster."""
+    """A LightGBM classifier with column-wise histograms (one thread, like every course model): the Day 2 labs use it."""
     return lgbm(**{"n_jobs": 1, "force_col_wise": True, **params})
 
 
