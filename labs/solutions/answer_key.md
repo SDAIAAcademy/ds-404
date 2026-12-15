@@ -30,7 +30,7 @@ For trainers. The case is a fictional food wholesaler (the case organisation), c
 
 **Questions**
 
-1. A colleague reports 0.84 AUC from random 5-fold CV on the same orders. What do you tell him?
+1. A colleague reports 0.84 AUC from random 5-fold CV on the same orders. What do you reply?
 2. Your search took 100 fits. A pretrained model will be run once. Which numbers must the comparison table
    carry so that it is fair?
 3. Why are the three configurations averaged on probabilities, not on predicted classes?

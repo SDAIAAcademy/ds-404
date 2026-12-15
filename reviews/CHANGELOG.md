@@ -12,3 +12,6 @@
 - Changed: acronyms spelled out once a day and long sentences split; the case summary and the day 1 case slide describe depots by region, not by city.
 - Changed: the case organisation is described instead of named (a fictional food wholesaler), and places carry coded labels: depots D1 to D6 in Cities C1 to C6, with series ids such as `P001-D5`. The data was regenerated with the same seed; every number is unchanged. The helper module is now `labs/wholesale.py`, and its environment variables are `WHOLESALE_QUICK`, `WHOLESALE_WRITE_REF` and `WHOLESALE_PRETRAINED`.
 - Added: 21 practice questions in exam style, one or more for each of the 16 sessions, including two with two answers; four questions re-pointed to the new slides and options lengthened on others so that the key is not usually the longest.
+- Review (2026-12-15): `lgbm()` and `lgbm_reg()` default to one thread (`n_jobs=1`), like the Day 2 labs: on busy
+  machines several threads were far slower, never faster; every lab result is unchanged. The Day 2 recall of DS-301
+  names the Poisson family only (DS-301 does not teach Tweedie).

@@ -329,7 +329,7 @@ model = U.fast_lgbm(
     <tr><td>Pinball loss at 0.9</td><td>the 0.9 quantile</td><td>a quote beaten nine times in ten</td></tr>
     <tr><td>Tweedie, power 1 to 2</td><td>the mean</td><td>a mass at zero plus a positive amount</td></tr>
   </table>
-  <div class="callout note small mt"><b>Recall DS-301.</b> Poisson and Tweedie families in a generalised linear model. Here the same deviances are a boosted model's objective.</div>
+  <div class="callout note small mt"><b>Recall DS-301.</b> Poisson regression with a log link. Here its deviance is a boosted model's objective; Tweedie adds a mass at zero.</div>
   <aside class="notes"><p>The pinball loss is the pre-work's newsvendor loss: tau times the shortfall when the outcome is above the forecast, one minus tau times the excess when below. In LightGBM the objectives are regression, regression_l1, poisson, quantile (with alpha) and tweedie (with tweedie_variance_power). Source: LightGBM parameters page.</p></aside>
 </section>
 
