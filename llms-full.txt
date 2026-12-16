@@ -106,6 +106,8 @@ uv run jupyter lab
 - Tune and ensemble a boosted-tree baseline under that budget, on folds grouped by customer
 - Record the baseline's protocol so that a challenger is scored on the same folds
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#new-model-old-baseline] "Is the new model better?" means better than what, tuned how much?
 
 *What the head of supply planning asks*
@@ -202,6 +204,8 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 - Describe what a tabular foundation model learns in pretraining and what it does at prediction
 - Run a pretrained tabular model on the same folds as the baseline
 - Compare accuracy and run time with the tuning time included
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#training-rows-as-context] It reads your training rows as context and predicts in one pass, with no training on them
 
@@ -312,6 +316,8 @@ Run a pretrained tabular model on the same splits; compare accuracy and run time
 - Put an interval on each point and read where the curves cross
 - State where each approach wins and where the evidence is too thin to say
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#one-score-one-point] A score at one training size is one point on a curve
 
 *Why one comparison is not enough*
@@ -399,6 +405,8 @@ Plot both models across six training sizes, using supplied scores for the larges
 - Find unequal tuning budgets in a benchmark table
 - Remove datasets the pretrained model may have seen or been selected on
 - Recount wins as a paired difference with an interval
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#vendor-claim] "Beats gradient boosting on 35 of 36 benchmark datasets"
 
@@ -548,6 +556,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Encode a column with many categories out of fold, shrunk toward the overall rate
 - Route customers the model never saw to a model without the encoded column
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#many-customers] One-hot encoding adds 1,500 columns; a target statistic adds one
 
 *The strongest column nobody wrote down*
@@ -685,6 +695,8 @@ Encode 1,500 customers by their late rate without leakage: the naive rate agains
 - Fit monotone and interaction constraints in a boosted-tree model
 - Measure what a constraint costs on grouped folds and on a new region
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#directions-planners-know] Planners know some directions for certain; a boosted model has to guess them
 
 *What the business already knows*
@@ -815,6 +827,8 @@ Find the orders an unconstrained model treats as safer when farther away, forbid
 - Fit one boosted model with squared, absolute, Poisson and quantile objectives
 - Match each model to the decision it serves and score it with a consistent rule
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#one-target-three-decisions] One target, three decisions, three different numbers
 
 *A new target: hours late*
@@ -925,6 +939,8 @@ Fit one boosted model of hours late with four objectives, score each with four c
 - Build out-of-fold predictions from four table models on the same grouped folds
 - Fit non-negative stacking weights on the judged loss
 - Compare the stack, the simple average and the best single model with a customer bootstrap and run time
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#four-table-candidates] DS-304 found a simple average hard to beat; these four candidates are not equal
 
@@ -1099,6 +1115,8 @@ Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 a
 - Turn a critical ratio into an order quantity from quantile forecasts
 - Measure the cost of ordering the median instead
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#two-costs] A case short and a case left over do not cost the same
 
 *What a wrong order costs*
@@ -1203,6 +1221,8 @@ Compute newsvendor quantities from quantile forecasts for 20 products: underage 
 - Solve it with an open solver and read the solution
 - Find which constraint binds and what relaxing it is worth
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#shared-limits] The 20 orders share trucks, two reefers and 200 cubic metres of depot space
 
 *Why one rule per product is not enough*
@@ -1299,6 +1319,8 @@ Solve an order and truck-allocation programme for one depot week: 20 products, f
 - Compute regret against the plan made with hindsight
 - Compare the ranking by regret with the ranking by error
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#regret-defined] Regret is what the order cost, minus what the best order in hindsight would have cost
 
 *Scoring a forecaster by its decisions*
@@ -1386,6 +1408,8 @@ Rank three forecasters by regret and by error: plans from each forecaster's quan
 - Simulate weekly demand scenarios with correlated days and products
 - Report shortage probability and fill rate of a fixed plan
 - Show how independence assumptions understate shortage risk
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#plan-risk] A plan that is right on average can still run short in the weeks that matter
 
@@ -1528,6 +1552,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Run adversarial validation between training and deployment data
 - Read which features carry the shift
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-shifts] Inputs, outcomes or the link between them can move, and each needs its own test
 
 *What can change between training and deployment*
@@ -1620,6 +1646,8 @@ Run adversarial validation between old depots and the new region: a classifier t
 - Compare each estimate with the error in the new region
 - Report error by region and customer segment before and after shift
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#four-schemes] Each validation scheme answers a different question about the future
 
 *Validating on the old depots, before the north has outcomes*
@@ -1709,6 +1737,8 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 - Recall split conformal intervals and the exchangeability they assume
 - Estimate density-ratio weights from an adversarial classifier
 - Apply weighted conformal intervals and check coverage in the new region
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#recap-conformal] Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders
 
@@ -1801,6 +1831,8 @@ Apply weighted conformal intervals and check coverage in the new region: deliver
 - Check the licence of a model's weights and outputs against the intended use
 - Apply the classification level and the transfer rules to a deployment option
 - Write an adoption decision with its conditions and choose the capstone task
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#four-checks] A model is adopted when accuracy, licence, data and cost all allow it
 

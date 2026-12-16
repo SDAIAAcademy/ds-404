@@ -64,6 +64,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Encode a column with many categories out of fold, shrunk toward the overall rate
 - Route customers the model never saw to a model without the encoded column
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#many-customers] One-hot encoding adds 1,500 columns; a target statistic adds one
 
 *The strongest column nobody wrote down*
@@ -201,6 +203,8 @@ Encode 1,500 customers by their late rate without leakage: the naive rate agains
 - Fit monotone and interaction constraints in a boosted-tree model
 - Measure what a constraint costs on grouped folds and on a new region
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#directions-planners-know] Planners know some directions for certain; a boosted model has to guess them
 
 *What the business already knows*
@@ -331,6 +335,8 @@ Find the orders an unconstrained model treats as safer when farther away, forbid
 - Fit one boosted model with squared, absolute, Poisson and quantile objectives
 - Match each model to the decision it serves and score it with a consistent rule
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#one-target-three-decisions] One target, three decisions, three different numbers
 
 *A new target: hours late*
@@ -441,6 +447,8 @@ Fit one boosted model of hours late with four objectives, score each with four c
 - Build out-of-fold predictions from four table models on the same grouped folds
 - Fit non-negative stacking weights on the judged loss
 - Compare the stack, the simple average and the best single model with a customer bootstrap and run time
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#four-table-candidates] DS-304 found a simple average hard to beat; these four candidates are not equal
 

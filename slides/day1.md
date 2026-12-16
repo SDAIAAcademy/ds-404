@@ -90,6 +90,8 @@ uv run jupyter lab
 - Tune and ensemble a boosted-tree baseline under that budget, on folds grouped by customer
 - Record the baseline's protocol so that a challenger is scored on the same folds
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#new-model-old-baseline] "Is the new model better?" means better than what, tuned how much?
 
 *What the head of supply planning asks*
@@ -186,6 +188,8 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 - Describe what a tabular foundation model learns in pretraining and what it does at prediction
 - Run a pretrained tabular model on the same folds as the baseline
 - Compare accuracy and run time with the tuning time included
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#training-rows-as-context] It reads your training rows as context and predicts in one pass, with no training on them
 
@@ -296,6 +300,8 @@ Run a pretrained tabular model on the same splits; compare accuracy and run time
 - Put an interval on each point and read where the curves cross
 - State where each approach wins and where the evidence is too thin to say
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#one-score-one-point] A score at one training size is one point on a curve
 
 *Why one comparison is not enough*
@@ -383,6 +389,8 @@ Plot both models across six training sizes, using supplied scores for the larges
 - Find unequal tuning budgets in a benchmark table
 - Remove datasets the pretrained model may have seen or been selected on
 - Recount wins as a paired difference with an interval
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#vendor-claim] "Beats gradient boosting on 35 of 36 benchmark datasets"
 

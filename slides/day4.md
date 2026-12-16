@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Run adversarial validation between training and deployment data
 - Read which features carry the shift
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#three-shifts] Inputs, outcomes or the link between them can move, and each needs its own test
 
 *What can change between training and deployment*
@@ -145,6 +147,8 @@ Run adversarial validation between old depots and the new region: a classifier t
 - Compare each estimate with the error in the new region
 - Report error by region and customer segment before and after shift
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#four-schemes] Each validation scheme answers a different question about the future
 
 *Validating on the old depots, before the north has outcomes*
@@ -234,6 +238,8 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 - Recall split conformal intervals and the exchangeability they assume
 - Estimate density-ratio weights from an adversarial classifier
 - Apply weighted conformal intervals and check coverage in the new region
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#recap-conformal] Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders
 
@@ -326,6 +332,8 @@ Apply weighted conformal intervals and check coverage in the new region: deliver
 - Check the licence of a model's weights and outputs against the intended use
 - Apply the classification level and the transfer rules to a deployment option
 - Write an adoption decision with its conditions and choose the capstone task
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#four-checks] A model is adopted when accuracy, licence, data and cost all allow it
 

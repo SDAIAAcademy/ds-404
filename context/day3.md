@@ -66,6 +66,8 @@ Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 a
 - Turn a critical ratio into an order quantity from quantile forecasts
 - Measure the cost of ordering the median instead
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#two-costs] A case short and a case left over do not cost the same
 
 *What a wrong order costs*
@@ -170,6 +172,8 @@ Compute newsvendor quantities from quantile forecasts for 20 products: underage 
 - Solve it with an open solver and read the solution
 - Find which constraint binds and what relaxing it is worth
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#shared-limits] The 20 orders share trucks, two reefers and 200 cubic metres of depot space
 
 *Why one rule per product is not enough*
@@ -266,6 +270,8 @@ Solve an order and truck-allocation programme for one depot week: 20 products, f
 - Compute regret against the plan made with hindsight
 - Compare the ranking by regret with the ranking by error
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#regret-defined] Regret is what the order cost, minus what the best order in hindsight would have cost
 
 *Scoring a forecaster by its decisions*
@@ -353,6 +359,8 @@ Rank three forecasters by regret and by error: plans from each forecaster's quan
 - Simulate weekly demand scenarios with correlated days and products
 - Report shortage probability and fill rate of a fixed plan
 - Show how independence assumptions understate shortage risk
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#plan-risk] A plan that is right on average can still run short in the weeks that matter
 
