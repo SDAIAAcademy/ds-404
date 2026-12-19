@@ -333,7 +333,7 @@ U.mean_ci(diff)</code></pre>
 
 <section class="slide" data-label="Reading" id="reading-a-crossover" data-lo="LO1">
   <div class="kicker">How to read two curves</div>
-  <h2>A crossing counts only where the interval of the difference leaves zero</h2>
+  <h2>When does a gap between two curves count as a win?</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal flat frag" data-frag="a"><h4>Pretrained wins</h4><p class="small mb0">The whole interval of (pretrained minus baseline) above zero.</p></div>
     <div class="card c-coral flat frag" data-frag="a"><h4>Baseline wins</h4><p class="small mb0">The whole interval below zero.</p></div>
@@ -351,7 +351,7 @@ U.mean_ci(diff)</code></pre>
     <li class="frag">Run time grows differently: at 50,000, 24 seconds for the baseline (tuning included) and 21 for the stand-in.</li>
     <li class="frag">A real in-context model at 50,000 rows needs a GPU; that is a cost line, not a footnote.</li>
   </ul>
-  <aside class="notes"><p>Press 1: scores. Press 2: run time. Ask: what would the stand-in's 21 seconds become at 200,000 orders? Nobody has measured it, which is the point; its nearest-neighbour half compares every test row with every training row. Press 3: the real model's hardware. Seconds are means over repeats from the course run; the 50,000-order point comes from labs/_tools/make_reference.py. The stretch of Lab 1.3 plots run time per size.</p></aside>
+  <aside class="notes"><p>Press 1: scores. Press 2: run time. Warn that the stand-in's 21 seconds say little about 200,000 orders: nobody has measured it, and its nearest-neighbour half compares every test row with every training row. Press 3: the real model's hardware. Seconds are means over repeats from the course run; the 50,000-order point comes from labs/_tools/make_reference.py. The stretch of Lab 1.3 plots run time per size.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO1">
