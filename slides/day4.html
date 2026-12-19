@@ -208,10 +208,10 @@
   <div class="kicker">Intervals for one order</div>
   <h2>How can an interval promise to hold 90% of the time?</h2>
   <div class="callout recap small"><b>Recap.</b> <dfn data-term="split conformal|conformal">Split conformal</dfn> intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.</div>
-  <pre class="code s frag" data-frag="a" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
+  <pre class="code s mt-s frag" data-frag="a" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
 q = np.sort(scores)[k - 1]                      # interval: prediction ± q</code></pre>
-  <p class="frag" data-frag="b">The promise holds if new orders are <dfn data-term="exchangeable|exchangeability">exchangeable</dfn> with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.</p>
+  <p class="mt-s frag" data-frag="b">The promise holds if new orders are <dfn data-term="exchangeable|exchangeability">exchangeable</dfn> with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.</p>
   <div class="callout warn small mt frag" data-frag="c">An adversarial AUC of 0.95 says the northern orders are not.</div>
   <aside class="notes"><p>Read the recap line. Press 1: the same in three lines of code. Press 2: the condition. Ask: do the northern orders meet it? What did we measure this morning that tells us? Press 3: they do not.</p><p>The recap is all the room needs; depth is in DS-305. If the room is unsure, sort ten errors on the board and take the ninth. The intervals are on log hours, so in hours they are multiplicative: from 0.37 to 2.71 times the prediction in the course run.</p></aside>
 </section>

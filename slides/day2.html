@@ -76,7 +76,7 @@
     </ul>
   </div>
   <div class="callout warn small mt frag" data-frag="e"><b>Same leak, other names.</b> Supplier, product, postcode, store, doctor: any category with many levels.</div>
-  <aside class="notes"><p>Press 1: the rates. Ask: look at C-0412; what will the model learn from that row? Press 2: that a rate of 1.0 means late. Press 3: why thin customers are worst. Ask: will cross-validation warn us? Press 4: no; the rate is right on that row in every fold, because it was computed before the folds existed. Press 5: other columns with the same problem.</p><p>The customer codes are illustrative labels, not rows from the file. CatBoost's authors call this target leakage and build ordered target statistics to avoid it (Prokhorenkova and others).</p></aside>
+  <aside class="notes"><p>Press 1: the rates. Ask: which of the three rates would you trust least, and why? Press 2: C-0412's. The model learns that a rate of 1.0 means late. Press 3: why thin customers are worst. Cross-validation will not warn us. Ask: why not? Press 4: the rate is right on that row in every fold, because it was computed before the folds existed. Press 5: other columns with the same problem.</p><p>The customer codes are illustrative labels, not rows from the file. CatBoost's authors call this target leakage and build ordered target statistics to avoid it (Prokhorenkova and others).</p></aside>
 </section>
 
 <section class="slide" data-label="Next quarter" id="naive-promise" data-lo="LO2">
