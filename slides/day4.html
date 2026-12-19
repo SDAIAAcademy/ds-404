@@ -3,7 +3,9 @@
   <aside class="notes"><p>Day 4 asks whether the evidence of Days 1 to 3 still holds when the data changes under the model, and what else must be true before a fictional food wholesaler (the case organisation) adopts a pretrained model. The case moves to the northern region the wholesaler opened in August 2025. End the day with every participant's capstone task chosen.</p></aside>
 </section>
 
-<section class="slide" id="agenda" data-auto="agenda"></section>
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Four sessions on one move, from the old depots to the north: find what changed, validate for it, correct for it, then decide on adoption.</p></aside>
+</section>
 
 <section class="slide" id="review-day3" data-lo="LO4">
   <div class="kicker">Review of Day 3</div>
@@ -28,16 +30,16 @@
   <div class="kicker">What can change between training and deployment</div>
   <h2>Inputs, outcomes or the link between them can move, and each needs its own test</h2>
   <table class="t small">
-    <tr><th>Shift</th><th>What changes</th><th>At the wholesaler's north</th><th>Test</th></tr>
-    <tr><td><b>Covariate</b></td><td>the features, p(x)</td><td>longer distances, new drivers</td><td>adversarial validation</td></tr>
-    <tr><td><b>Label</b></td><td>the outcome rate, p(y)</td><td>more late deliveries</td><td>compare rates</td></tr>
-    <tr><td><b>Concept</b></td><td>the link, p(y | x)</td><td>distance costs more on new routes</td><td>old model on new outcomes</td></tr>
+    <tr><th>What changes</th><th>In the wholesaler's north</th><th>Test</th><th>Its name</th></tr>
+    <tr class="frag"><td>the inputs, p(x)</td><td>longer distances</td><td>can a classifier tell old orders from new ones?</td><td><dfn data-term="covariate shift">Covariate shift</dfn></td></tr>
+    <tr class="frag"><td>the outcome rate, p(y)</td><td>more late deliveries</td><td>compare the rates</td><td><dfn data-term="label shift">Label shift</dfn></td></tr>
+    <tr class="frag"><td>the link, p(y | x)</td><td>a kilometre costs more on new routes</td><td>score the old model on new outcomes</td><td><dfn data-term="concept shift">Concept shift</dfn></td></tr>
   </table>
-  <aside class="notes"><p>The holiday season that moves eleven days a year (DS-304) is a fourth, slower shift of the same kind: a pattern the training window holds in different places. Ask the room which of the three a model can be protected from without any northern outcomes. Only covariate shift; the other two need labels.</p></aside>
+  <aside class="notes"><p>One row per press, from what changes to its name. Press 1: the inputs. Press 2: the outcome rate. Press 3: the link. Ask: on the day the new depot opens, before any delivery has been late, which of the three can we test? Only the first; the other two need outcomes.</p><p>The holiday season that moves about eleven days a year is a slower shift of the same kind: a pattern the training window holds in different places.</p></aside>
 </section>
 
-<section class="slide" data-label="Adversarial" id="adversarial-validation" data-lo="LO5">
-  <div class="kicker">A test that needs no labels</div>
+<section class="slide" data-label="Old or north" id="adversarial-validation" data-lo="LO5">
+  <div class="kicker">A test that needs no outcomes</div>
   <h2>Train a classifier to tell the old depots from the north: if it can, the inputs have shifted</h2>
   <div class="flow">
     <div class="step c-navy"><b>Stack</b>old orders and northern orders</div>
@@ -45,46 +47,48 @@
     <div class="arrow frag" data-frag="c">→</div><div class="step c-cyan frag" data-frag="c"><b>Classify</b>grouped by customer, out of fold</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>Read</b>AUC (area under the curve) and the features it used</div>
   </div>
-  <div class="callout warn small mt frag" data-frag="d"><b>Same period on both sides.</b> Old orders from before the north opened would let the classifier separate by date.</div>
-  <aside class="notes"><p>Press once per step. Grouping by customer matters here as on Day 1: a customer belongs to one region, so a random split would let the classifier recognise customers instead of conditions.</p></aside>
+  <p class="mt frag" data-frag="d">This is <dfn data-term="adversarial validation|adversarial">adversarial validation</dfn>.</p>
+  <div class="callout warn small mt frag" data-frag="e"><b>Same period on both sides.</b> Old orders from before the north opened would let the classifier separate by date.</div>
+  <aside class="notes"><p>Press 1: the label is the side an order comes from, not whether it was late. Press 2: the classifier. Grouping by customer matters here as on Day 1: a customer belongs to one region, so a random split would let the classifier recognise customers instead of conditions. Press 3: what to read, and the name. Ask: the old depots have three years of orders and the north only those since August 2025; may we use them all? Press 4: no.</p></aside>
 </section>
 
-<section class="slide" data-label="What moved" id="what-moved" data-lo="LO5" data-minutes="3">
-  <div class="kicker">Lab 4.1, the course run, orders since 24 August 2025</div>
-  <h2>The classifier separates the north almost perfectly, on driver tenure and distance</h2>
+<section class="slide" data-label="Largest clues" id="what-moved" data-lo="LO5" data-minutes="3">
+  <div class="kicker">Orders since 24 August 2025 (course run)</div>
+  <h2>What gives a northern order away?</h2>
   <table class="t small">
     <tr><th>Feature</th><th>Share of the classifier's gain</th><th>Old depots, median</th><th>North, median</th></tr>
-    <tr><td>Driver tenure</td><td>57%</td><td>28 months</td><td>8 months</td></tr>
-    <tr><td>Distance</td><td>32%</td><td>17.2 km</td><td>44.1 km</td></tr>
-    <tr><td>Truck utilisation</td><td>5%</td><td>0.68</td><td>0.56</td></tr>
+    <tr class="frag"><td>Driver tenure</td><td>57%</td><td>28 months</td><td>8 months</td></tr>
+    <tr class="frag"><td>Distance</td><td>32%</td><td>17.2 km</td><td>44.1 km</td></tr>
+    <tr class="frag"><td>Truck utilisation</td><td>5%</td><td>0.68</td><td>0.56</td></tr>
   </table>
-  <p class="small mt-s">Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern orders, 47% of old.</p>
-  <aside class="notes"><p>From data/reference/d4_1.json. The north is a year old, so its drivers are new; its customers are spread out. Neither fact surprises the northern region's operations manager; the point is that the test found them without anyone asking, and would find the ones nobody thought of.</p></aside>
+  <p class="small mt-s">Gain: how much the splits on a feature improve the classifier.</p>
+  <p class="small frag">Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern orders, 47% of old.</p>
+  <aside class="notes"><p>Ask: which feature will the classifier lean on most? Most rooms say distance. Press 1: driver tenure. Press 2: distance. Press 3: utilisation. Press 4: how well the two sides separate; the next slide says how to read it.</p><p>From data/reference/d4_1.json. The northern depots are new, so their drivers are new; their customers are spread out. Neither fact surprises the northern region's operations manager; the point is that the test found them without anyone asking, and would find the ones nobody thought of.</p></aside>
 </section>
 
-<section class="slide" data-label="Reading AUC" id="reading-adversarial-auc" data-lo="LO5">
+<section class="slide" data-label="Reading 0.954" id="reading-adversarial-auc" data-lo="LO5">
   <div class="kicker">How to read the adversarial score</div>
-  <h2>Here a high AUC is bad news: the two sets are easy to tell apart</h2>
+  <h2>Is an adversarial AUC of 0.954 good news?</h2>
   <table class="t small">
     <tr><th>Adversarial AUC</th><th>What it means</th><th>What to do</th></tr>
-    <tr><td>About 0.5</td><td>the classifier cannot tell old from new</td><td>old validation is a fair guide</td></tr>
-    <tr><td>0.6 to 0.8</td><td>some features moved</td><td>check those features and the subgroups they define</td></tr>
-    <tr><td>Above 0.9</td><td>most new rows have no look-alikes</td><td>expect untested predictions; plan for new labels</td></tr>
+    <tr><td>About 0.5</td><td class="frag" data-frag="a">the classifier cannot tell old from new</td><td class="frag" data-frag="a">old validation is a fair guide</td></tr>
+    <tr><td>0.6 to 0.8</td><td class="frag" data-frag="b">some features moved</td><td class="frag" data-frag="b">check those features and the subgroups they define</td></tr>
+    <tr><td>Above 0.9</td><td class="frag" data-frag="c">most new rows have no look-alikes</td><td class="frag" data-frag="c">expect untested predictions; plan for new labels</td></tr>
   </table>
-  <p class="small mt-s">The wholesaler's north scored 0.954. The features with the largest gain are the ones that moved.</p>
-  <aside class="notes"><p>The bands are rules of thumb for this course, not published thresholds: say so. The usual model-quality reading of AUC is reversed here, because the classifier is a detector of difference. Lab 4.1 reads the gain of each feature to name what moved.</p></aside>
+  <p class="small mt-s frag" data-frag="d">No. Here a high AUC is bad news: the two sets are easy to tell apart.</p>
+  <aside class="notes"><p>Take a vote on the heading. Press 1: about 0.5. Press 2: the middle. Press 3: above 0.9. Press 4: the answer. The usual reading of AUC is reversed here, because the classifier is a detector of difference.</p><p>The bands are rules of thumb for this course, not published thresholds: say so. Lab 4.1 reads the gain of each feature to name what moved.</p></aside>
 </section>
 
-<section class="slide" data-label="Label and concept" id="label-concept" data-lo="LO5">
-  <div class="kicker">Lab 4.1, separating the shifts</div>
-  <h2>The new inputs explain less than half of the extra lateness</h2>
+<section class="slide" data-label="Extra lateness" id="label-concept" data-lo="LO5">
+  <div class="kicker">Separating the shifts (course run)</div>
+  <h2>How much of the extra lateness do the new inputs explain?</h2>
   <div class="bars mt">
     <div class="row"><span>Old depots, observed</span><div class="bar" style="--w:43%;--c:var(--cyan)"></div><span class="val">18.6%</span></div>
-    <div class="row"><span>North, predicted by the old model</span><div class="bar" style="--w:67%"></div><span class="val">29.2%</span></div>
+    <div class="row"><span>North, predicted by the old model</span><div class="bar frag" data-frag="a" style="--w:67%"></div><span class="val frag" data-frag="a">29.2%</span></div>
     <div class="row"><span>North, observed</span><div class="bar" style="--w:100%;--c:var(--coral)"></div><span class="val">43.6%</span></div>
   </div>
-  <p class="small mt">Covariate shift, a change in the inputs, accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.</p>
-  <aside class="notes"><p>The old model's prediction is an extrapolation (it saw few eight-month drivers), so read the split as an estimate, not an accounting identity. The lab's distance-band table backs it up: with drivers of a year or more, the north is still later at every distance band.</p></aside>
+  <p class="small mt frag" data-frag="b">Less than half. The change in the inputs accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.</p>
+  <aside class="notes"><p>The old model knows the old link and is given the northern inputs. Ask: what late rate will it predict? Press 1: 29.2%. Press 2: the split of the 25 points.</p><p>The old model's prediction is an extrapolation (it saw few eight-month drivers), so read the split as an estimate, not an accounting identity. The lab's distance-band table backs it up: with drivers of a year or more, the north is still later at every distance band.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
@@ -115,65 +119,66 @@
   <h2>Each validation scheme answers a different question about the future</h2>
   <table class="t small">
     <tr><th>Scheme</th><th>Test rows</th><th>Answers</th></tr>
-    <tr><td>Random</td><td>shuffled orders</td><td>new orders from the same customers</td></tr>
-    <tr><td>Grouped</td><td>unseen customers</td><td>new customers in the same regions</td></tr>
-    <tr><td>Temporal</td><td>the last 20% of days</td><td>the next months, same customers</td></tr>
-    <tr><td>Region-held-out</td><td>one unseen old region</td><td>a region the model has not seen</td></tr>
+    <tr><td>Random</td><td>shuffled orders</td><td class="frag" data-frag="a">new orders from the same customers</td></tr>
+    <tr><td>Grouped</td><td>unseen customers</td><td class="frag" data-frag="b">new customers in the same regions</td></tr>
+    <tr><td><dfn data-term="temporal split|temporal">Temporal</dfn></td><td>the last 20% of days</td><td class="frag" data-frag="c">the next months, same customers</td></tr>
+    <tr><td><dfn>Region-held-out</dfn></td><td>one unseen old region</td><td class="frag" data-frag="d">a region the model has not seen</td></tr>
   </table>
-  <aside class="notes"><p>Ask the room to pick the scheme that matches the deployment before the lab runs. Most pick region-held-out; some pick temporal, because the north is also later in time. The lab shows why temporal still flatters: the same customers sit on both sides of the date.</p></aside>
+  <aside class="notes"><p>Read the first two columns, then ask for each row: if this score is right, what does it promise about the future? Presses 1 to 4: the answers. Then have each participant write down the AUC they expect from each scheme if the north later gives 0.763. Keep the papers for the slide after next.</p><p>Some will argue for temporal, because the north is also later in time. It still flatters: the same customers sit on both sides of the date.</p></aside>
 </section>
 
 <section class="slide" data-label="Region folds" id="region-held-out-folds" data-lo="LO5">
-  <div class="kicker">The scheme that imitates the deployment</div>
+  <div class="kicker">Folds made of regions</div>
   <h2>Region-held-out: train on two old regions, test on the third, three times</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Fold 1</b>train western + eastern, test central</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Fold 2</b>train central + eastern, test western</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Fold 3</b>train central + western, test eastern</div>
+    <div class="step c-navy frag" data-frag="a"><b>Fold 1</b>train western + eastern, test central</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b>Fold 2</b>train central + eastern, test western</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Fold 3</b>train central + western, test eastern</div>
   </div>
-  <div class="callout tip small mt"><b>Why it fits.</b> Every test row comes from a region the model never saw, as the northern orders will.</div>
-  <aside class="notes"><p>Lab 4.2 builds these three folds from the region column of the 72,000 old orders. It is still a weaker test than the north: the three old regions resemble each other, so a region-held-out score can only show the shift that exists between them.</p></aside>
+  <div class="callout tip small mt frag" data-frag="c"><b>Why it fits.</b> Every test row comes from a region the model never saw, as the northern orders will.</div>
+  <aside class="notes"><p>Press 1: the first fold. Press 2: the other two. Press 3: why this scheme imitates the deployment.</p><p>Lab 4.2 builds these three folds from the region column of the 72,000 old orders. It is still a weaker test than the north: the three old regions resemble each other, so a region-held-out score can only show the shift that exists between them.</p></aside>
 </section>
 
-<section class="slide" data-label="Honest scheme" id="honest-scheme" data-lo="LO5" data-minutes="3">
-  <div class="kicker">Lab 4.2, the course run, one LightGBM, 72,000 old orders</div>
-  <h2>Region-held-out came within 0.01 AUC of the north; no scheme saw the calibration fail</h2>
+<section class="slide" data-label="Five rows" id="honest-scheme" data-lo="LO5" data-minutes="3">
+  <div class="kicker">One LightGBM, 72,000 old orders (course run)</div>
+  <h2>Four promises, then the north</h2>
   <table class="t small">
     <tr><th>Scheme</th><th>AUC</th><th>Log loss</th><th>Predicted late rate</th><th>Observed</th></tr>
-    <tr><td>Random</td><td>0.871</td><td>0.316</td><td>18.0%</td><td>18.1%</td></tr>
-    <tr><td>Temporal</td><td>0.881</td><td>0.316</td><td>19.5%</td><td>19.2%</td></tr>
-    <tr><td>Grouped</td><td>0.773</td><td>0.384</td><td>18.1%</td><td>18.0%</td></tr>
-    <tr><td>Region-held-out</td><td>0.770</td><td>0.389</td><td>17.9%</td><td>18.3%</td></tr>
-    <tr><td><b>Deployed in the north</b></td><td><b>0.763</b></td><td><b>0.618</b></td><td><b>31.0%</b></td><td><b>43.6%</b></td></tr>
+    <tr><td>Random</td><td class="frag" data-frag="a">0.871</td><td class="frag" data-frag="b">0.316</td><td class="frag" data-frag="b">18.0%</td><td class="frag" data-frag="b">18.1%</td></tr>
+    <tr><td>Temporal</td><td class="frag" data-frag="a">0.881</td><td class="frag" data-frag="b">0.316</td><td class="frag" data-frag="b">19.5%</td><td class="frag" data-frag="b">19.2%</td></tr>
+    <tr><td>Grouped</td><td class="frag" data-frag="a">0.773</td><td class="frag" data-frag="b">0.384</td><td class="frag" data-frag="b">18.1%</td><td class="frag" data-frag="b">18.0%</td></tr>
+    <tr><td>Region-held-out</td><td class="frag" data-frag="a">0.770</td><td class="frag" data-frag="b">0.389</td><td class="frag" data-frag="b">17.9%</td><td class="frag" data-frag="b">18.3%</td></tr>
+    <tr class="frag" data-frag="c"><td><b>Deployed in the north</b></td><td><b>0.763</b></td><td><b>0.618</b></td><td><b>31.0%</b></td><td><b>43.6%</b></td></tr>
   </table>
-  <aside class="notes"><p>From data/reference/d4_2.json. Random and temporal promised an AUC 0.11 too high: customer leakage. Grouped and region-held-out were honest about ranking. Every scheme promised a log loss near 0.39 or lower; the north had 0.62, because the late rate and the distance effect changed. No split of old data can show a shift that exists only in the new region.</p></aside>
+  <p class="small mt-s frag" data-frag="d">Region-held-out came within 0.01 AUC of the north. No scheme warned that the predicted late rate would be 12 points too low.</p>
+  <aside class="notes"><p>Press 1: the four AUCs; compare them with the papers. Random and temporal promised an AUC 0.11 too high: they share customers between training and test. Press 2: log loss and late rates; in every row the predicted rate is right. Ask: will the predicted rate be right in the north too? Press 3: the north. Press 4: the lesson.</p><p>From data/reference/d4_2.json. Grouped and region-held-out were honest about ranking. Every scheme promised a log loss near 0.39 or lower; the north had 0.62, because the late rate and the distance effect changed. No split of old data can show a shift that exists only in the new region.</p></aside>
 </section>
 
 <section class="slide" data-label="Two promises" id="ranking-vs-calibration" data-lo="LO5">
-  <div class="kicker">Two different promises</div>
-  <h2>Ranking held in the north; the probabilities did not</h2>
+  <div class="kicker">One score, two uses</div>
+  <h2>The operations manager wants to pick orders to check, and to set a budget</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>Ranking: AUC</h4><p class="small mb0">Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763.</p></div>
-    <div class="card c-coral flat"><h4>Probabilities: calibration</h4><p class="small mb0">Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north.</p></div>
+    <div class="card c-teal flat frag"><h4>Ranking: AUC</h4><p class="small mb0">Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763. It held.</p></div>
+    <div class="card c-coral flat frag"><h4><dfn data-term="calibration|calibrated|recalibrate|recalibration">Calibration</dfn></h4><p class="small mb0">Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north. It did not hold.</p></div>
   </div>
-  <div class="callout warn small mt"><b>For the operations manager.</b> Use the scores to sort orders for checks; do not use them to set budgets until northern outcomes arrive.</div>
-  <aside class="notes"><p>From data/reference/d4_2.json. Log loss rewards both ranking and calibration, which is why it rose from about 0.39 to 0.62 while AUC barely moved. A dispatcher who checks the riskiest 10% of orders gets value from the model today; a finance team that adds the probabilities up gets a budget 12 points too low.</p></aside>
+  <div class="callout warn small mt frag">Use the scores to choose which orders to check. Do not set budgets from them until northern outcomes arrive.</div>
+  <aside class="notes"><p>Press 1: the order of the scores. Press 2: their size. Ask: which of the manager's two uses is safe today? Press 3: the first only.</p><p>From data/reference/d4_2.json. Log loss rewards both ranking and calibration, which is why it rose from about 0.39 to 0.62 while AUC barely moved. A dispatcher who checks the riskiest 10% of orders gets value from the model today; a finance team that adds the probabilities up gets a budget 12 points too low.</p></aside>
 </section>
 
-<section class="slide" data-label="Subgroups" id="subgroup-error" data-lo="LO5 LO6">
-  <div class="kicker">Lab 4.2, deployed in the north, by segment</div>
-  <h2>The average hides a segment the model barely ranks</h2>
+<section class="slide" data-label="Four segments" id="subgroup-error" data-lo="LO5 LO6">
+  <div class="kicker">The north, by customer segment (course run)</div>
+  <h2>Northern AUC 0.763: which customers does it serve worst?</h2>
   <table class="t small">
     <tr><th>Segment</th><th>Orders</th><th>AUC</th><th>Predicted</th><th>Observed</th></tr>
-    <tr><td>Grocery</td><td>5,242</td><td>0.764</td><td>29.7%</td><td>42.0%</td></tr>
-    <tr><td>HoReCa</td><td>1,194</td><td>0.817</td><td>39.2%</td><td>56.5%</td></tr>
-    <tr><td>Hypermarket</td><td>608</td><td>0.837</td><td>34.3%</td><td>29.3%</td></tr>
-    <tr><td>Institutional</td><td>956</td><td>0.651</td><td>25.3%</td><td>45.6%</td></tr>
+    <tr><td>Grocery</td><td>5,242</td><td class="frag" data-frag="a">0.764</td><td class="frag" data-frag="a">29.7%</td><td class="frag" data-frag="a">42.0%</td></tr>
+    <tr><td>HoReCa: hotels, restaurants and cafés</td><td>1,194</td><td class="frag" data-frag="a">0.817</td><td class="frag" data-frag="a">39.2%</td><td class="frag" data-frag="a">56.5%</td></tr>
+    <tr><td>Hypermarket</td><td>608</td><td class="frag" data-frag="a">0.837</td><td class="frag" data-frag="a">34.3%</td><td class="frag" data-frag="a">29.3%</td></tr>
+    <tr><td>Institutional, such as hospitals and schools</td><td>956</td><td class="frag" data-frag="b">0.651</td><td class="frag" data-frag="b">25.3%</td><td class="frag" data-frag="b">45.6%</td></tr>
   </table>
-  <p class="small mt">HoReCa: hotels, restaurants and cafés. Institutional customers, such as hospitals and schools, are ranked worst: an AUC of 0.651 is weak, where 0.5 is a coin toss.</p>
-  <aside class="notes"><p>On the old depots the grouped scheme gave nearly equal AUCs by region (0.765 to 0.777). In the north, institutional customers (hospitals, schools) are ranked poorly and their lateness is underpredicted by 20 points. Subgroup error is part of the adoption memo on Day 4 Session 4, not an appendix.</p></aside>
+  <p class="small mt frag" data-frag="c">The average hid them: an AUC of 0.651 is weak, where 0.5 is a coin toss.</p>
+  <aside class="notes"><p>Take a vote. Press 1: three segments, all at the average or above. Press 2: institutional customers. Press 3: what the average hid.</p><p>On the old depots the grouped scheme gave nearly equal AUCs by region (0.765 to 0.777). In the north, institutional customers are ranked poorly and their lateness is underpredicted by 20 points. Subgroup error is part of the adoption memo in Session 4, not an appendix.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -199,65 +204,67 @@
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Recap conformal" id="recap-conformal" data-lo="LO5">
-  <div class="kicker">Recall from DS-305, then what breaks</div>
-  <h2>Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders</h2>
-  <pre class="code s" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
+<section class="slide" data-label="A 90% interval" id="recap-conformal" data-lo="LO5">
+  <div class="kicker">Intervals for one order</div>
+  <h2>How can an interval promise to hold 90% of the time?</h2>
+  <div class="callout recap small"><b>Recap.</b> <dfn data-term="split conformal|conformal">Split conformal</dfn> intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.</div>
+  <pre class="code s frag" data-frag="a" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
 q = np.sort(scores)[k - 1]                      # interval: prediction ± q</code></pre>
-  <div class="callout warn small mt">Lab 4.1's adversarial AUC of 0.95 says the northern orders are not exchangeable with the old ones.</div>
-  <aside class="notes"><p>Split conformal belongs to DS-305, a prerequisite; if participants have not met it, take three minutes on this slide: sort the calibration errors, take the 90th percentile with the small-sample correction, add and subtract it. The intervals are on log hours, so in hours they are multiplicative: from 0.37 to 2.71 times the prediction in the course run.</p></aside>
+  <p class="frag" data-frag="b">The promise holds if new orders are <dfn data-term="exchangeable|exchangeability">exchangeable</dfn> with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.</p>
+  <div class="callout warn small mt frag" data-frag="c">An adversarial AUC of 0.95 says the northern orders are not.</div>
+  <aside class="notes"><p>Read the recap line. Press 1: the same in three lines of code. Press 2: the condition. Ask: do the northern orders meet it? What did we measure this morning that tells us? Press 3: they do not.</p><p>The recap is all the room needs; depth is in DS-305. If the room is unsure, sort ten errors on the board and take the ninth. The intervals are on log hours, so in hours they are multiplicative: from 0.37 to 2.71 times the prediction in the course run.</p></aside>
 </section>
 
 <section class="slide" data-label="Weights" id="density-ratio-weights" data-lo="LO5">
-  <div class="kicker">Correcting for covariate shift</div>
+  <div class="kicker">Correcting for changed inputs</div>
   <h2>Weight each calibration order by how northern it looks</h2>
   <div class="flow">
     <div class="step c-navy"><b>Classifier</b>p(north | x), out of fold</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-teal frag" data-frag="b"><b>Ratio</b>w(x) = p / (1 - p)</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-teal frag" data-frag="b"><b><dfn data-term="density ratio|density-ratio">Density ratio</dfn></b>w(x) = p / (1 - p): how much more common such an order is in the north</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-cyan frag" data-frag="c"><b>Weighted quantile</b>of calibration scores, plus the new order's own weight at infinity</div>
   </div>
-  <div class="callout tip mt frag" data-frag="c"><b>Takeaway.</b> If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".</div>
-  <aside class="notes"><p>Weighted conformal prediction under covariate shift is from Tibshirani, Barber, Candès and Ramdas (2019). It keeps the coverage guarantee when only p(x) changes and the weights are right. Keep the classifier simple and score it out of fold: in-sample probabilities near 0 and 1 make a few weights enormous. Sources: arXiv 1904.06019.</p></aside>
+  <div class="callout tip mt frag" data-frag="d">If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".</div>
+  <aside class="notes"><p>Start from the classifier of Session 1. Press 1: its probability becomes a weight. Press 2: the 90% point is now taken over the weights. Ask: what should the interval do for a northern order that resembles no old order? Press 3: say so.</p><p>p / (1 - p) is the ratio up to a constant: the lab also multiplies it by the sizes of the two sets, and the constant cancels in the weighted quantile. Weighted conformal prediction under covariate shift is from Tibshirani, Barber, Candès and Ramdas (2019). It keeps the coverage guarantee when only p(x) changes and the weights are right. Keep the classifier simple and score it out of fold: in-sample probabilities near 0 and 1 make a few weights enormous. Sources: arXiv 1904.06019.</p></aside>
 </section>
 
 <section class="slide" data-label="Weights in numbers" id="weights-worked-example" data-lo="LO5">
   <div class="kicker">The weights in numbers</div>
-  <h2>A calibration order that looks northern counts more; one that looks old counts less</h2>
+  <h2>How much does one old order count?</h2>
   <table class="t small">
     <tr><th>p(north | order)</th><th>Weight p / (1 - p)</th><th>Counts like</th></tr>
-    <tr><td>0.8</td><td>4.0</td><td>four ordinary calibration orders</td></tr>
-    <tr><td>0.5</td><td>1.0</td><td>one</td></tr>
-    <tr><td>0.2</td><td>0.25</td><td>a quarter of one</td></tr>
+    <tr><td>0.8</td><td class="frag" data-frag="a">4.0</td><td class="frag" data-frag="a">four ordinary calibration orders</td></tr>
+    <tr><td>0.5</td><td class="frag" data-frag="b">1.0</td><td class="frag" data-frag="b">one</td></tr>
+    <tr><td>0.2</td><td class="frag" data-frag="b">0.25</td><td class="frag" data-frag="b">a quarter of one</td></tr>
   </table>
-  <p class="small mt-s">Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.</p>
-  <aside class="notes"><p>From data/reference/d4_3.json for the effective sample size. Ask what an effective sample of 1,082 means: the weighted quantile is about as noisy as a plain quantile of 1,082 orders. When few old orders look northern, the effective size falls and the intervals widen, as they should.</p></aside>
+  <p class="small mt-s frag" data-frag="c"><dfn>Effective sample size</dfn>: how many equally weighted orders would tell us as much. (Sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.</p>
+  <aside class="notes"><p>Ask the room to work out the weight for 0.8 from the formula in the header. Press 1: 4. Press 2: the other two. Ask: after weighting, do we still have 22,325 orders' worth of evidence? Press 3: no, about 1,082.</p><p>From data/reference/d4_3.json for the effective sample size. The weighted quantile is about as noisy as a plain quantile of 1,082 orders. When few old orders look northern, the effective size falls and the intervals widen, as they should.</p></aside>
 </section>
 
-<section class="slide" data-label="Coverage" id="coverage-result" data-lo="LO5" data-minutes="3">
-  <div class="kicker">Lab 4.3, the course run, 90% intervals for delivery hours in the north</div>
-  <h2>Weighting restores 90% overall, and leaves institutional customers short</h2>
+<section class="slide" data-label="Before and after" id="coverage-result" data-lo="LO5" data-minutes="3">
+  <div class="kicker">90% intervals for delivery hours in the north (course run)</div>
+  <h2>Do the weights bring the intervals back to 90%?</h2>
   <table class="t small">
     <tr><th>Northern orders</th><th>Split conformal</th><th>Weighted</th></tr>
-    <tr><td>All</td><td>87.7%</td><td>90.1%</td></tr>
-    <tr><td>Grocery</td><td>89.0%</td><td>91.4%</td></tr>
-    <tr><td>HoReCa</td><td>85.5%</td><td>88.2%</td></tr>
-    <tr><td>Hypermarket</td><td>95.2%</td><td>96.5%</td></tr>
-    <tr><td>Institutional</td><td>78.7%</td><td>81.0%</td></tr>
+    <tr><td>All</td><td class="frag" data-frag="a">87.7%</td><td class="frag" data-frag="b">90.1%</td></tr>
+    <tr><td>Grocery</td><td class="frag" data-frag="c">89.0%</td><td class="frag" data-frag="c">91.4%</td></tr>
+    <tr><td>HoReCa</td><td class="frag" data-frag="c">85.5%</td><td class="frag" data-frag="c">88.2%</td></tr>
+    <tr><td>Hypermarket</td><td class="frag" data-frag="c">95.2%</td><td class="frag" data-frag="c">96.5%</td></tr>
+    <tr><td>Institutional</td><td class="frag" data-frag="c">78.7%</td><td class="frag" data-frag="c">81.0%</td></tr>
   </table>
-  <p class="small mt-s">Median width 61 hours split, 67 weighted. Effective sample size 1,082 of 22,325 calibration orders.</p>
-  <aside class="notes"><p>From data/reference/d4_3.json. On four different calibration splits during the build, weighting raised coverage every time, by 2 to 5 points, but landed between 85% and 91%: one split is not the whole story. The institutional gap is concept shift, which weights cannot correct. The width is in hours on a multiplicative interval; the point model is weak, which is a separate problem from coverage.</p></aside>
+  <p class="small mt-s frag" data-frag="d">Overall yes; for institutional customers no. The price is width: a median of 67 hours weighted, 61 before.</p>
+  <aside class="notes"><p>The numbers are coverage. Press 1: without weights, 87.7%. Ask the heading's question. Press 2: 90.1%. Ask: is that true for every segment? Press 3: the segments. Press 4: the answer and the price.</p><p>From data/reference/d4_3.json. On four different calibration splits during the build, weighting raised coverage every time, by 2 to 5 points, but landed between 85% and 91%: one split is not the whole story. The institutional gap is concept shift, which weights cannot correct. The width is in hours on a multiplicative interval; the point model is weak, which is a separate problem from coverage.</p></aside>
 </section>
 
-<section class="slide" data-label="Marginal" id="marginal-coverage" data-lo="LO5">
+<section class="slide" data-label="What 90% means" id="marginal-coverage" data-lo="LO5">
   <div class="kicker">What "90%" promises</div>
   <h2>Conformal coverage is a promise over all new orders, not over each segment</h2>
   <ul class="bullets">
-    <li><b>Marginal:</b> of all northern orders, about 90 in 100 fall inside their interval.</li>
-    <li><b>Not conditional:</b> one segment can sit at 81% while others sit above 90%.</li>
-    <li><b>Per segment:</b> calibrate each segment on its own outcomes (group-conditional, or Mondrian, conformal).</li>
+    <li class="frag"><b><dfn data-term="marginal coverage|marginal">Marginal coverage</dfn>:</b> of all northern orders, about 90 in 100 fall inside their interval.</li>
+    <li class="frag"><b>Not conditional:</b> one segment can sit at 81% while others sit above 90%.</li>
+    <li class="frag"><b>Per segment:</b> calibrate each segment on its own outcomes (group-conditional, or Mondrian, conformal).</li>
   </ul>
-  <aside class="notes"><p>This is the reading behind the institutional row on the previous slide. Group-conditional conformal needs enough calibration orders in each group; the north will have them only after some months of outcomes. Until then, report the segment gap in the memo.</p></aside>
+  <aside class="notes"><p>Press 1: what is promised. Press 2: what is not; this is the reading behind the institutional row. Ask: what would you need before you could promise 90% to institutional customers? Press 3: their own outcomes.</p><p>Group-conditional conformal needs enough calibration orders in each group; the north will have them only after some months of outcomes. Until then, report the segment gap in the memo.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO5">
@@ -287,51 +294,51 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="kicker">What adoption requires</div>
   <h2>A model is adopted when accuracy, licence, data and cost all allow it</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal flat"><h4>Accuracy</h4><p class="small mb0">Against a tuned baseline, with intervals, under the deployment's shift, by subgroup.</p></div>
-    <div class="card c-cyan flat"><h4>Licence</h4><p class="small mb0">Weights and outputs allowed for commercial production use.</p></div>
-    <div class="card c-coral flat"><h4>Data</h4><p class="small mb0">Classification, personal data, where it may be processed.</p></div>
-    <div class="card c-purple flat"><h4>Cost</h4><p class="small mb0">Running and monitoring every cycle, against the gain in riyals.</p></div>
+    <div class="card c-teal flat frag"><h4>Accuracy</h4><p class="small mb0">Against a tuned baseline, with intervals, under the deployment's shift, by subgroup.</p></div>
+    <div class="card c-cyan flat frag"><h4>Licence</h4><p class="small mb0">Weights and outputs allowed for commercial production use.</p></div>
+    <div class="card c-coral flat frag"><h4>Data</h4><p class="small mb0">Classification, personal data, where it may be processed.</p></div>
+    <div class="card c-purple flat frag"><h4>Cost</h4><p class="small mb0">Running and monitoring every cycle, against the gain in riyals.</p></div>
   </div>
-  <aside class="notes"><p>Any one of the four can block adoption on its own. The lab finds that the licence blocks one candidate outright, the data blocks every option outside the Kingdom for personal data, and cost blocks nothing.</p></aside>
+  <aside class="notes"><p>Presses 1 to 4: the checks. Any one of the four can block adoption on its own. Do not say yet which ones block: the lab finds that the licence blocks one candidate outright, the data blocks every option outside the Kingdom for personal data, and cost blocks nothing.</p></aside>
 </section>
 
 <section class="slide" data-label="Licences" id="licences" data-lo="LO6">
   <div class="kicker">Checked on the official model pages, November 2026</div>
-  <h2>Three candidates allow commercial use; TabPFN-2.6 restricts even its outputs</h2>
+  <h2>Which of the four candidates may the wholesaler run in production?</h2>
   <table class="t small">
     <tr><th>Model</th><th>Task</th><th>Weights licence</th><th>Production at the wholesaler</th></tr>
-    <tr><td>TabICLv2</td><td>tables</td><td>BSD-3-Clause</td><td>allowed</td></tr>
-    <tr><td>TabPFN-2.6</td><td>tables</td><td>TabPFN-2.6 Non-Commercial License</td><td>blocked: outputs for non-commercial use only</td></tr>
-    <tr><td>Chronos-2</td><td>series</td><td>Apache-2.0</td><td>allowed</td></tr>
-    <tr><td>TimesFM 2.5</td><td>series</td><td>Apache-2.0</td><td>allowed</td></tr>
+    <tr><td>TabICLv2</td><td>tables</td><td class="frag" data-frag="a">BSD-3-Clause</td><td class="frag" data-frag="a">allowed</td></tr>
+    <tr><td>TabPFN-2.6</td><td>tables</td><td class="frag" data-frag="b">TabPFN-2.6 Non-Commercial License</td><td class="frag" data-frag="b">blocked: even its outputs are for non-commercial use only</td></tr>
+    <tr><td>Chronos-2</td><td>series</td><td class="frag" data-frag="c">Apache-2.0</td><td class="frag" data-frag="c">allowed</td></tr>
+    <tr><td>TimesFM 2.5</td><td>series</td><td class="frag" data-frag="c">Apache-2.0</td><td class="frag" data-frag="c">allowed</td></tr>
   </table>
-  <aside class="notes"><p>Licences change between versions, and the catalog's own note that TimesFM's weights are non-commercial did not match the TimesFM 2.5 model page when checked for this course. Re-check on the day of the decision and record the date. Sources: github.com/soda-inria/tabicl; huggingface.co/Prior-Labs/tabpfn_2_6; huggingface.co/amazon/chronos-2; huggingface.co/google/timesfm-2.5-200m-pytorch.</p></aside>
+  <aside class="notes"><p>The two table models were on a Day 1 slide: ask the room to recall which one was blocked, on purpose. Press 1: TabICLv2. Press 2: TabPFN-2.6. Press 3: the two forecasters.</p><p>Licences change between versions, and second-hand lists go out of date: read the page of the exact version, on the day of the decision, and record the date. Sources: github.com/soda-inria/tabicl; huggingface.co/Prior-Labs/tabpfn_2_6; huggingface.co/amazon/chronos-2; huggingface.co/google/timesfm-2.5-200m-pytorch.</p></aside>
 </section>
 
-<section class="slide" data-label="Residency" id="residency" data-lo="LO6">
+<section class="slide" data-label="The register" id="residency" data-lo="LO6">
   <div class="kicker">The data decides where the model may run</div>
-  <h2>Orders hold personal data: leaving the Kingdom needs a purpose, a risk assessment and safeguards</h2>
+  <h2>May the wholesaler's data leave the Kingdom?</h2>
   <table class="t small">
     <tr><th>Dataset (the wholesaler's register)</th><th>Level</th><th>Personal data</th><th>Outside the Kingdom</th></tr>
-    <tr><td>Orders with customer ids</td><td>Restricted</td><td>yes: sole traders</td><td>Personal Data Protection Law (PDPL) Article 29 conditions, transfer risk assessment, safeguards</td></tr>
-    <tr><td>Daily demand by product and depot</td><td>Restricted</td><td>no</td><td>The wholesaler's policy: an approved exception</td></tr>
+    <tr><td>Orders with customer ids</td><td>Restricted</td><td class="frag" data-frag="a">yes: sole traders</td><td class="frag" data-frag="b">only with a listed purpose, a transfer risk assessment and safeguards: Personal Data Protection Law (PDPL), Article 29</td></tr>
+    <tr><td>Daily demand by product and depot</td><td>Restricted</td><td class="frag" data-frag="c">no</td><td class="frag" data-frag="c">the wholesaler's policy: an approved exception</td></tr>
   </table>
-  <p class="small mt-s">Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.</p>
-  <aside class="notes"><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires a risk assessment before a transfer (Article 7) and, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4). The National Data Governance Policies define the classification levels for public entities; the wholesaler, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
+  <p class="small mt-s frag" data-frag="d">Where data is stored and processed is its <dfn data-term="data residency|residency">residency</dfn>. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.</p>
+  <aside class="notes"><p>Ask: the orders hold customer ids and no names; is that personal data? Press 1: yes, some customers are sole traders. Press 2: what a transfer needs. Press 3: the demand series. Press 4: the name, and the way out.</p><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires a risk assessment before a transfer (Article 7) and, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4). The National Data Governance Policies define the classification levels for public entities; the wholesaler, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
 </section>
 
-<section class="slide" data-label="Adoption table" id="adoption-table" data-lo="LO6" data-minutes="3">
-  <div class="kicker">Lab 4.4, the course's adoption table</div>
-  <h2>One go with conditions, two not now, one no-go</h2>
+<section class="slide" data-label="Four decisions" id="adoption-table" data-lo="LO6" data-minutes="3">
+  <div class="kicker">The course's adoption table</div>
+  <h2>Go, go with conditions, not now, or no-go?</h2>
   <table class="t small">
     <tr><th>Model</th><th>Decision</th><th>Reason and condition</th></tr>
-    <tr><td>TabICLv2</td><td>not now</td><td>the course run cannot tell it from tuned LightGBM; retest with the real model</td></tr>
-    <tr><td>TabPFN-2.6</td><td>no-go</td><td>non-commercial licence</td></tr>
-    <tr><td>Chronos-2</td><td>go with conditions</td><td>self-hosted in the Kingdom, as a trial beside LightGBM scored on regret: twelve weeks could not separate them</td></tr>
-    <tr><td>TimesFM 2.5</td><td>not now</td><td>not evaluated in this course</td></tr>
+    <tr><td>TabICLv2</td><td class="frag" data-frag="a">not now</td><td class="frag" data-frag="a">the course run cannot tell it from tuned LightGBM; retest with the real model</td></tr>
+    <tr><td>TabPFN-2.6</td><td class="frag" data-frag="b">no-go</td><td class="frag" data-frag="b">non-commercial licence</td></tr>
+    <tr><td>Chronos-2</td><td class="frag" data-frag="c">go with conditions</td><td class="frag" data-frag="c">self-hosted in the Kingdom, as a trial beside LightGBM scored on regret: twelve weeks could not separate them</td></tr>
+    <tr><td>TimesFM 2.5</td><td class="frag" data-frag="d">not now</td><td class="frag" data-frag="d">not evaluated in this course</td></tr>
   </table>
-  <p class="small mt-s">Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small next to SAR 3,000 a week of regret between two forecasters.</p>
-  <aside class="notes"><p>From data/reference/d4_4.json. The course's evidence for TabICLv2 and Chronos-2 came from stand-ins: say it again. A cohort that ran the real models in Colab may reach different decisions, and should, if their numbers differ. The memo lines are the capstone's starting point.</p></aside>
+  <p class="small mt-s frag" data-frag="e">Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small next to SAR 3,000 a week of regret between two forecasters.</p>
+  <aside class="notes"><p>This slide gathers the week on purpose: before each press, have the room decide from the evidence they have seen. Presses 1 to 4: the candidates. Press 5: why cost blocks nothing.</p><p>From data/reference/d4_4.json. The course's evidence for TabICLv2 and Chronos-2 came from stand-ins: say it again. A cohort that ran the real models in Colab may reach different decisions, and should, if their numbers differ. The memo lines are the capstone's starting point.</p></aside>
 </section>
 
 <section class="slide" data-label="Memo line" id="memo-line" data-lo="LO6">
@@ -339,12 +346,12 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <h2>Decision, reason, condition, and the date the evidence was checked</h2>
   <table class="t small">
     <tr><th>Part</th><th>Example</th></tr>
-    <tr><td>Decision</td><td>No-go for TabPFN-2.6 on late-delivery risk.</td></tr>
-    <tr><td>Reason</td><td>Its licence restricts outputs to non-commercial use.</td></tr>
-    <tr><td>Condition</td><td>Revisit only with a commercial agreement from its maker.</td></tr>
-    <tr><td>Checked</td><td>Licence page read in November 2026.</td></tr>
+    <tr><td>Decision</td><td class="frag">No-go for TabPFN-2.6 on late-delivery risk.</td></tr>
+    <tr><td>Reason</td><td class="frag">Its licence restricts outputs to non-commercial use.</td></tr>
+    <tr><td>Condition</td><td class="frag">Revisit only with a commercial agreement from its maker.</td></tr>
+    <tr><td>Checked</td><td class="frag">Licence page read in November 2026.</td></tr>
   </table>
-  <aside class="notes"><p>Every line of the adoption table follows this pattern, and the capstone memo does too. A line without a condition is a verdict nobody can act on; a line without a date goes stale silently, because licences and model versions change.</p></aside>
+  <aside class="notes"><p>One part per press. Every line of the adoption table follows this pattern, and the capstone memo does too. A line without a condition is a verdict nobody can act on; a line without a date goes stale silently, because licences and model versions change. Then have each participant write the line for Chronos-2.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
@@ -372,11 +379,11 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="kicker">Day 4 · Three things to keep</div>
   <h2>Validate as you will deploy, and adopt only under conditions you can name</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Detect</h4><p class="small mb0">Adversarial validation on the inputs; rates and an old model on the outcomes.</p></div>
-    <div class="card c-cyan"><h4>Validate and correct</h4><p class="small mb0">Hold out what deployment holds out; weight for covariate shift, recalibrate for the rest.</p></div>
-    <div class="card c-coral"><h4>Adopt with conditions</h4><p class="small mb0">Licence, data, cost and subgroup error, in one table.</p></div>
+    <div class="card c-teal frag"><h4>Detect</h4><p class="small mb0">Adversarial validation on the inputs; rates and an old model on the outcomes.</p></div>
+    <div class="card c-cyan frag"><h4>Validate and correct</h4><p class="small mb0">Hold out what deployment holds out; weight for covariate shift, recalibrate for the rest.</p></div>
+    <div class="card c-coral frag"><h4>Adopt with conditions</h4><p class="small mb0">Licence, data, cost and subgroup error, in one table.</p></div>
   </div>
-  <aside class="notes"><p>Collect every participant's capstone task. Remind them that the assessors will name a new shift scenario in the defence and ask which validation result changes before re-running it.</p></aside>
+  <aside class="notes"><p>Ask each participant for the one thing from today that goes into their capstone; then press three times. Collect every participant's capstone task. Remind them that the assessors will name a new shift scenario in the defence and ask which validation result changes before re-running it.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
