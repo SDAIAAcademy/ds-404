@@ -1,9 +1,11 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 stays on the late deliveries of a fictional food wholesaler (the case organisation) and makes the fair baseline of Day 1 stronger. Four changes, each a place where a stronger model can fool the person who built it: a customer column that leaks its own label, shapes no planner would sign, a loss that estimates a different number from the one the decision needs, and a stack that pays less than it costs. Every change is scored in cross-validation, on customers the model never saw and on the new northern region. Forecasting belongs to DS-304; Day 3 uses supplied forecasts.</p></aside>
+  <aside class="notes"><p>Day 2 stays on the late deliveries of a fictional food wholesaler (the case organisation) and makes the fair baseline of Day 1 stronger. Four changes, each a place where a stronger model can fool the person who built it: a customer column that leaks its own label, shapes no planner would sign, a loss that estimates a different number from the one the decision needs, and a stack that pays less than it costs. Do not name the four traps yet; each one is a prediction later. Every change is scored in cross-validation, on customers the model never saw and on the new northern region.</p></aside>
 </section>
 
-<section class="slide" id="agenda" data-auto="agenda"></section>
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Four sessions, one change to the model in each: a new column, a constraint, the loss, and several models together.</p></aside>
+</section>
 
 <section class="slide" id="review-day1" data-lo="LO1">
   <div class="kicker">Review of Day 1</div>
@@ -25,29 +27,28 @@
   <div class="kicker">Today's question</div>
   <h2>Can the fair baseline get stronger without fooling us?</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal flat"><h4>Many categories</h4><p class="small mb0">A customer column that quietly contains each row's own label.</p></div>
-    <div class="card c-cyan flat"><h4>Constraints</h4><p class="small mb0">Shapes no planner would sign, such as risk that falls with distance.</p></div>
-    <div class="card c-coral flat"><h4>The loss</h4><p class="small mb0">A model that estimates the median when the budget needs the mean.</p></div>
-    <div class="card c-purple flat"><h4>Stacking</h4><p class="small mb0">A gain smaller than its interval, bought with four models.</p></div>
+    <div class="card c-teal flat frag"><h4>The customer</h4><p class="small mb0">Can we use how often each customer's orders arrive late?</p></div>
+    <div class="card c-cyan flat frag"><h4>The planners</h4><p class="small mb0">Can we tell the model what they already know?</p></div>
+    <div class="card c-coral flat frag"><h4>The training goal</h4><p class="small mb0">Which kind of error should the model reduce?</p></div>
+    <div class="card c-purple flat frag"><h4>Several models</h4><p class="small mb0">Do four together beat the best one?</p></div>
   </div>
-  <div class="callout tip small mt"><b>One rule all day.</b> Score every change three ways: cross-validation, customers the model never saw, and the new northern region.</div>
-  <aside class="notes"><p>All four labs use the same orders file as Day 1, plus one supplied file in Lab 2.4: no download, laptop CPU. The held-out customers are the same 300 customers (14,289 orders) as Day 1's held-out set, so numbers can be compared across days. LightGBM runs on one thread with column-wise histograms in today's labs (U.fast_lgbm): on busy laptops several threads were far slower, never faster. AUC today means the area under the receiver operating characteristic curve, as on Day 1.</p></aside>
+  <div class="callout tip small mt frag"><b>One rule all day.</b> Score every change three ways: cross-validation, customers the model never saw, and the new northern region.</div>
+  <aside class="notes"><p>Presses 1 to 4: one question for each session; do not answer them. Press 5: the rule of the day.</p><p>All four labs use the same orders file as Day 1, plus one supplied file in Lab 2.4: no download, laptop CPU. The held-out customers are the same 300 customers (14,289 orders) as Day 1's held-out set, so numbers can be compared across days. LightGBM runs on one thread with column-wise histograms in today's labs (U.fast_lgbm): on busy laptops several threads were far slower, never faster.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1" data-label="Session 1"></section>
 
 <section class="slide" data-label="1,500 customers" id="many-customers" data-lo="LO2">
-  <div class="kicker">The strongest column nobody wrote down</div>
-  <h2>One-hot encoding adds 1,500 columns; a target statistic adds one</h2>
+  <div class="kicker">A column with 1,500 levels</div>
+  <h2>How can a model use the name of the customer?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Customers have habits no column records: receiving hours, a narrow street, a slow gate.</li>
-      <li>Each customer's own <b>late rate</b> sums those habits up in one number.</li>
-      <li>A summary of the label by category is a <b>target statistic</b>, or target encoding.</li>
-      <li>Recall AE-201: one-hot and ordinal encoding. Here the category has 1,500 levels.</li>
+      <li class="frag" data-frag="a">Customers have habits no column records: receiving hours, a narrow street, a slow gate.</li>
+      <li class="frag" data-frag="b"><b>Recap.</b> <dfn data-term="one-hot encoding|one-hot encoded|one-hot">One-hot encoding</dfn> gives each level its own column: 1,500 columns here.</li>
+      <li class="frag" data-frag="c">One column can do it: each customer's <b>late rate</b>. Such a summary of the label is a <dfn data-term="target statistic|target statistics|target encoding">target statistic</dfn>, or target encoding.</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="d">
       <tr><th>Lab 2.1 set</th><th>Orders</th><th>Late</th></tr>
       <tr><td>Training, before 1 Sep 2025, 1,200 customers</td><td>16,000</td><td>17.3%</td></tr>
       <tr><td>Later orders, same customers</td><td>15,576</td><td>18.5%</td></tr>
@@ -55,105 +56,106 @@
       <tr><td>New northern region (250)</td><td>8,000</td><td>43.6%</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Recall only; AE-201 owns encoding basics. The idea of encoding a high-cardinality category by a smoothed mean of the target is old: Micci-Barreca (2001) gives the shrinkage formula used today. In the training set the median customer has 12 orders and 5% of customers have 3 or fewer. In the data generator every customer has a hidden effect on delay (labs/prepare_data.py), so the customer column really is informative for known customers.</p></aside>
+  <aside class="notes"><p>Ask: what might make one customer's orders late again and again? Press 1: habits. Press 2: the encoding everyone knows, and its price with many levels (a high-cardinality column). Press 3: one number for each customer, and its name. Press 4: the training set and the three test sets of the session.</p><p>Encoding basics are recalled, not taught; depth is in AE-201. Encoding a high-cardinality category by a smoothed mean of the target is old: Micci-Barreca (2001) gives the formula used today. In the training set the median customer has 12 orders and 5% of customers have 3 or fewer. In the data generator every customer has a hidden effect on delay (labs/prepare_data.py), so the column really is informative for known customers.</p></aside>
 </section>
 
-<section class="slide" data-label="Own label" id="own-label-inside" data-lo="LO2">
-  <div class="kicker">The leak</div>
-  <h2>Computed on all rows, each customer's rate contains the row's own label</h2>
+<section class="slide" data-label="Three customers" id="own-label-inside" data-lo="LO2">
+  <div class="kicker">The simple version</div>
+  <h2>Three customers, and a late rate computed on all training rows</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Customer</th><th>Orders</th><th>Late</th><th>Naive rate</th></tr>
-      <tr><td>C-0412</td><td>1</td><td>1</td><td>1.000</td></tr>
-      <tr><td>C-0977</td><td>4</td><td>2</td><td>0.500</td></tr>
-      <tr><td>C-1203</td><td>40</td><td>6</td><td>0.150</td></tr>
+      <tr><td>C-0412</td><td>1</td><td>1</td><td class="frag" data-frag="a">1.000</td></tr>
+      <tr><td>C-0977</td><td>4</td><td>2</td><td class="frag" data-frag="a">0.500</td></tr>
+      <tr><td>C-1203</td><td>40</td><td>6</td><td class="frag" data-frag="a">0.150</td></tr>
     </table>
     <ul class="bullets">
-      <li>Customer C-0412's one row carries its answer in a column.</li>
-      <li>The fewer the orders, the more the rate is the label itself.</li>
-      <li>The folds are cut after the rates, so cross-validation cannot see the leak.</li>
+      <li class="frag" data-frag="b">C-0412's one row carries its answer in a column. An answer inside an input is a <dfn data-term="leak|leaks|leaked|leakage">leak</dfn>.</li>
+      <li class="frag" data-frag="c">The fewer the orders, the more the rate is the label itself.</li>
+      <li class="frag" data-frag="d">The folds are cut after the rates, so cross-validation cannot see the leak.</li>
     </ul>
   </div>
-  <div class="callout warn small mt"><b>Same leak, other names.</b> Supplier, product, postcode, store, doctor: any category with many levels.</div>
-  <aside class="notes"><p>The customer codes on this slide are illustrative labels, not rows from the file. Ask: what would the model learn from C-0412's row? That a rate of 1.0 means late. It is right on that row in every fold, because the rate was computed before the folds existed. CatBoost's authors call this target leakage and build ordered target statistics to avoid it (Prokhorenkova and others).</p></aside>
+  <div class="callout warn small mt frag" data-frag="e"><b>Same leak, other names.</b> Supplier, product, postcode, store, doctor: any category with many levels.</div>
+  <aside class="notes"><p>Press 1: the rates. Ask: look at C-0412; what will the model learn from that row? Press 2: that a rate of 1.0 means late. Press 3: why thin customers are worst. Ask: will cross-validation warn us? Press 4: no; the rate is right on that row in every fold, because it was computed before the folds existed. Press 5: other columns with the same problem.</p><p>The customer codes are illustrative labels, not rows from the file. CatBoost's authors call this target leakage and build ordered target statistics to avoid it (Prokhorenkova and others).</p></aside>
 </section>
 
-<section class="slide" data-label="The promise" id="naive-promise" data-lo="LO2">
-  <div class="kicker">Lab 2.1, the course run</div>
-  <h2>The naive rate promised an AUC of 0.968 and delivered 0.894 next quarter</h2>
+<section class="slide" data-label="Next quarter" id="naive-promise" data-lo="LO2">
+  <div class="kicker">A promise, then the next quarter</div>
+  <h2>Cross-validation promised an AUC of 0.968. What did the next quarter deliver?</h2>
   <div class="bars mt">
     <div class="row"><span>Naive rate, cross-validated</span><div class="bar" style="--w:97%;--c:var(--coral)"></div><span class="val">0.968</span></div>
-    <div class="row"><span>Naive rate, later orders</span><div class="bar" style="--w:89%;--c:var(--coral)"></div><span class="val">0.894</span></div>
-    <div class="row"><span>No customer column, later orders</span><div class="bar" style="--w:85%"></div><span class="val">0.853</span></div>
+    <div class="row"><span>Naive rate, later orders</span><div class="bar frag" data-frag="a" style="--w:89%;--c:var(--coral)"></div><span class="val frag" data-frag="a">0.894</span></div>
+    <div class="row"><span>No customer column, later orders</span><div class="bar frag" data-frag="b" style="--w:85%"></div><span class="val frag" data-frag="b">0.853</span></div>
   </div>
-  <p class="small mt">Five random folds of 16,000 training orders. Later orders: 15,576 orders of the same customers after 1 September 2025.</p>
-  <aside class="notes"><p>From data/reference/d2_1.json. Random folds are the right scheme for this question, "a known customer orders again", because the deployment meets the same customers. The naive column still helps on later orders (0.894 against 0.853), which is why the leak survives in practice: the model looks good and is good, only less good than promised. The promise is what goes into the memo.</p></aside>
+  <p class="small mt">Five random folds of the training orders. Later orders: the same customers, after 1 September 2025.</p>
+  <aside class="notes"><p>Ask for a number. Press 1: 0.894. Ask: should we drop the column, then? Press 2: without it the score is 0.853, so the naive column still helps. That is why the leak survives in practice: the model looks good and is good, only less good than promised. The promise is what goes into the memo.</p><p>From data/reference/d2_1.json. Random folds are the right scheme for this question, "a known customer orders again", because the deployment meets the same customers.</p></aside>
 </section>
 
 <section class="slide" data-label="Two repairs" id="shrink-and-fold" data-lo="LO2">
   <div class="kicker">Two repairs, used together</div>
-  <h2>Shrink thin customers toward the overall rate, and never let a row see its own label</h2>
+  <h2>One repair for thin customers, one for the leak</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.1"><code class="language-python"># shrinkage: m = 20 is a weight in orders
-rate = (late + m * prior) / (orders + m)
-
-# out of fold: five folds of the training rows
-for fit_rows, own_rows in folds:
+    <div class="stack">
+      <p class="small mb0 frag" data-frag="a"><dfn data-term="shrinkage|shrink|shrinks|shrunk">Shrinkage</dfn> pulls a thin customer's rate toward the overall rate.</p>
+      <pre class="code s frag" data-frag="a" data-file="Lab 2.1"><code class="language-python"># prior: overall late rate, 0.173
+# m = 20: a weight in orders
+rate = (late + m * prior) / (orders + m)</code></pre>
+      <div class="card c-teal flat frag" data-frag="b"><h4>One order, late</h4><p class="small mb0">(1 + 20 × 0.173) / 21 = 0.212, not 1.000.</p></div>
+      <div class="card c-cyan flat frag" data-frag="c"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / 60 = 0.158, near its own 0.150.</p></div>
+    </div>
+    <div class="stack">
+      <p class="small mb0 frag" data-frag="d"><dfn data-term="out of fold|out-of-fold">Out of fold</dfn>: a row's rate comes from the other folds only.</p>
+      <pre class="code s frag" data-frag="d" data-file="Lab 2.1"><code class="language-python">for fit_rows, own_rows in folds:
     r = rates(train[fit_rows])
     col[own_rows] = r[customer[own_rows]]
-
-# new rows: rates from all training rows
-# a customer never seen: the prior</code></pre>
-    <div class="stack">
-      <div class="card c-teal flat"><h4>One order, late</h4><p class="small mb0">(1 + 20 × 0.173) / (1 + 20) = 0.212, not 1.000.</p></div>
-      <div class="card c-cyan flat"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / (40 + 20) = 0.158, close to its own 0.150.</p></div>
+# new rows: all training rows; unseen customer: the prior</code></pre>
     </div>
   </div>
-  <aside class="notes"><p>The prior is the training late rate, 0.173. Shrinkage alone does not remove the leak: a shrunk rate still contains the row's label. Out of fold alone leaves thin customers noisy. Together, a row's column is computed without its label and thin customers stay near the prior. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
+  <aside class="notes"><p>Press 1: the formula. Ask the room to work out the rate of C-0412, the customer with one late order. Press 2: 0.212. Ask: will forty orders move as far? Press 3: hardly. Ask: has the leak gone? No: a shrunk rate still contains the row's label. Press 4: the second repair. Out of fold alone would leave thin customers noisy, so the two are used together.</p><p>The prior is the training late rate, 0.173. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
 </section>
 
-<section class="slide" data-label="Lab 2.1 table" id="encoding-three-sets" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.1, the course run, AUC on each set</div>
-  <h2>Out of fold, the promise held for known customers; no version helped new ones</h2>
+<section class="slide" data-label="Three test sets" id="encoding-three-sets" data-lo="LO2" data-minutes="3">
+  <div class="kicker">AUC on each set (course run)</div>
+  <h2>Did the repaired column keep its promise?</h2>
   <table class="t small">
     <tr><th>Version</th><th>Cross-validated</th><th>Later orders, known customers</th><th>New customers</th><th>Northern region</th></tr>
-    <tr><td>No customer column</td><td>0.839</td><td>0.853</td><td><b>0.780</b></td><td><b>0.712</b></td></tr>
-    <tr><td>Naive rate</td><td>0.968</td><td>0.894</td><td>0.746</td><td>0.627</td></tr>
-    <tr><td>Out of fold, shrunk</td><td>0.940</td><td><b>0.940</b></td><td>0.767</td><td>0.612</td></tr>
+    <tr><td>No customer column</td><td>0.839</td><td class="frag" data-frag="a">0.853</td><td class="frag" data-frag="b"><b>0.780</b></td><td class="frag" data-frag="b"><b>0.712</b></td></tr>
+    <tr><td>Naive rate</td><td>0.968</td><td class="frag" data-frag="a">0.894</td><td class="frag" data-frag="b">0.746</td><td class="frag" data-frag="b">0.627</td></tr>
+    <tr><td>Out of fold, shrunk</td><td>0.940</td><td class="frag" data-frag="a"><b>0.940</b></td><td class="frag" data-frag="b">0.767</td><td class="frag" data-frag="b">0.612</td></tr>
   </table>
-  <p class="small mt-s">Read across a row: the cross-validated column is a promise; the next column is what it delivered.</p>
-  <aside class="notes"><p>From data/reference/d2_1.json. The out-of-fold model's promise (0.940) matched its delivery (0.940) to three decimals; the naive model overstated by 0.074. On new customers and in the north both encoded models fall below the model without the column. The north is worse still, because a northern customer's rate is the prior and the region's late rate is 43.6%, not 17.3%.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Yes, for known customers. On customers it never saw, no version of the column helped.</p>
+  <aside class="notes"><p>Read across a row: the first number is the promise, the next what it delivered. Ask: the repaired column promises 0.940; what will it deliver? Press 1: 0.940. The naive model overstated by 0.074. Press 2: the two sets the model never saw. Say it plainly: both encoded models fall below the model without the column. Press 3: the answer to the heading.</p><p>From data/reference/d2_1.json. The out-of-fold promise matched its delivery to three decimals. The north is worse still, because a northern customer's rate is the overall training rate, 17.3%, and the region's late rate is 43.6%.</p></aside>
 </section>
 
-<section class="slide" data-label="Route" id="route-new-customers" data-lo="LO2">
-  <div class="kicker">Why new customers lose, and what to do</div>
-  <h2>A new customer's rate is the prior, so route new customers to the model without it</h2>
+<section class="slide" data-label="Two models" id="route-new-customers" data-lo="LO2">
+  <div class="kicker">What to do with new customers</div>
+  <h2>A new customer gets the overall rate, so send new customers to the model without it</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>For a new customer the column says only "average customer".</li>
-      <li>The encoded model still splits on it first, and has learned less from the other columns.</li>
-      <li><b>Route:</b> customers with training orders go to the encoded model; everyone else to the plain one.</li>
+      <li class="frag" data-frag="a">For a new customer the column says only "average customer".</li>
+      <li class="frag" data-frag="b">The encoded model still splits on it first, and knows less about the other columns.</li>
+      <li class="frag" data-frag="c"><b>Route:</b> customers with training orders go to the encoded model; everyone else to the plain one.</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="d">
       <tr><th>Routed</th><th>AUC</th></tr>
       <tr><td>Later orders, known customers</td><td>0.940</td></tr>
       <tr><td>New customers</td><td>0.780</td></tr>
       <tr><td>Northern region</td><td>0.712</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>From data/reference/d2_1.json. Every known customer had at least one training order, so 100% of later orders went to the encoded model; raising the bar to five orders sent 4% of them to the plain model and cost 0.001. Two models cost more to run and to monitor; the adoption memo states that cost. A single model with a "known customer" flag is the alternative participants often propose: it works only if the training data contains unseen customers too, which out-of-fold rates do not create.</p></aside>
+  <aside class="notes"><p>Presses 1 and 2: why the column hurts here. Press 3: the route. Press 4: the result, the best score of each column on the last slide. Then ask: what does a second model cost us? It costs more to run and to monitor; the adoption memo states that cost.</p><p>From data/reference/d2_1.json. Every known customer had at least one training order, so 100% of later orders went to the encoded model; raising the bar to five orders sent 4% of them to the plain model and cost 0.001. A single model with a "known customer" flag is the alternative participants often propose: it works only if the training data contains unseen customers too, which out-of-fold rates do not create.</p></aside>
 </section>
 
 <section class="slide" data-label="Libraries" id="encoders-in-libraries" data-lo="LO2">
   <div class="kicker">The same repair in common libraries</div>
-  <h2>Libraries cross-fit for you, if you call the right method</h2>
+  <h2>Three libraries offer the repair, and each has a trap</h2>
   <table class="t small">
     <tr><th>Tool</th><th>What it does</th><th>The trap</th></tr>
-    <tr><td>scikit-learn <code>TargetEncoder</code></td><td><code>fit_transform</code> cross-fits the training rows and shrinks toward the mean</td><td><code>fit</code> then <code>transform</code> on the same rows leaks again</td></tr>
-    <tr><td>LightGBM categorical columns</td><td>orders categories by gradient statistics at each split</td><td>can memorise 1,500 levels; raise <code>cat_smooth</code></td></tr>
-    <tr><td>CatBoost ordered statistics</td><td>each row uses only rows before it in a random order</td><td>slower, and still the prior for new customers</td></tr>
+    <tr><td>scikit-learn <code>TargetEncoder</code></td><td><code>fit_transform</code> computes rates out of fold and shrinks toward the mean</td><td class="frag" data-frag="a"><code>fit</code> then <code>transform</code> on the same rows leaks again</td></tr>
+    <tr><td>LightGBM categorical columns</td><td>orders categories by gradient statistics at each split</td><td class="frag" data-frag="b">can memorise 1,500 levels; raise <code>cat_smooth</code></td></tr>
+    <tr><td>CatBoost ordered statistics</td><td>each row uses only rows before it in a random order</td><td class="frag" data-frag="c">slower, and still the overall rate for new customers</td></tr>
   </table>
-  <aside class="notes"><p>scikit-learn documents that fit(X, y).transform(X) does not equal fit_transform(X, y) because fit_transform uses an internal cross fitting scheme; its smoothing defaults to an empirical Bayes estimate ("auto"). LightGBM's categorical handling and its cat_smooth, cat_l2, min_data_per_group and max_cat_threshold parameters are on its parameters page. No method makes a customer the model never saw informative. Sources: scikit-learn user guide, target encoder; LightGBM parameters; Prokhorenkova and others, CatBoost (arXiv 1706.09516).</p></aside>
+  <aside class="notes"><p>Read each tool's method, then ask: where could it still go wrong? One press for each trap.</p><p>scikit-learn documents that fit(X, y).transform(X) does not equal fit_transform(X, y) because fit_transform uses an internal cross fitting scheme; its smoothing defaults to an empirical Bayes estimate ("auto"). LightGBM's categorical handling and its cat_smooth, cat_l2, min_data_per_group and max_cat_threshold parameters are on its parameters page. No method makes a customer the model never saw informative. Sources: scikit-learn user guide, target encoder; LightGBM parameters; Prokhorenkova and others, CatBoost (arXiv 1706.09516).</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO2" data-label="Checkpoint 1">
@@ -184,42 +186,43 @@ for fit_rows, own_rows in folds:
   <h2>Planners know some directions for certain; a boosted model has to guess them</h2>
   <table class="t small">
     <tr><th>Column</th><th>Late risk as it grows</th><th>The planner's reason</th></tr>
-    <tr><td>Distance, km</td><td>rises</td><td>a longer trip has more to go wrong</td></tr>
-    <tr><td>Truck utilisation</td><td>rises</td><td>a fuller truck makes more stops first</td></tr>
-    <tr><td>Chilled share</td><td>rises</td><td>reefer slots and temperature checks</td></tr>
-    <tr><td>Driver tenure, months</td><td>falls</td><td>experience with routes and receivers</td></tr>
-    <tr><td>Promised hours</td><td>unknown</td><td>more time, but given to harder orders</td></tr>
+    <tr><td>Distance, km</td><td class="frag" data-frag="a">rises</td><td class="frag" data-frag="a">a longer trip has more to go wrong</td></tr>
+    <tr><td>Truck utilisation</td><td class="frag" data-frag="a">rises</td><td class="frag" data-frag="a">a fuller truck makes more stops first</td></tr>
+    <tr><td>Chilled share</td><td class="frag" data-frag="a">rises</td><td class="frag" data-frag="a">cold-truck slots and temperature checks</td></tr>
+    <tr><td>Driver tenure, months</td><td class="frag" data-frag="b">falls</td><td class="frag" data-frag="b">experience with routes and receivers</td></tr>
+    <tr><td>Promised hours</td><td class="frag" data-frag="c">unknown</td><td class="frag" data-frag="c">more time, but given to harder orders</td></tr>
   </table>
-  <aside class="notes"><p>Ask the room to argue the last row. A longer promise gives the order more time, but planners give longer promises to large, chilled or far orders. When the business cannot state the sign, the column stays free. A constraint is a business claim written into the model: the memo should list each one and who signed it.</p></aside>
+  <aside class="notes"><p>For each column ask: as it grows, does late risk rise, fall, or can nobody say? Press 1: three that rise. Press 2: tenure. Let the room argue the last row, then press 3. A longer promise gives the order more time, but planners give longer promises to large, chilled or far orders. When the business cannot state the sign, the column stays free. A constraint is a business claim written into the model: the memo should list each one and who signed it.</p></aside>
 </section>
 
-<section class="slide" data-label="Reversals" id="safer-when-farther" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.2, the course run, 12,000 orders</div>
-  <h2>Unconstrained, 30% of orders look safer 10 km farther away</h2>
+<section class="slide" data-label="Moved orders" id="safer-when-farther" data-lo="LO2" data-minutes="3">
+  <div class="kicker">1,000 orders, seven distances (course run)</div>
+  <h2>Move the same orders farther away: what happens to the predicted risk?</h2>
+  <p class="small">Average predicted late risk when all the orders are moved to each distance.</p>
   <table class="t small">
-    <tr><th>Distance, km</th><th>5</th><th>10</th><th>20</th><th>40</th><th>60</th><th>80</th><th>120</th></tr>
-    <tr><td>Unconstrained</td><td>0.188</td><td>0.137</td><td>0.156</td><td>0.340</td><td>0.436</td><td>0.367</td><td>0.402</td></tr>
-    <tr><td>Monotone</td><td>0.119</td><td>0.143</td><td>0.206</td><td>0.304</td><td>0.374</td><td>0.402</td><td>0.447</td></tr>
+    <tr><th>Distance, km</th><th>5</th><th>10</th><th>20</th><th>40</th><th>60</th><th>80</th><th>120</th><th>Orders whose risk falls at +10 km</th></tr>
+    <tr><td>Unconstrained</td><td class="frag" data-frag="a">0.188</td><td class="frag" data-frag="a">0.137</td><td class="frag" data-frag="a">0.156</td><td class="frag" data-frag="a">0.340</td><td class="frag" data-frag="a">0.436</td><td class="frag" data-frag="a">0.367</td><td class="frag" data-frag="a">0.402</td><td class="frag" data-frag="b">30%</td></tr>
+    <tr class="frag" data-frag="c"><td>Monotone</td><td>0.119</td><td>0.143</td><td>0.206</td><td>0.304</td><td>0.374</td><td>0.402</td><td>0.447</td><td>0%</td></tr>
   </table>
-  <p class="small mt-s">Average predicted late risk when 1,000 orders are all moved to each distance. With the constraint, no order looks safer farther away.</p>
-  <aside class="notes"><p>From data/reference/d2_2.json; the table is a partial dependence curve. The reversal share counts orders whose own prediction falls when 10 km is added: 30% unconstrained, 0% monotone. Point at 5 km against 10 km and 60 km against 80 km: no planner would sign either dip.</p></aside>
+  <p class="small mt-s frag" data-frag="c">A <dfn data-term="monotone constraint|monotone constraints|monotone">monotone constraint</dfn> lets the prediction move one way only as a column grows.</p>
+  <aside class="notes"><p>Press 1: the unconstrained model. Give the room a moment to find the two dips: 5 km against 10 km, and 60 km against 80 km. No planner would sign either. Ask: for how many orders in a hundred does the risk fall when 10 km is added? Press 2: 30. Press 3: the same model with the direction fixed, and the name.</p><p>From data/reference/d2_2.json, trained on 12,000 orders; the table is a partial dependence curve. The last column counts orders whose own prediction falls when 10 km is added.</p></aside>
 </section>
 
-<section class="slide" data-label="Why dips" id="bumps-are-customers" data-lo="LO2">
-  <div class="kicker">Where the dips come from</div>
-  <h2>The dips follow customers, not roads</h2>
+<section class="slide" data-label="The dips" id="bumps-are-customers" data-lo="LO2">
+  <div class="kicker">Behind the curve</div>
+  <h2>Where do the dips come from?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A customer's distance never changes, so a bump at 60 km may be one customer's habits.</li>
-      <li>Grouped folds hold that customer out, so the bump cannot help there.</li>
-      <li>Beyond 66 km, the 99th percentile in training, rows are thin.</li>
+      <li class="frag" data-frag="a">From customers, not roads. A customer's distance never changes, so a bump at 60 km may be one customer's habits.</li>
+      <li class="frag" data-frag="b">Grouped folds hold that customer out, so the bump cannot help there.</li>
+      <li class="frag" data-frag="c">99% of training orders lie within 66 km. Beyond it, data is thin.</li>
     </ul>
-    <div class="stat"><div class="big">30%</div><div class="lbl">of northern orders are farther than 66 km</div></div>
+    <div class="stat frag" data-frag="d"><div class="big">30%</div><div class="lbl">of northern orders are farther than 66 km</div></div>
   </div>
-  <aside class="notes"><p>The 99th percentile of distance in the established regions is 66.3 km, and 30.3% of northern orders lie beyond it (data/reference/d2_2.json). The model will be asked most about exactly the distances it saw least. A constraint is cheap insurance there.</p></aside>
+  <aside class="notes"><p>Ask the heading's question; some will say roads or traffic. Press 1: customers. Press 2: why grouped folds do not reward the bump. Press 3: where the data runs out. Press 4: the north lies beyond that point. This 30% is a different figure from the 30% on the last slide.</p><p>The 99th percentile of distance in the established regions is 66.3 km, and 30.3% of northern orders lie beyond it (data/reference/d2_2.json). The model will be asked most about exactly the distances it saw least. A constraint is cheap insurance there.</p></aside>
 </section>
 
-<section class="slide" data-label="How" id="monotone-in-lightgbm" data-lo="LO2">
+<section class="slide" data-label="In code" id="monotone-in-lightgbm" data-lo="LO2">
   <div class="kicker">The constraint in code</div>
   <h2>One number per column: +1 may only rise, -1 may only fall, 0 is free</h2>
   <div class="cols cols-2">
@@ -231,41 +234,42 @@ model = U.fast_lgbm(
     monotone_constraints=mono,
     monotone_constraints_method="advanced")</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>The guarantee</h4><p class="small mb0">For every order, raising distance with all else fixed never lowers the prediction.</p></div>
-      <div class="card c-cyan flat"><h4>The method</h4><p class="small mb0">"advanced" constrains the trees least, at some fitting time.</p></div>
+      <div class="card c-teal flat frag"><h4>The guarantee</h4><p class="small mb0">For every order, raising distance with all else fixed never lowers the prediction.</p></div>
+      <div class="card c-cyan flat frag"><h4>The method</h4><p class="small mb0">"advanced" constrains the trees least, at some fitting time.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>LightGBM documents three methods: basic, intermediate and advanced, each less constraining and slower than the one before. The guarantee holds for every row, not only on average, which is what the reversal count checks. scikit-learn's histogram gradient boosting models take the same idea through their monotonic_cst parameter. Source: LightGBM parameters page.</p></aside>
+  <aside class="notes"><p>Ask the room to read the code: which number does promised_hours get? Zero, because it is not in the dictionary. Press 1: what the library guarantees, for every row and not only on average. Press 2: the method.</p><p>LightGBM documents three methods: basic, intermediate and advanced, each less constraining and slower than the one before. scikit-learn's histogram gradient boosting models take the same idea through their monotonic_cst parameter. Source: LightGBM parameters page.</p></aside>
 </section>
 
 <section class="slide" data-label="The cost" id="constraint-cost" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.2, the course run, five folds grouped by customer, then the north</div>
-  <h2>The constraint cost nothing: it won on grouped folds and on the north</h2>
-  <table class="t small">
+  <div class="kicker">Five folds grouped by customer, then the north (course run)</div>
+  <h2>What did the constraint cost?</h2>
+  <div class="callout recap small"><b>Recap.</b> <dfn>Log loss</dfn> scores probabilities: being confident and wrong costs most. Lower is better.</div>
+  <table class="t small mt-s">
     <tr><th>Model</th><th>Grouped AUC</th><th>Grouped log loss</th><th>North AUC</th><th>North log loss</th></tr>
     <tr><td>Unconstrained</td><td>0.769</td><td>0.389</td><td>0.745</td><td>0.613</td></tr>
-    <tr><td>Monotone</td><td><b>0.781</b></td><td>0.379</td><td>0.747</td><td><b>0.605</b></td></tr>
-    <tr><td>Monotone and interaction groups</td><td>0.779</td><td><b>0.376</b></td><td><b>0.751</b></td><td>0.609</td></tr>
+    <tr><td>Monotone</td><td class="frag" data-frag="a"><b>0.781</b></td><td class="frag" data-frag="a">0.379</td><td class="frag" data-frag="b">0.747</td><td class="frag" data-frag="b"><b>0.605</b></td></tr>
+    <tr class="frag" data-frag="c"><td>Monotone, columns in groups</td><td>0.779</td><td><b>0.376</b></td><td><b>0.751</b></td><td>0.609</td></tr>
   </table>
-  <p class="small mt-s">A constraint can win because it forbids shapes that fit only the training customers.</p>
-  <aside class="notes"><p>From data/reference/d2_2.json. Do not promise that constraints always win: on another dataset the grouped score may drop a little. The decision rule is to keep a defensible constraint when its cost on grouped folds is within the fold-to-fold noise. Here there was no cost to weigh.</p></aside>
+  <p class="small mt-s frag" data-frag="d">Nothing here. A constraint can win because it forbids shapes that fit only the training customers.</p>
+  <aside class="notes"><p>Ask: the unconstrained model scores 0.769 on grouped folds; how much would you give up for a model the planners can sign? Press 1: the constraint gained. Press 2: the north. Press 3: a second kind of constraint; the slide after next explains it. Press 4: the answer, and why.</p><p>From data/reference/d2_2.json. Do not promise that constraints always win: on another dataset the grouped score may drop a little. The decision rule is to keep a defensible constraint when its cost on grouped folds is within the fold-to-fold noise. Here there was no cost to weigh.</p></aside>
 </section>
 
-<section class="slide" data-label="Not slope" id="direction-not-slope" data-lo="LO2 LO5">
-  <div class="kicker">What a constraint cannot do</div>
-  <h2>A constraint fixes the direction, not the slope beyond the data</h2>
+<section class="slide" data-label="Far orders" id="direction-not-slope" data-lo="LO2 LO5">
+  <div class="kicker">Northern orders beyond 66 km</div>
+  <h2>Past the training distances, how close does the prediction come?</h2>
   <div class="bars mt">
     <div class="row"><span>Observed, far northern orders</span><div class="bar" style="--w:65%;--c:var(--coral)"></div><span class="val">64.7%</span></div>
-    <div class="row"><span>Monotone model</span><div class="bar" style="--w:55%"></div><span class="val">54.5%</span></div>
-    <div class="row"><span>Unconstrained model</span><div class="bar" style="--w:52%;--c:var(--cyan)"></div><span class="val">51.8%</span></div>
+    <div class="row"><span>Monotone model</span><div class="bar frag" data-frag="a" style="--w:55%"></div><span class="val frag" data-frag="a">54.5%</span></div>
+    <div class="row"><span>Unconstrained model</span><div class="bar frag" data-frag="b" style="--w:52%;--c:var(--cyan)"></div><span class="val frag" data-frag="b">51.8%</span></div>
   </div>
-  <p class="small mt">Mean late rate of northern orders beyond 66 km, observed and predicted. Past the last training distance every tree is flat.</p>
-  <aside class="notes"><p>From data/reference/d2_2.json. Both models under-predict the far north by about ten points. The constraint stops the risk from falling; it cannot make it rise faster than the training regions taught. In the north each kilometre costs more: that is the concept shift of Day 4, and only northern labels can teach it.</p></aside>
+  <p class="small mt frag" data-frag="c">A constraint fixes the direction, not the slope: past the last training distance every tree is flat.</p>
+  <aside class="notes"><p>The bars are late rates. Ask: 64.7% of these orders were late; what did the monotone model predict? Press 1: 54.5%. Press 2: the unconstrained model. Press 3: why. Both models under-predict the far north by ten points or more. The constraint stops the risk from falling; it cannot make it rise faster than the training regions taught. In the north each kilometre costs more, and only northern labels can teach that; Day 4 returns to it.</p><p>From data/reference/d2_2.json.</p></aside>
 </section>
 
-<section class="slide" data-label="Interactions" id="interaction-groups" data-lo="LO2">
+<section class="slide" data-label="Groups" id="interaction-groups" data-lo="LO2">
   <div class="kicker">The second kind of constraint</div>
-  <h2>Interaction groups decide which columns may meet inside one tree</h2>
+  <h2>Which columns may meet inside one tree?</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.2"><code class="language-python">GROUPS = [
   ["distance_km", "chilled_share",       # route
@@ -275,12 +279,11 @@ model = U.fast_lgbm(
   ["cases", "weight_kg", "lines",        # load
    "truck_util", "chilled_share"]]</code></pre>
     <ul class="bullets">
-      <li>Columns in different groups never share a tree.</li>
-      <li>Each tree reads as a story about one group.</li>
-      <li>Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.</li>
+      <li class="frag">An <dfn data-term="interaction constraint|interaction constraints|interaction groups|interaction group">interaction constraint</dfn> lists groups of columns; only columns of one group share a tree.</li>
+      <li class="frag">Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.</li>
     </ul>
   </div>
-  <aside class="notes"><p>LightGBM takes interaction_constraints as lists of column indices; a column may appear in several groups. On the far northern orders the AUC with interaction groups was 0.671 against 0.676 monotone only. The rule written in the lab: keep the monotone constraints; add interaction groups only if they win on grouped folds and on the north.</p></aside>
+  <aside class="notes"><p>Press 1: the rule and its name; each tree then reads as a story about one group. Ask: the groups had the best grouped log loss two slides ago; keep them? Press 2: not yet. On the far northern orders the AUC with interaction groups was 0.671 against 0.676 monotone only. The rule written in the lab: keep the monotone constraints; add interaction groups only if they win on grouped folds and on the north.</p><p>LightGBM takes interaction_constraints as lists of column indices; a column may appear in several groups.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -310,81 +313,81 @@ model = U.fast_lgbm(
   <div class="kicker">A new target: hours late</div>
   <h2>One target, three decisions, three different numbers</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Finance</h4><p class="small mb0">Next quarter's penalty budget: a <b>total</b>, so the mean.</p></div>
-    <div class="card c-cyan"><h4>Sales</h4><p class="small mb0">A delay quote the order beats nine times in ten: the <b>0.9 quantile</b>.</p></div>
-    <div class="card c-coral"><h4>Dashboard</h4><p class="small mb0">The delay of a typical order: the <b>median</b>.</p></div>
+    <div class="card c-teal"><h4>Finance</h4><p class="small mb0">Next quarter's penalty budget. <span class="frag" data-frag="a">A total, so the <b>mean</b>.</span></p></div>
+    <div class="card c-cyan"><h4>Sales</h4><p class="small mb0">A delay quote that most orders beat. <span class="frag" data-frag="b">Nine in ten: the 0.9 <dfn data-term="quantile|quantiles">quantile</dfn>, the value 90% of orders stay within.</span></p></div>
+    <div class="card c-coral"><h4>Dashboard</h4><p class="small mb0">The delay of a typical order. <span class="frag" data-frag="c">The <b>median</b>: half the orders are above it.</span></p></div>
   </div>
-  <p class="small mt">Hours late is 0 for 82% of orders; the median is 0 h, the 90th percentile 7.6 h, and the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.</p>
-  <aside class="notes"><p>Hours late is delivery hours minus promised hours, zero when on time, capped at 48 by the contract (U.hours_late). The penalty rate is synthetic. Lab 2.3 trains on 15,000 orders of known customers and tests on all 14,289 orders of the 300 held-out customers. Ask: which of the three numbers would you get from a model fitted "to minimise error"? It depends which error.</p></aside>
+  <p class="small mt">Hours late is 0 for 82% of orders; the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.</p>
+  <aside class="notes"><p>For each team ask: which one number answers it? Press 1: finance. Press 2: sales. Press 3: the dashboard. The median here is 0 h and the 90th percentile 7.6 h, so the three numbers are far apart. Then ask: which of the three would you get from a model fitted "to minimise error"? It depends which error; the next slide shows how.</p><p>Hours late is delivery hours minus promised hours, zero when on time, capped at 48 by the contract (U.hours_late). The penalty rate is synthetic. Lab 2.3 trains on 15,000 orders of known customers and tests on all 14,289 orders of the 300 held-out customers.</p></aside>
 </section>
 
-<section class="slide" data-label="Loss to statistic" id="loss-to-statistic" data-lo="LO2">
-  <div class="kicker">The loss chooses the statistic</div>
+<section class="slide" data-label="Training goals" id="loss-to-statistic" data-lo="LO2">
+  <div class="kicker">What each loss aims at</div>
   <h2>Each loss is minimised by a different summary of the outcome</h2>
-  <table class="t small">
-    <tr><th>Objective</th><th>Estimates</th><th>On hours late</th></tr>
-    <tr><td>Squared error</td><td>the mean</td><td>can predict below zero</td></tr>
-    <tr><td>Absolute error</td><td>the median</td><td>predicts about 0 for most orders</td></tr>
-    <tr><td>Poisson deviance, log link</td><td>the mean</td><td>never below zero; effects multiply</td></tr>
-    <tr><td>Pinball loss at 0.9</td><td>the 0.9 quantile</td><td>a quote beaten nine times in ten</td></tr>
-    <tr><td>Tweedie, power 1 to 2</td><td>the mean</td><td>a mass at zero plus a positive amount</td></tr>
+  <div class="callout recap small"><b>Recap.</b> <dfn data-term="Poisson deviance|Poisson">Poisson deviance</dfn> is the error measure of a regression for counts, fitted on a log scale.</div>
+  <table class="t small mt-s">
+    <tr><th>Loss used in training</th><th>Estimates</th><th>On hours late</th></tr>
+    <tr><td>Squared error</td><td class="frag" data-frag="a">the mean</td><td class="frag" data-frag="a">can predict below zero</td></tr>
+    <tr><td>Absolute error</td><td class="frag" data-frag="b">the median</td><td class="frag" data-frag="b">predicts about 0 for most orders</td></tr>
+    <tr><td>Poisson deviance, log link</td><td class="frag" data-frag="c">the mean</td><td class="frag" data-frag="c">never below zero; effects multiply</td></tr>
+    <tr class="frag" data-frag="d"><td><dfn data-term="pinball loss|pinball">Pinball loss</dfn> at 0.9: a miss below the outcome costs nine times a miss above</td><td>the 0.9 quantile</td><td>a quote beaten nine times in ten</td></tr>
+    <tr class="frag" data-frag="e"><td><dfn>Tweedie</dfn>, power 1 to 2</td><td>the mean</td><td>a mass at zero plus a positive amount</td></tr>
   </table>
-  <div class="callout note small mt"><b>Recall DS-301.</b> Poisson regression with a log link. Here its deviance is a boosted model's objective; Tweedie adds a mass at zero.</div>
-  <aside class="notes"><p>The pinball loss is the pre-work's newsvendor loss: tau times the shortfall when the outcome is above the forecast, one minus tau times the excess when below. In LightGBM the objectives are regression, regression_l1, poisson, quantile (with alpha) and tweedie (with tweedie_variance_power). Source: LightGBM parameters page.</p></aside>
+  <aside class="notes"><p>Before each of the first three presses ask: mean, median or something else? Press 1: squared error. Press 2: absolute error. Press 3: Poisson. Ask: which loss would give sales its quote? Press 4: the pinball loss. Press 5: Tweedie, for amounts with many zeros.</p><p>The pinball loss is tau times the shortfall when the outcome is above the forecast, one minus tau times the excess when below; it was in the pre-work. Poisson regression is recalled, not taught; depth is in DS-301. In LightGBM the objectives are regression, regression_l1, poisson, quantile (with alpha) and tweedie (with tweedie_variance_power). Source: LightGBM parameters page.</p></aside>
 </section>
 
-<section class="slide" data-label="Consistent scores" id="each-score-its-own" data-lo="LO2" data-minutes="3">
-  <div class="kicker">Lab 2.3, the course run, 14,289 orders of 300 new customers</div>
-  <h2>Each score is won by a model of its own statistic</h2>
+<section class="slide" data-label="Four scores" id="each-score-its-own" data-lo="LO2" data-minutes="3">
+  <div class="kicker">14,289 orders of 300 new customers (course run)</div>
+  <h2>Four models, four scores: is there one winner?</h2>
   <table class="t small">
-    <tr><th>Objective</th><th>Root mean squared error</th><th>Mean absolute error</th><th>Poisson deviance</th><th>Pinball loss, 0.9</th></tr>
-    <tr><td>Squared error</td><td>7.64</td><td>3.48</td><td>8.94</td><td>1.80</td></tr>
-    <tr><td>Absolute error</td><td>8.14</td><td><b>2.63</b></td><td>42.28</td><td>2.13</td></tr>
-    <tr><td>Poisson deviance</td><td><b>7.61</b></td><td>3.48</td><td><b>8.30</b></td><td>1.83</td></tr>
-    <tr><td>Quantile 0.9</td><td>10.90</td><td>5.86</td><td>12.33</td><td><b>1.45</b></td></tr>
+    <tr><th>Trained on</th><th>Root mean squared error</th><th>Mean absolute error</th><th>Poisson deviance</th><th>Pinball loss, 0.9</th></tr>
+    <tr><td>Squared error</td><td class="frag" data-frag="a">7.64</td><td class="frag" data-frag="b">3.48</td><td class="frag" data-frag="c">8.94</td><td class="frag" data-frag="d">1.80</td></tr>
+    <tr><td>Absolute error</td><td class="frag" data-frag="a">8.14</td><td class="frag" data-frag="b"><b>2.63</b></td><td class="frag" data-frag="c">42.28</td><td class="frag" data-frag="d">2.13</td></tr>
+    <tr><td>Poisson deviance</td><td class="frag" data-frag="a"><b>7.61</b></td><td class="frag" data-frag="b">3.48</td><td class="frag" data-frag="c"><b>8.30</b></td><td class="frag" data-frag="d">1.83</td></tr>
+    <tr><td>Pinball loss, 0.9</td><td class="frag" data-frag="a">10.90</td><td class="frag" data-frag="b">5.86</td><td class="frag" data-frag="c">12.33</td><td class="frag" data-frag="d"><b>1.45</b></td></tr>
   </table>
-  <p class="small mt-s">A score is <b>consistent</b> for a statistic when forecasting that statistic minimises its expected value (Gneiting, 2011).</p>
-  <aside class="notes"><p>From data/reference/d2_3.json. Both models of the mean compete on the root mean squared error and the Poisson deviance; the Poisson model wins both on new customers, because a log link suits effects that multiply. No row wins every column, so "the most accurate model" has no meaning until the decision names the statistic. Source: Gneiting, Making and Evaluating Point Forecasts, JASA 2011 (arXiv 0912.0902).</p></aside>
+  <p class="small mt-s frag" data-frag="e">No: each score is won by a model of its own statistic. A score is <dfn>consistent</dfn> for a statistic when predicting that statistic gives the best expected score.</p>
+  <aside class="notes"><p>One press for each column; before each ask which row will be lowest. Press 1: both models of the mean are close, and the Poisson model wins. Press 2: absolute error. Press 3: the Poisson deviance. Press 4: the pinball loss. Press 5: the answer and the name for a fair pair of score and statistic.</p><p>From data/reference/d2_3.json. The Poisson model wins both scores of the mean on new customers, because a log link suits effects that multiply. No row wins every column, so "the most accurate model" has no meaning until the decision names the statistic. Source: Gneiting, Making and Evaluating Point Forecasts, JASA 2011 (arXiv 0912.0902).</p></aside>
 </section>
 
 <section class="slide" data-label="Totals" id="totals-and-balance" data-lo="LO2">
-  <div class="kicker">For the budget, check the total</div>
-  <h2>The median model forecasts 31% of the penalty; the mean models about 93%</h2>
+  <div class="kicker">The finance team's question</div>
+  <h2>For the budget, add up the forecasts and check the total</h2>
   <table class="t small">
-    <tr><th>Objective</th><th>Penalty forecast, SAR</th><th>Share of actual</th><th>Training total, share</th></tr>
-    <tr><td>Squared error</td><td>992,536</td><td>0.946</td><td>1.000</td></tr>
-    <tr><td>Absolute error</td><td>323,389</td><td>0.308</td><td>0.325</td></tr>
-    <tr><td>Poisson deviance</td><td>974,222</td><td>0.928</td><td>1.001</td></tr>
-    <tr><td>Quantile 0.9</td><td>2,370,544</td><td>2.258</td><td>2.343</td></tr>
+    <tr><th>Trained on</th><th>Penalty forecast, SAR</th><th>Share of actual</th><th>Training total, share</th></tr>
+    <tr><td>Squared error</td><td class="frag" data-frag="a">992,536</td><td class="frag" data-frag="a">0.946</td><td class="frag" data-frag="a">1.000</td></tr>
+    <tr><td>Absolute error</td><td class="frag" data-frag="b">323,389</td><td class="frag" data-frag="b">0.308</td><td class="frag" data-frag="b">0.325</td></tr>
+    <tr><td>Poisson deviance</td><td class="frag" data-frag="c">974,222</td><td class="frag" data-frag="c">0.928</td><td class="frag" data-frag="c">1.001</td></tr>
+    <tr><td>Pinball loss, 0.9</td><td class="frag" data-frag="d">2,370,544</td><td class="frag" data-frag="d">2.258</td><td class="frag" data-frag="d">2.343</td></tr>
   </table>
-  <p class="small mt-s">Actual penalty on the test orders: SAR 1,049,715. On their own training rows, both mean models add up.</p>
-  <aside class="notes"><p>From data/reference/d2_3.json. A Poisson model with a log link reproduces the training total: in a generalised linear model exactly, by its score equation; in boosting nearly, because each leaf's update balances its rows. The 5 to 7% shortfall on new customers is not the loss's fault: those customers are later than the training customers. That is a shift question for Day 4, and a reason to recheck the budget each quarter.</p></aside>
+  <p class="small mt-s">Actual penalty on the test orders: SAR 1,049,715.</p>
+  <aside class="notes"><p>Press 1: squared error. Ask: the absolute-error model had the best mean absolute error; what share of the penalty will it forecast? Press 2: 31%. Press 3: the Poisson model, 93%. Press 4: the 0.9 quantile, more than double. On their own training rows both models of the mean add up.</p><p>From data/reference/d2_3.json. A Poisson model with a log link reproduces the training total: in a generalised linear model exactly, by its score equation; in boosting nearly, because each leaf's update balances its rows. The 5 to 7% shortfall on new customers is not the loss's fault: those customers are later than the training customers. That is a question for Day 4, and a reason to recheck the budget each quarter.</p></aside>
 </section>
 
-<section class="slide" data-label="Coverage" id="quote-coverage" data-lo="LO2">
-  <div class="kicker">For the promise, check coverage</div>
-  <h2>Only the 0.9-quantile model is beaten nine times in ten</h2>
+<section class="slide" data-label="The promise" id="quote-coverage" data-lo="LO2">
+  <div class="kicker">The sales team's question</div>
+  <h2>For the quote, count how often it is kept</h2>
   <div class="bars mt">
-    <div class="row"><span>Quantile 0.9</span><div class="bar" style="--w:90%"></div><span class="val">90.0%</span></div>
-    <div class="row"><span>Poisson deviance</span><div class="bar" style="--w:86%;--c:var(--coral)"></div><span class="val">85.9%</span></div>
-    <div class="row"><span>Squared error</span><div class="bar" style="--w:82%;--c:var(--coral)"></div><span class="val">82.1%</span></div>
-    <div class="row"><span>Absolute error</span><div class="bar" style="--w:82%;--c:var(--coral)"></div><span class="val">81.5%</span></div>
+    <div class="row"><span>Pinball loss, 0.9</span><div class="bar frag" data-frag="a" style="--w:90%"></div><span class="val frag" data-frag="a">90.0%</span></div>
+    <div class="row"><span>Poisson deviance</span><div class="bar frag" data-frag="b" style="--w:86%;--c:var(--coral)"></div><span class="val frag" data-frag="b">85.9%</span></div>
+    <div class="row"><span>Squared error</span><div class="bar frag" data-frag="b" style="--w:82%;--c:var(--coral)"></div><span class="val frag" data-frag="b">82.1%</span></div>
+    <div class="row"><span>Absolute error</span><div class="bar frag" data-frag="b" style="--w:82%;--c:var(--coral)"></div><span class="val frag" data-frag="b">81.5%</span></div>
   </div>
-  <p class="small mt">Share of new customers' orders delivered within the predicted delay. A mean is not a promise.</p>
-  <aside class="notes"><p>From data/reference/d2_3.json. The mean models cover 82 to 86% only because 82% of orders are on time anyway; on late orders they under-promise badly. The quantile model is the one to quote. It is also the most expensive budget: 2.26 times the actual penalty, which is why one model cannot serve both teams.</p></aside>
+  <p class="small mt">Share of new customers' orders delivered within the predicted delay. <span class="frag" data-frag="c">This share is the <dfn>coverage</dfn>. A mean is not a promise.</span></p>
+  <aside class="notes"><p>Press 1: the model trained for this quote. Ask: the other three were not trained for it; how often would their quotes be kept? Press 2: 82 to 86%. Press 3: the name and the lesson.</p><p>From data/reference/d2_3.json. The mean models cover 82 to 86% only because 82% of orders are on time anyway; on late orders they under-promise badly. The quantile model is the one to quote. It is also the most expensive budget: 2.26 times the actual penalty, which is why one model cannot serve both teams.</p></aside>
 </section>
 
 <section class="slide" data-label="Which model" id="model-for-decision" data-lo="LO2">
-  <div class="kicker">The rule Lab 2.3 writes</div>
+  <div class="kicker">From decision to model</div>
   <h2>Ask "accurate for which decision?" before "which model is best?"</h2>
   <table class="t small">
     <tr><th>Decision</th><th>Model</th><th>Evidence on new customers</th></tr>
-    <tr><td>Quarterly penalty budget</td><td>Poisson deviance</td><td>best deviance, never negative, 93% of the total</td></tr>
-    <tr><td>Delay quoted to a customer</td><td>Quantile 0.9</td><td>beaten on 90.0% of orders</td></tr>
-    <tr><td>Typical delay on a dashboard</td><td>Absolute error</td><td>best mean absolute error, 2.63 h</td></tr>
+    <tr><td>Quarterly penalty budget</td><td class="frag" data-frag="a">Poisson deviance</td><td class="frag" data-frag="a">best deviance, never negative, 93% of the total</td></tr>
+    <tr><td>Delay quoted to a customer</td><td class="frag" data-frag="b">Pinball loss, 0.9</td><td class="frag" data-frag="b">beaten on 90.0% of orders</td></tr>
+    <tr><td>Typical delay on a dashboard</td><td class="frag" data-frag="c">Absolute error</td><td class="frag" data-frag="c">best mean absolute error, 2.63 h</td></tr>
   </table>
-  <div class="callout warn small mt"><b>Three models, one target.</b> Each is checked with its own score, and each has its own monitoring.</div>
-  <aside class="notes"><p>The squared-error model is a defensible second choice for the budget: it was within 2 points of the Poisson model on the total, but 4.3% of its predictions were below zero hours. Ask the room what they would monitor for each model: the total for the budget model, coverage for the quote model.</p></aside>
+  <div class="callout warn small mt frag" data-frag="d"><b>Three models, one target.</b> Each has its own score and its own monitoring.</div>
+  <aside class="notes"><p>This slide gathers the last three on purpose: have the room name the model and its evidence for each row before you press. Presses 1 to 3: the rows. Press 4: the price of it. Ask what they would monitor for each model: the total for the budget model, coverage for the quote model.</p><p>The squared-error model is a defensible second choice for the budget: it was within 2 points of the Poisson model on the total, but 4.3% of its predictions were below zero hours.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO2">
@@ -411,88 +414,91 @@ model = U.fast_lgbm(
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Candidates" id="four-table-candidates" data-lo="LO3">
-  <div class="kicker">Recall DS-304, then four table models</div>
-  <h2>DS-304 found a simple average hard to beat; these four candidates are not equal</h2>
+  <div class="kicker">Four models for the same orders</div>
+  <h2>Each candidate predicts every order. How should we combine them?</h2>
   <table class="t small">
     <tr><th>Candidate</th><th>Out-of-fold log loss</th><th>Out-of-fold AUC</th><th>Seconds</th></tr>
-    <tr><td>Boosted trees, Day 1's configuration</td><td>0.358</td><td>0.782</td><td>20</td></tr>
-    <tr><td>Logistic regression</td><td>0.403</td><td>0.734</td><td>2</td></tr>
-    <tr><td>Nearest neighbours, 75</td><td>0.402</td><td>0.737</td><td>34</td></tr>
-    <tr><td>Pretrained slot, supplied</td><td>0.377</td><td>0.767</td><td>96</td></tr>
+    <tr><td>Boosted trees, Day 1's configuration</td><td class="frag" data-frag="a">0.358</td><td class="frag" data-frag="a">0.782</td><td class="frag" data-frag="b">20</td></tr>
+    <tr><td>Logistic regression</td><td class="frag" data-frag="a">0.403</td><td class="frag" data-frag="a">0.734</td><td class="frag" data-frag="b">2</td></tr>
+    <tr><td>Nearest neighbours, 75</td><td class="frag" data-frag="a">0.402</td><td class="frag" data-frag="a">0.737</td><td class="frag" data-frag="b">34</td></tr>
+    <tr><td>Pretrained slot, supplied</td><td class="frag" data-frag="a">0.377</td><td class="frag" data-frag="a">0.767</td><td class="frag" data-frag="b">96</td></tr>
   </table>
-  <p class="small mt-s">Lab 2.4: 8,000 training orders, the same five folds grouped by customer. Seconds cover five folds and a refit.</p>
-  <aside class="notes"><p>From data/reference/d2_4.json. DS-304 owns combining forecasts by averaging; recall it in one line. The pretrained slot's predictions are supplied in data/reference/stack_pretrained.csv.gz, written by the course's run with the stand-in on these exact folds, so the lab needs no download; its seconds come from stack_pretrained.json. The out-of-fold predictions are correlated from 0.71 to 0.90: the pretrained slot is closest to the boosted model.</p></aside>
+  <p class="small mt-s frag" data-frag="c">A simple average suits models of similar quality. These are not equal, so a second model learns their weights: <dfn data-term="stacking|stack|stacks|stacked">stacking</dfn>.</p>
+  <aside class="notes"><p>Press 1: the scores. Press 2: what each costs, for five folds and a refit. Ask: would you give all four the same weight? Press 3: the alternative, and its name.</p><p>From data/reference/d2_4.json: 8,000 training orders, the same five folds grouped by customer. For forecasts of similar quality a simple average is hard to beat; depth is in DS-304. The pretrained slot's predictions are supplied in data/reference/stack_pretrained.csv.gz, written by the course's run with the stand-in on these exact folds, so the lab needs no download; its seconds come from stack_pretrained.json. The out-of-fold predictions are correlated from 0.71 to 0.90: the pretrained slot is closest to the boosted model.</p></aside>
 </section>
 
-<section class="slide" data-label="Out of fold" id="oof-rule" data-lo="LO3">
+<section class="slide" data-label="The rule" id="oof-rule" data-lo="LO3">
   <div class="kicker">The rule that keeps a stack honest</div>
-  <h2>The stacker learns only from predictions on rows the models did not see</h2>
+  <h2>The weights are learned only from predictions on rows the models did not see</h2>
   <div class="flow">
     <div class="step c-navy"><b>Folds</b>five, grouped by customer</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Out of fold</b>each model predicts its unseen fold</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Stacker</b>fitted on those four columns</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Refit</b>members on all rows for new orders</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Out of fold</b>each model predicts its unseen fold</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Stacker</b>the second model, fitted on those four columns</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Refit</b>members on all rows for new orders</div>
   </div>
-  <div class="callout warn small mt"><b>The leak.</b> A stacker fitted on in-sample predictions rewards the model that memorises most.</div>
-  <aside class="notes"><p>This is Wolpert's stacked generalisation: the level-one learner sees predictions made without the rows' own labels. scikit-learn's StackingClassifier does the same with cross_val_predict and a logistic regression on top. The folds are grouped by customer for the same reason as on Day 1: a customer on both sides lets a memorising model look good out of fold. Sources: Wolpert (1992); Breiman (1996).</p></aside>
+  <div class="callout warn small mt frag" data-frag="d"><b>The leak.</b> A stacker fitted on predictions for rows the members trained on (in-sample) rewards the model that memorises most.</div>
+  <aside class="notes"><p>Press 1: out-of-fold predictions, four columns. Press 2: the stacker learns from them. Press 3: the members are refitted for use. Ask: if we skipped the folds and used predictions on the training rows, which member would get the largest weight? Press 4: the one that memorises most.</p><p>This is Wolpert's stacked generalisation: the level-one learner sees predictions made without the rows' own labels. scikit-learn's StackingClassifier does the same with cross_val_predict and a logistic regression on top. The folds are grouped by customer for the same reason as on Day 1: a customer on both sides lets a memorising model look good out of fold. Sources: Wolpert (1992); Breiman (1996).</p></aside>
 </section>
 
 <section class="slide" data-label="Stacker" id="stacker-on-logits" data-lo="LO3">
-  <div class="kicker">The stacker of Lab 2.4</div>
-  <h2>A logistic regression on the four logits, fitted on the judged loss</h2>
+  <div class="kicker">Inside the stacker</div>
+  <h2>A small logistic regression, fitted on the loss we are judged by</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)  # out-of-fold (OOF), 8,000 x 4
+    <div class="stack">
+      <p class="small mb0">The <dfn data-term="logit|logits">logit</dfn> of a probability p is log(p / (1 - p)): a score with no lower or upper limit.</p>
+      <pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)     # out-of-fold (OOF), 8,000 x 4
 p = sigmoid(b + z @ w)          # b free, w >= 0
-minimize(log_loss(y, p),        # the wholesaler's judged loss
+minimize(log_loss(y, p),        # the judged loss
          method="L-BFGS-B",
          bounds=[(None, None)] + [(0, None)] * 4)</code></pre>
+    </div>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Why logits</h4><p class="small mb0">The stacker can sharpen or soften the members, as calibration does.</p></div>
-      <div class="card c-cyan flat"><h4>Why weights of zero or more</h4><p class="small mb0">A negative weight bets against a model; such bets rarely survive new data.</p></div>
+      <div class="card c-teal flat frag"><h4>Why logits</h4><p class="small mb0">The stacker can sharpen or soften the members' probabilities.</p></div>
+      <div class="card c-cyan flat frag"><h4>Why weights of zero or more</h4><p class="small mb0">A negative weight bets against a model; such bets rarely survive new data.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Breiman's stacked regressions found that non-negative weights were needed for stacking to work reliably. The judged loss is log loss because the wholesaler's memo uses the probabilities, not only the ranking. Fitting on AUC would ignore calibration.</p></aside>
+  <aside class="notes"><p>Read the code line by line. Press 1: what the logits allow. Ask: the bounds keep every weight at zero or more; what would a negative weight mean? Press 2: a bet against a model.</p><p>Breiman's stacked regressions found that non-negative weights were needed for stacking to work reliably. The judged loss is log loss because the wholesaler's memo uses the probabilities, not only the ranking. Fitting on AUC would ignore whether the probabilities are right.</p></aside>
 </section>
 
 <section class="slide" data-label="Weights" id="stack-weights" data-lo="LO3">
-  <div class="kicker">Lab 2.4, the course run</div>
-  <h2>The stacker kept the boosted model and gave the other three almost nothing</h2>
+  <div class="kicker">What the stacker learned (course run)</div>
+  <h2>How much weight did each member earn?</h2>
   <div class="bars mt">
-    <div class="row"><span>Boosted trees</span><div class="bar" style="--w:95%"></div><span class="val">0.949</span></div>
-    <div class="row"><span>Pretrained slot</span><div class="bar" style="--w:7%;--c:var(--cyan)"></div><span class="val">0.072</span></div>
-    <div class="row"><span>Logistic regression</span><div class="bar" style="--w:5%;--c:var(--cyan)"></div><span class="val">0.051</span></div>
-    <div class="row"><span>Nearest neighbours</span><div class="bar" style="--w:2%;--c:var(--cyan)"></div><span class="val">0.018</span></div>
+    <div class="row"><span>Boosted trees</span><div class="bar frag" data-frag="a" style="--w:95%"></div><span class="val frag" data-frag="a">0.949</span></div>
+    <div class="row"><span>Pretrained slot</span><div class="bar frag" data-frag="b" style="--w:7%;--c:var(--cyan)"></div><span class="val frag" data-frag="b">0.072</span></div>
+    <div class="row"><span>Logistic regression</span><div class="bar frag" data-frag="b" style="--w:5%;--c:var(--cyan)"></div><span class="val frag" data-frag="b">0.051</span></div>
+    <div class="row"><span>Nearest neighbours</span><div class="bar frag" data-frag="b" style="--w:2%;--c:var(--cyan)"></div><span class="val frag" data-frag="b">0.018</span></div>
   </div>
-  <p class="small mt">Weights on the logits; intercept +0.162. The weaker models add little the boosted model does not already know.</p>
-  <aside class="notes"><p>From data/reference/d2_4.json. Weights on logits do not need to sum to one. Ask the room why the pretrained slot, second best on its own, earns so little: its predictions correlate 0.90 with the boosted model's, so it repeats what the stack already has.</p></aside>
+  <p class="small mt frag" data-frag="c">The weaker models add little that the boosted model does not already know.</p>
+  <aside class="notes"><p>Ask for four weights on paper; on its own, the pretrained slot was second best. Press 1: the boosted trees. Press 2: the other three. Ask why the pretrained slot earns so little. Press 3: its predictions correlate 0.90 with the boosted model's, so it repeats what the stack already has.</p><p>From data/reference/d2_4.json. Weights on logits do not need to sum to one; the intercept is +0.162.</p></aside>
 </section>
 
-<section class="slide" data-label="The test" id="stack-on-new-customers" data-lo="LO3" data-minutes="3">
-  <div class="kicker">Lab 2.4, 14,289 orders of 300 new customers</div>
-  <h2>The stack's gain sits inside its interval; the average is clearly worse</h2>
+<section class="slide" data-label="New customers" id="stack-on-new-customers" data-lo="LO3" data-minutes="3">
+  <div class="kicker">14,289 orders of 300 new customers</div>
+  <h2>Which of the three would you run?</h2>
   <table class="t small">
     <tr><th>Method</th><th>Log loss</th><th>AUC</th><th>Minus best single, 95% interval</th><th>Seconds</th></tr>
     <tr><td>Best single: boosted trees</td><td>0.3828</td><td>0.7830</td><td></td><td>20</td></tr>
-    <tr><td>Simple average of four</td><td>0.3946</td><td>0.7769</td><td>+0.0117 (+0.0051 to +0.0188)</td><td>152</td></tr>
-    <tr><td>Stack of four</td><td>0.3818</td><td>0.7845</td><td>-0.0010 (-0.0021 to +0.0002)</td><td>152</td></tr>
+    <tr><td>Simple average of four</td><td class="frag" data-frag="a">0.3946</td><td class="frag" data-frag="a">0.7769</td><td class="frag" data-frag="a">+0.0117 (+0.0051 to +0.0188)</td><td class="frag" data-frag="a">152</td></tr>
+    <tr><td>Stack of four</td><td class="frag" data-frag="b">0.3818</td><td class="frag" data-frag="b">0.7845</td><td class="frag" data-frag="b">-0.0010 (-0.0021 to +0.0002)</td><td class="frag" data-frag="b">152</td></tr>
   </table>
-  <p class="small mt-s">Intervals from 2,000 resamples of whole customers. Verdict: keep the single model.</p>
-  <aside class="notes"><p>From data/reference/d2_4.json. The bootstrap resamples customers, not orders, because one customer's orders share its habits (U.customer_bootstrap). The stack's gain is about 0.3% of the log loss, the interval touches zero, and the stack runs four models instead of one. The average gives two weak models half the weight, so it loses clearly. Run times are from the course laptop under load; the ratio matters more than the seconds.</p></aside>
+  <p class="small mt-s frag" data-frag="c">The single model: the average is clearly worse, and the stack's gain sits inside its interval.</p>
+  <aside class="notes"><p>Start from the single model. Press 1: the average; it gives two weak models half the weight. Press 2: the stack. Now take votes on the heading: the numbers are on screen, the verdict is not. Press 3: the verdict.</p><p>From data/reference/d2_4.json. The intervals come from 2,000 bootstrap resamples of whole customers, not orders, because one customer's orders share its habits (U.customer_bootstrap). The stack's gain is about 0.3% of the log loss, the interval touches zero, and the stack runs four models instead of one. Run times are from the course laptop under load; the ratio matters more than the seconds.</p></aside>
 </section>
 
 <section class="slide" data-label="When it pays" id="when-stacking-pays" data-lo="LO3 LO6">
   <div class="kicker">The decision</div>
   <h2>A stack earns its place only when three things hold</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Different errors</h4><p class="small mb0">Candidates close in quality whose mistakes fall on different orders.</p></div>
-    <div class="card c-cyan flat"><h4>A real gain</h4><p class="small mb0">Beyond its interval, on the set where the model will be used.</p></div>
-    <div class="card c-coral flat"><h4>Worth its cost</h4><p class="small mb0">Every member fitted, run, monitored and licensed every cycle.</p></div>
+    <div class="card c-teal flat frag"><h4>Different errors</h4><p class="small mb0">Candidates close in quality whose mistakes fall on different orders.</p></div>
+    <div class="card c-cyan flat frag"><h4>A real gain</h4><p class="small mb0">Beyond its interval, on the set where the model will be used.</p></div>
+    <div class="card c-coral flat frag"><h4>Worth its cost</h4><p class="small mb0">Every member fitted, run, monitored and licensed every cycle.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Here.</b> Keep the boosted model alone. Rerun the stack when the real pretrained model fills its slot.</div>
-  <aside class="notes"><p>Ask participants to write the stacking decision in one sentence for the head of supply planning. A good sentence names the gain, its interval and the run time. The pretrained slot was the stand-in: a real tabular foundation model may err differently, which is the one reason to rerun.</p></aside>
+  <div class="callout tip small mt frag"><b>Here.</b> Keep the boosted model alone. Rerun the stack when the real pretrained model fills its slot.</div>
+  <aside class="notes"><p>Presses 1 to 3: the conditions; after each, have the room say whether our stack met it. Press 4: the decision. Then each participant writes it in one sentence for the head of supply planning: the gain, its interval and the run time, all on the last slide.</p><p>The pretrained slot was the stand-in: a real tabular foundation model may err differently, which is the one reason to rerun.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">
@@ -520,20 +526,19 @@ minimize(log_loss(y, p),        # the wholesaler's judged loss
   <div class="kicker">Day 2 · Three things to keep</div>
   <h2>A stronger model counts only where it will be used</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>No label inside a feature</h4><p class="small mb0">Target statistics out of fold; new customers routed.</p></div>
-    <div class="card c-cyan"><h4>Directions and statistics</h4><p class="small mb0">Constraints a planner signs; the loss the decision names.</p></div>
-    <div class="card c-coral"><h4>Gains pay or go</h4><p class="small mb0">A stack beats its interval and its run time, or it stays off.</p></div>
+    <div class="card c-teal frag"><h4>No label inside a feature</h4><p class="small mb0">Target statistics out of fold; new customers routed.</p></div>
+    <div class="card c-cyan frag"><h4>Directions and statistics</h4><p class="small mb0">Constraints a planner signs; the loss the decision names.</p></div>
+    <div class="card c-coral frag"><h4>Gains pay or go</h4><p class="small mb0">A stack beats its interval and its run time, or it stays off.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant to write one sentence for the head of supply planning: which of today's four changes they would put into production, and the evidence. The capstone's fair comparison and ensemble criteria use exactly these tests.</p></aside>
+  <aside class="notes"><p>Ask each participant to write one sentence for the head of supply planning: which of today's four changes they would put into production, and the evidence. Then press three times and compare. The capstone's fair comparison and ensemble criteria use exactly these tests.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>From forecast to order</h2>
-  <p class="lead">Supplied quantile forecasts become orders, a truck plan, a regret ranking of forecasters and a stress test.</p>
+  <p class="lead">Supplied quantile forecasts become orders and a truck plan, and each forecaster is judged by what its orders cost.</p>
   <ul class="bullets">
-    <li>Revisit the pre-work on newsvendor logic and linear programmes.</li>
-    <li>Today's pinball loss returns tomorrow as the newsvendor's cost.</li>
+    <li>Revisit the pre-work on order quantities and on planning under limits.</li>
   </ul>
-  <aside class="notes"><p>Day 3 uses PuLP with the HiGHS solver; both install with the course environment and in Colab from requirements-colab.txt. The forecasts are supplied: DS-304 owns how they are made.</p></aside>
+  <aside class="notes"><p>The pre-work topics are newsvendor logic and simple linear programmes. Today's pinball loss returns tomorrow as a cost. Day 3 uses PuLP with the HiGHS solver; both install with the course environment and in Colab from requirements-colab.txt. The forecasts are supplied; how they are made is DS-304's subject.</p></aside>
 </section>
