@@ -61,7 +61,7 @@ print(f"train {(~is_cal).sum():,} | calibration {is_cal.sum():,} orders | north 
 # %% [markdown]
 # ## 1 · Split conformal on old depots (6')
 #
-# Recap of DS-305: with n calibration scores, the interval half-width is the ⌈(n+1)(1-α)⌉-th smallest score.
+# Recap: with n calibration scores, the interval half-width is the ⌈(n+1)(1-α)⌉-th smallest score.
 # If calibration and new orders are exchangeable, the interval holds at least 90% of the time.
 #
 # ✏️ **Exercise** · Return the half-width `q` from the calibration scores.

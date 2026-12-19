@@ -6,7 +6,7 @@
 # Four models predict late deliveries: the tuned boosted model of Day 1, a logistic regression, a
 # nearest-neighbour vote and the pretrained tabular slot of Day 1. The pretrained slot's predictions are
 # **supplied**, out of fold and on the test orders, so nothing downloads and the lab runs on a laptop CPU.
-# DS-304 showed that a simple average of forecasts is hard to beat. Here you learn weights instead, on
+# For forecasts of similar quality, a simple average is hard to beat. Here you learn weights instead, on
 # out-of-fold predictions, and test them on customers no model saw. The gain must beat its interval and pay
 # for running four models.
 #
@@ -248,7 +248,7 @@ U.save_reference("d2_4", {"answered_by": sup_info["model"], "n_train": len(train
 #
 # 1. Why are the weights fitted on out-of-fold predictions and not on predictions of the refitted models?
 # 2. The stack's test log loss is 0.0010 lower, with an interval from -0.0021 to +0.0002. What do you recommend?
-# 3. Why is the simple average worse than the best single model here, when DS-304 found it hard to beat?
+# 3. Why is the simple average worse than the best single model here, when it is hard to beat for models of similar quality?
 #
 # <details><summary>Answers</summary>
 #
