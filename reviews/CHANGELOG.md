@@ -4,6 +4,7 @@
 
 - Changed: pacing of every day. Answers, results and rules now appear step by step after the question they answer; terms are defined once, where they are first needed, and listed under `terms` in `course.json`. New day 1 slides `course-map` and `course-assumes` (a short refresher). Slide ids, answer keys, outcomes, measured numbers and lab code are unchanged.
 - Changed: day 3's `median-costs-more` now says that the newsvendor order saves a third of the expected cost; it said that the median order costs a third more (it costs 49% more: SAR 10,592 against 7,127).
+- Changed: day 3's worked order shows the week's spread as 55.97 cases (it was rounded to 56.0, which does not give 526.6); the day 4 notes say that the predicted late rate in the north was about 13 points too low (they said 12; 43.6% against 31.0%).
 - Changed: text of Labs 2.4 and 4.3 and of the capstone README no longer refers to other courses.
 
 ## 2027.2.0 (2026-12-14)

@@ -91,27 +91,27 @@
   <aside class="notes"><p>Ask for a number. Press 1: 0.894. Ask: should we drop the column, then? Press 2: without it the score is 0.853, so the naive column still helps. That is why the leak survives in practice: the model looks good and is good, only less good than promised. The promise is what goes into the memo.</p><p>From data/reference/d2_1.json. Random folds are the right scheme for this question, "a known customer orders again", because the deployment meets the same customers.</p></aside>
 </section>
 
-<section class="slide" data-label="Two repairs" id="shrink-and-fold" data-lo="LO2">
-  <div class="kicker">Two repairs, used together</div>
-  <h2>One repair for thin customers, one for the leak</h2>
+<section class="slide" data-label="The repair" id="shrink-and-fold" data-lo="LO2">
+  <div class="kicker">The same column, repaired</div>
+  <h2>How do we repair each customer's late rate?</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <p class="small mb0 frag" data-frag="a"><dfn data-term="shrinkage|shrink|shrinks|shrunk">Shrinkage</dfn> pulls a thin customer's rate toward the overall rate.</p>
-      <pre class="code s frag" data-frag="a" data-file="Lab 2.1"><code class="language-python"># prior: overall late rate, 0.173
+      <p class="small mb0 frag" data-frag="a"><dfn data-term="shrinkage|shrink|shrinks|shrunk">Shrinkage</dfn> pulls each customer's rate toward the overall rate.</p>
+      <div class="frag" data-frag="a"><pre class="code s" data-file="Lab 2.1"><code class="language-python"># prior: overall late rate, 0.173
 # m = 20: a weight in orders
-rate = (late + m * prior) / (orders + m)</code></pre>
+rate = (late + m * prior) / (orders + m)</code></pre></div>
       <div class="card c-teal flat frag" data-frag="b"><h4>One order, late</h4><p class="small mb0">(1 + 20 × 0.173) / 21 = 0.212, not 1.000.</p></div>
-      <div class="card c-cyan flat frag" data-frag="c"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / 60 = 0.158, near its own 0.150.</p></div>
+      <div class="card c-cyan flat frag" data-frag="c"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / 60 = 0.158, near its own 0.150. Thin customers move most.</p></div>
     </div>
     <div class="stack">
-      <p class="small mb0 frag" data-frag="d"><dfn data-term="out of fold|out-of-fold">Out of fold</dfn>: a row's rate comes from the other folds only.</p>
-      <pre class="code s frag" data-frag="d" data-file="Lab 2.1"><code class="language-python">for fit_rows, own_rows in folds:
+      <p class="small mb0 frag" data-frag="d"><dfn data-term="out of fold|out-of-fold">Out of fold</dfn>: a row's rate comes from the other folds only, so without its own label.</p>
+      <div class="frag" data-frag="d"><pre class="code s" data-file="Lab 2.1"><code class="language-python">for fit_rows, own_rows in folds:
     r = rates(train[fit_rows])
     col[own_rows] = r[customer[own_rows]]
-# new rows: all training rows; unseen customer: the prior</code></pre>
+# new rows: all training rows; unseen customer: the prior</code></pre></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: the formula. Ask the room to work out the rate of C-0412, the customer with one late order. Press 2: 0.212. Ask: will forty orders move as far? Press 3: hardly. Ask: has the leak gone? No: a shrunk rate still contains the row's label. Press 4: the second repair. Out of fold alone would leave thin customers noisy, so the two are used together.</p><p>The prior is the training late rate, 0.173. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
+  <aside class="notes"><p>Press 1: the formula. Ask the room to work out the rate of C-0412, the customer with one late order. Press 2: 0.212. Ask: will forty orders move as far? Press 3: hardly; thin customers move most. Ask: has the leak of C-0412 gone? No: a shrunk rate still contains the row's own label. Press 4: the second repair, which removes it. Out of fold alone would leave thin customers noisy, so the two are used together.</p><p>The prior is the training late rate, 0.173. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
 </section>
 
 <section class="slide" data-label="Three test sets" id="encoding-three-sets" data-lo="LO2" data-minutes="3">
@@ -314,11 +314,11 @@ model = U.fast_lgbm(
   <h2>One target, three decisions, three different numbers</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>Finance</h4><p class="small mb0">Next quarter's penalty budget. <span class="frag" data-frag="a">A total, so the <b>mean</b>.</span></p></div>
-    <div class="card c-cyan"><h4>Sales</h4><p class="small mb0">A delay quote that most orders beat. <span class="frag" data-frag="b">Nine in ten: the 0.9 <dfn data-term="quantile|quantiles">quantile</dfn>, the value 90% of orders stay within.</span></p></div>
-    <div class="card c-coral"><h4>Dashboard</h4><p class="small mb0">The delay of a typical order. <span class="frag" data-frag="c">The <b>median</b>: half the orders are above it.</span></p></div>
+    <div class="card c-cyan"><h4>Sales</h4><p class="small mb0">A delay quote that most orders beat. <span class="frag" data-frag="b">Nine in ten: the 0.9 <dfn data-term="quantile|quantiles">quantile</dfn>, the value 90% of orders stay within: 7.6 h.</span></p></div>
+    <div class="card c-coral"><h4>Dashboard</h4><p class="small mb0">The delay of a typical order. <span class="frag" data-frag="c">The <b>median</b>, the middle order: 0 h, because 82% are on time.</span></p></div>
   </div>
-  <p class="small mt">Hours late is 0 for 82% of orders; the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.</p>
-  <aside class="notes"><p>For each team ask: which one number answers it? Press 1: finance. Press 2: sales. Press 3: the dashboard. The median here is 0 h and the 90th percentile 7.6 h, so the three numbers are far apart. Then ask: which of the three would you get from a model fitted "to minimise error"? It depends which error; the next slide shows how.</p><p>Hours late is delivery hours minus promised hours, zero when on time, capped at 48 by the contract (U.hours_late). The penalty rate is synthetic. Lab 2.3 trains on 15,000 orders of known customers and tests on all 14,289 orders of the 300 held-out customers.</p></aside>
+  <p class="small mt">The contract caps hours late at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.</p>
+  <aside class="notes"><p>For each team ask: which one number answers it? Press 1: finance. Press 2: sales, 7.6 h. Press 3: the dashboard, 0 h: only 18% of orders are late, so the middle one is on time. The mean is 2.8 h, so the three numbers are far apart. Then ask: which of the three would you get from a model fitted "to minimise error"? It depends which error; the next slide shows how.</p><p>Hours late is delivery hours minus promised hours, zero when on time, capped at 48 by the contract (U.hours_late). The penalty rate is synthetic. Lab 2.3 trains on 15,000 orders of known customers and tests on all 14,289 orders of the 300 held-out customers.</p></aside>
 </section>
 
 <section class="slide" data-label="Training goals" id="loss-to-statistic" data-lo="LO2">
@@ -449,11 +449,11 @@ model = U.fast_lgbm(
   <div class="cols cols-2">
     <div class="stack">
       <p class="small mb0">The <dfn data-term="logit|logits">logit</dfn> of a probability p is log(p / (1 - p)): a score with no lower or upper limit.</p>
-      <pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)     # out-of-fold (OOF), 8,000 x 4
+      <div><pre class="code s" data-file="Lab 2.4"><code class="language-python">z = logit(OOF)     # out-of-fold (OOF), 8,000 x 4
 p = sigmoid(b + z @ w)          # b free, w >= 0
 minimize(log_loss(y, p),        # the judged loss
          method="L-BFGS-B",
-         bounds=[(None, None)] + [(0, None)] * 4)</code></pre>
+         bounds=[(None, None)] + [(0, None)] * 4)</code></pre></div>
     </div>
     <div class="stack">
       <div class="card c-teal flat frag"><h4>Why logits</h4><p class="small mb0">The stacker can sharpen or soften the members' probabilities.</p></div>

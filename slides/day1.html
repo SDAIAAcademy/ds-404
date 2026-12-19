@@ -42,11 +42,11 @@
 
 <section class="slide" data-label="Setup" id="where-models-run">
   <div class="kicker">Lab environment</div>
-  <h2>Pretrained models run in Colab; on a laptop a labelled stand-in answers</h2>
+  <h2>The new models run in Colab; on a laptop a labelled stand-in answers</h2>
   <div class="cols cols-2">
     <ol class="bullets">
       <li>Run <code>00_setup_check.ipynb</code> before Session 1.</li>
-      <li class="frag">In <b>Colab</b>, the first cell installs the model's package and its weights download into the Colab runtime. Nothing downloads to your laptop.</li>
+      <li class="frag">In <b>Colab</b>, the first cell installs a pretrained model, one its vendor has already trained on other tables or series. Nothing downloads to your laptop.</li>
       <li class="frag">Elsewhere a <b>stand-in</b>, a simpler model, answers. Every result prints which one answered.</li>
       <li class="frag">Every lab starts from supplied files. No lab needs another lab's output.</li>
     </ol>
@@ -55,7 +55,7 @@ cd ds-404/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>Start with the setup check and the local commands. Press 1: Colab. Press 2: the stand-in. Press 3: every lab stands alone.</p><p>The stand-in is honest about itself: for tables it is a spline logistic regression averaged with a nearest-neighbour vote; for series it is a weekday profile with holiday multipliers estimated from the context. It is there so that every notebook runs on any laptop. The numbers on these slides come from the course's own run, which used the stand-in because no pretrained weights were downloaded for it: say so when you show them, and invite participants with Colab to compare. Common failures: Colab's free runtime disconnects after idling (rerun the first cell); a proxy blocks huggingface.co (use the stand-in).</p></aside>
+  <aside class="notes"><p>Start with the setup check and the local commands. Press 1: Colab, and what "pretrained" means; the model's package and its weights go into the Colab runtime. Press 2: the stand-in. Press 3: every lab stands alone.</p><p>The stand-in is honest about itself: for tables it is a spline logistic regression averaged with a nearest-neighbour vote; for series it is a weekday profile with holiday multipliers estimated from the context. It is there so that every notebook runs on any laptop. The numbers on these slides come from the course's own run, which used the stand-in because no pretrained weights were downloaded for it: say so when you show them, and invite participants with Colab to compare. Common failures: Colab's free runtime disconnects after idling (rerun the first cell); a proxy blocks huggingface.co (use the stand-in).</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">

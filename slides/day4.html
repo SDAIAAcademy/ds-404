@@ -42,7 +42,7 @@
   <div class="kicker">A test that needs no outcomes</div>
   <h2>Train a classifier to tell the old depots from the north: if it can, the inputs have shifted</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Stack</b>old orders and northern orders</div>
+    <div class="step c-navy"><b>Combine</b>old orders and northern orders</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-teal frag" data-frag="b"><b>Label</b>north = 1, old = 0</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-cyan frag" data-frag="c"><b>Classify</b>grouped by customer, out of fold</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>Read</b>AUC (area under the curve) and the features it used</div>
@@ -76,7 +76,7 @@
     <tr><td>Above 0.9</td><td class="frag" data-frag="c">most new rows have no look-alikes</td><td class="frag" data-frag="c">expect untested predictions; plan for new labels</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">No. Here a high AUC is bad news: the two sets are easy to tell apart.</p>
-  <aside class="notes"><p>Take a vote on the heading. Press 1: about 0.5. Press 2: the middle. Press 3: above 0.9. Press 4: the answer. The usual reading of AUC is reversed here, because the classifier is a detector of difference.</p><p>The bands are rules of thumb for this course, not published thresholds: say so. Lab 4.1 reads the gain of each feature to name what moved.</p></aside>
+  <aside class="notes"><p>Take a vote on the heading; the last two slides hold the pieces. Then before each row ask: at this score, what would you do with a validation made on the old depots? Press 1: about 0.5, trust it. Press 2: the middle, check the features that moved. Press 3: above 0.9, plan for new labels. Press 4: the answer to the heading. The usual reading of AUC is reversed here, because the classifier is a detector of difference.</p><p>The bands are rules of thumb for this course, not published thresholds: say so. Lab 4.1 reads the gain of each feature to name what moved.</p></aside>
 </section>
 
 <section class="slide" data-label="Extra lateness" id="label-concept" data-lo="LO5">
@@ -124,7 +124,7 @@
     <tr><td><dfn data-term="temporal split|temporal">Temporal</dfn></td><td>the last 20% of days</td><td class="frag" data-frag="c">the next months, same customers</td></tr>
     <tr><td><dfn>Region-held-out</dfn></td><td>one unseen old region</td><td class="frag" data-frag="d">a region the model has not seen</td></tr>
   </table>
-  <aside class="notes"><p>Presses 1 to 4: read each row across, from its test rows to the promise it can make. Then take a vote: which scheme will come closest to the north, and which will flatter most? Have each participant write down the AUC they expect from each scheme if the north later gives 0.763. Keep the papers for the slide after next.</p><p>Some will argue for temporal, because the north is also later in time. It still flatters: the same customers sit on both sides of the date.</p></aside>
+  <aside class="notes"><p>Presses 1 to 4: read each row across, from its test rows to the promise it can make. Then say that the north later gave an AUC of 0.763, and have each participant write down the AUC they expect each scheme to promise. Ask: which of the four will flatter most? Keep the papers for the slide after next.</p><p>Some will argue for temporal, because the north is also later in time. It still flatters: the same customers sit on both sides of the date.</p></aside>
 </section>
 
 <section class="slide" data-label="Region folds" id="region-held-out-folds" data-lo="LO5">
@@ -152,7 +152,7 @@
     <tr><td>Region-held-out</td><td class="frag" data-frag="a">0.770</td><td class="frag" data-frag="b">0.389</td><td class="frag" data-frag="b">17.9%</td><td class="frag" data-frag="b">18.3%</td></tr>
     <tr class="frag" data-frag="c"><td><b>Deployed in the north</b></td><td><b>0.763</b></td><td><b>0.618</b></td><td><b>31.0%</b></td><td><b>43.6%</b></td></tr>
   </table>
-  <p class="small mt-s frag" data-frag="d">Region-held-out came within 0.01 AUC of the north. No scheme warned that the predicted late rate would be 12 points too low.</p>
+  <p class="small mt-s frag" data-frag="d">Region-held-out came within 0.01 AUC of the north. No scheme warned that the predicted late rate would be about 13 points too low.</p>
   <aside class="notes"><p>Press 1: the four AUCs; compare them with the papers. Random and temporal promised an AUC 0.11 too high: they share customers between training and test. Press 2: log loss and late rates; in every row the predicted rate is right. Press 3: the north. The predicted rate is too low, as Session 1 showed. Press 4: the lesson.</p><p>From data/reference/d4_2.json. Grouped and region-held-out were honest about ranking. Every scheme promised a log loss near 0.39 or lower; the north had 0.62, because the late rate and the distance effect changed. No split of old data can show a shift that exists only in the new region.</p></aside>
 </section>
 
@@ -164,7 +164,7 @@
     <div class="card c-coral flat frag"><h4><dfn data-term="calibration|calibrated|recalibrate|recalibration">Calibration</dfn></h4><p class="small mb0">Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north. It did not hold.</p></div>
   </div>
   <div class="callout warn small mt frag">Use the scores to choose which orders to check. Do not set budgets from them until northern outcomes arrive.</div>
-  <aside class="notes"><p>Ask: what does each use need from the scores? Press 1: picking orders needs only their order. Press 2: a budget needs their size. Press 3: so only the first use is safe today.</p><p>From data/reference/d4_2.json. Log loss rewards both ranking and calibration, which is why it rose from about 0.39 to 0.62 while AUC barely moved. A dispatcher who checks the riskiest 10% of orders gets value from the model today; a finance team that adds the probabilities up gets a budget 12 points too low.</p></aside>
+  <aside class="notes"><p>Ask: what does each use need from the scores? Press 1: picking orders needs only their order. Press 2: a budget needs their size. Press 3: so only the first use is safe today.</p><p>From data/reference/d4_2.json. Log loss rewards both ranking and calibration, which is why it rose from about 0.39 to 0.62 while AUC barely moved. A dispatcher who checks the riskiest 10% of orders gets value from the model today; a finance team that adds the probabilities up works with a late rate about 13 points too low.</p></aside>
 </section>
 
 <section class="slide" data-label="Four segments" id="subgroup-error" data-lo="LO5 LO6">
@@ -208,12 +208,12 @@
   <div class="kicker">Intervals for one order</div>
   <h2>How can an interval promise to hold 90% of the time?</h2>
   <div class="callout recap small"><b>Recap.</b> <dfn data-term="split conformal|conformal">Split conformal</dfn> intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.</div>
-  <pre class="code s mt-s frag" data-frag="a" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
+  <div class="mt-s frag" data-frag="a"><pre class="code s" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
-q = np.sort(scores)[k - 1]                      # interval: prediction ± q</code></pre>
+q = np.sort(scores)[k - 1]                      # interval: prediction ± q</code></pre></div>
   <p class="mt-s frag" data-frag="b">The promise holds if new orders are <dfn data-term="exchangeable|exchangeability">exchangeable</dfn> with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.</p>
   <div class="callout warn small mt frag" data-frag="c">An adversarial AUC of 0.95 says the northern orders are not.</div>
-  <aside class="notes"><p>Read the recap line. Press 1: the same in three lines of code. Press 2: the condition. Ask: do the northern orders meet it? What did we measure this morning that tells us? Press 3: they do not.</p><p>The recap is all the room needs; depth is in DS-305. If the room is unsure, sort ten errors on the board and take the ninth. The intervals are on log hours, so in hours they are multiplicative: from 0.37 to 2.71 times the prediction in the course run.</p></aside>
+  <aside class="notes"><p>Read the recap line. Press 1: the same in three lines of code. Press 2: the condition. Ask: do the northern orders meet it? What did we measure this morning that tells us? Press 3: they do not.</p><p>The recap is all the room needs; depth is in DS-305. If the room is unsure, sort nine errors on the board and take the ninth: with n = 9, k is 10 × 0.9 = 9. The intervals are on log hours, so in hours they are multiplicative: from 0.37 to 2.71 times the prediction in the course run.</p></aside>
 </section>
 
 <section class="slide" data-label="Weights" id="density-ratio-weights" data-lo="LO5">
@@ -252,7 +252,7 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
     <tr><td>Hypermarket</td><td class="frag" data-frag="c">95.2%</td><td class="frag" data-frag="c">96.5%</td></tr>
     <tr><td>Institutional</td><td class="frag" data-frag="c">78.7%</td><td class="frag" data-frag="c">81.0%</td></tr>
   </table>
-  <p class="small mt-s frag" data-frag="d">Overall yes; for institutional customers no. The price is width: a median of 67 hours weighted, 61 before.</p>
+  <p class="small mt-s frag" data-frag="d">Overall yes, but HoReCa reaches only 88% and institutional customers 81%. The price is width: a median of 67 hours weighted, 61 before.</p>
   <aside class="notes"><p>The numbers are coverage. Press 1: without weights, 87.7%. Ask the heading's question. Press 2: 90.1%. Ask: is that true for every segment? Press 3: the segments. Press 4: the answer and the price.</p><p>From data/reference/d4_3.json. On four different calibration splits during the build, weighting raised coverage every time, by 2 to 5 points, but landed between 85% and 91%: one split is not the whole story. The institutional gap is concept shift, which weights cannot correct. The width is in hours on a multiplicative interval; the point model is weak, which is a separate problem from coverage.</p></aside>
 </section>
 

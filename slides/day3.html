@@ -98,8 +98,8 @@ order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))</code></pre>
     <tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
     <tr><td>1. Critical ratio</td><td class="frag" data-frag="a">14.10 / (14.10 + 1.85)</td><td class="frag" data-frag="a">0.884</td></tr>
     <tr><td>2. The week's median</td><td class="frag" data-frag="b">sum of seven daily medians</td><td class="frag" data-frag="b">459.75 cases</td></tr>
-    <tr><td>3. The week's spread</td><td class="frag" data-frag="c">daily variances added, then the square root</td><td class="frag" data-frag="c">56.0 cases</td></tr>
-    <tr><td>4. The quantile</td><td class="frag" data-frag="d">459.75 + 1.195 × 56.0 = 526.6</td><td class="frag" data-frag="d">order 527 cases</td></tr>
+    <tr><td>3. The week's spread</td><td class="frag" data-frag="c">daily variances added, then the square root</td><td class="frag" data-frag="c">55.97 cases</td></tr>
+    <tr><td>4. The quantile</td><td class="frag" data-frag="d">459.75 + 1.195 × 55.97 = 526.6</td><td class="frag" data-frag="d">order 527 cases</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="e">1.195 is the standard normal value with 88.4% below it. Expected cost: SAR 175 a week, against SAR 360 for ordering the median.</p>
   <aside class="notes"><p>Do the arithmetic with the room once, slowly, then let the lab do it for 20 products. The steps are named on screen. Before each press ask how the number is worked out: which inputs, which operation? Presses 1 to 4: the steps. Press 5: where 1.195 comes from, and what the order saves on one product.</p><p>From data/reference/d3_1.json. Second-language participants often lose the thread at step 3: say it in words, "spreads do not add; their squares do". Rounding is always up, because the order is in whole cases.</p></aside>
@@ -210,7 +210,7 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
     <tr><td>Weight of the dry-goods truck</td><td>1 kg</td><td class="frag" data-frag="c">tight because the cut was sized to fit one truck</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">Binding is not enough: a limit matters only when relaxing it lowers the cost.</p>
-  <aside class="notes"><p>All three limits are tight. Ask for votes on the heading. Press 1: the depot. Press 2: the reefers; this row is the teaching point. The solution uses both, so the limit holds with equality, yet dairy's volume needs two reefers anyway. Press 3: the truck's weight. Press 4: the rule.</p><p>Re-solving with a relaxed limit is the honest way to price a constraint in an integer programme; the dual prices of a linear relaxation can mislead when trucks are whole numbers.</p></aside>
+  <aside class="notes"><p>All three limits are tight, and the last slide already pointed at the depot. Press 1: what more depot space is worth. Ask: both reefers are on the road too; what would a third one save? Press 2: nothing; this row is the teaching point. The solution uses both, so the limit holds with equality, yet dairy's volume needs two reefers anyway. Press 3: the truck's weight. Press 4: the rule.</p><p>Re-solving with a relaxed limit is the honest way to price a constraint in an integer programme; the dual prices of a linear relaxation can mislead when trucks are whole numbers.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -359,7 +359,7 @@ daily = np.maximum(mu + scale * sd * z, 0)</code></pre>
     <div class="card c-teal flat frag"><h4>Across products 0.09</h4><p class="small mb0">Same-day errors of two products move together a little.</p></div>
     <div class="card c-cyan flat frag"><h4>Across days 0.04</h4><p class="small mb0">Within a week, one product's days are nearly independent.</p></div>
   </div>
-  <aside class="notes"><p>Scale 1 would mean the bands are right. Ask: this forecaster's 80% band held 74% of days; how much wider should it be? Press 1: about 30%. Ask for the two correlations. Press 2: products. Press 3: days. Both are small.</p><p>Say plainly that these are the stand-in's errors on synthetic data: real demand in a heatwave or before Eid usually shows stronger shared shocks, which is why the lab keeps a stress case.</p></aside>
+  <aside class="notes"><p>Scale 1 would mean the bands are right. Ask: this forecaster's 80% band held 74% of days; is the band too wide or too narrow? Press 1: too narrow. The 1.29 is measured: it is the standard deviation of the past errors, each divided by the spread its band implied. It cannot be worked out from the 74%, because it also counts how large the misses were. Ask for a guess at the two correlations. Press 2: products. Press 3: days. Both are small.</p><p>Say plainly that these are the stand-in's errors on synthetic data: real demand in a heatwave or before Eid usually shows stronger shared shocks, which is why the lab keeps a stress case.</p></aside>
 </section>
 
 <section class="slide" data-label="Bad weeks" id="stress-result" data-lo="LO4" data-minutes="3">
