@@ -255,7 +255,7 @@
             ],
             "stretch": "Count how many datasets the claim would need to hold at equal budget"
           },
-          "summary": "A benchmark win counts only at equal tuning budgets, without pretraining overlap and with an interval"
+          "summary": "Recount a vendor's benchmark wins before you believe them"
         }
       ],
       "subtitle": "A tuned baseline, a pretrained model and the curve between them"
@@ -306,7 +306,7 @@
             ],
             "stretch": "Vary the shrinkage weight m from 1 to 200 and plot the score on new customers"
           },
-          "summary": "A customer's late rate helps only when no row's own label is inside it, and only for known customers"
+          "summary": "Turn 1,500 customers into one useful column, and check what it promises"
         },
         {
           "title": "Constraints that encode what you know",
@@ -348,7 +348,7 @@
             ],
             "stretch": "Constrain the promised hours too and explain why the sign is not obvious"
           },
-          "summary": "A constraint fixes the direction a planner can defend; it cannot supply the slope beyond the training range"
+          "summary": "Tell a boosted model which way each risk must move, and measure what that costs"
         },
         {
           "title": "The loss decides what is estimated",
@@ -390,7 +390,7 @@
             ],
             "stretch": "Fit a Tweedie objective with power 1.5 and compare its total with the Poisson model's"
           },
-          "summary": "The decision names the statistic: a total needs the mean, a promise needs a quantile"
+          "summary": "Three teams need three numbers about the same delay; choose the training goal for each"
         },
         {
           "title": "Stacking worth its cost",
@@ -432,7 +432,7 @@
             ],
             "stretch": "Drop the weakest candidate and refit the weights; in Colab, recompute the pretrained column"
           },
-          "summary": "A stack learned out of fold must beat the best single model beyond its interval, and pay for its models"
+          "summary": "Let a second model weigh four others, then decide whether it earns its cost"
         }
       ],
       "subtitle": "Customer statistics, constraints, the loss and a stack, each tested on new customers"
@@ -483,7 +483,7 @@
             ],
             "stretch": "Change the shortage cost of dates and watch the quantity move"
           },
-          "summary": "When a shortage costs more than a leftover, order a high quantile of demand, not its mean"
+          "summary": "Turn the cost of a shortage and the cost of a leftover into an order"
         },
         {
           "title": "Optimising under capacity",
@@ -521,7 +521,7 @@
             ],
             "stretch": "Add a minimum order per supplier"
           },
-          "summary": "A rule per product ignores shared trucks and space: an integer programme decides them together"
+          "summary": "Twenty orders share the same trucks and depot: plan them together"
         },
         {
           "title": "Scoring by regret",
@@ -682,7 +682,7 @@
             ],
             "stretch": "Validate on depot D3 only and predict depot D6"
           },
-          "summary": "The validation scheme that matches the deployment shift is the one whose error you can promise"
+          "summary": "Compare four ways to validate with what happened in the new region"
         },
         {
           "title": "Correcting for shift",
@@ -720,7 +720,7 @@
             ],
             "stretch": "Clip the weights and watch width and coverage"
           },
-          "summary": "Weighting calibration rows by how deployment-like they are restores interval coverage under covariate shift"
+          "summary": "Repair the intervals for a new region, and check how far the repair goes"
         },
         {
           "title": "Adoption conditions",
