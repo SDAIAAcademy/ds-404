@@ -1,31 +1,31 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. This is a 400-level course: participants already tune boosted trees, backtest forecasters and read intervals (DS-304 and DS-305 are the prerequisites). Calibrate with one question: who has run a pretrained tabular model or a pretrained forecaster on their own data, and who believed the result? Day 1 asks one question four ways: does a pretrained tabular model beat a fairly tuned baseline on the late deliveries of a fictional food wholesaler (the case organisation), and at what size?</p></aside>
+  <aside class="notes"><p>Welcome the room. This is a 400-level course: the entry skills are tuning boosted trees, backtesting forecasters and reading intervals. One refresher slide before Session 1 and short recaps later bring each assumed idea back just before it is used; depth is in DS-304 and DS-305. Calibrate with one question: who has run a pretrained model on their own tables or series, and who believed the result? Day 1 asks one question four ways: does a pretrained model for tables beat a fairly tuned baseline on the late deliveries of a fictional food wholesaler (the case organisation), and at what size?</p></aside>
 </section>
 
 <section class="slide" data-label="The week" id="four-days-one-decision">
   <div class="kicker">The course at a glance</div>
   <h2>Four days of evidence, then one adoption decision you defend</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Tables</h4><p class="small mb0">A tuned baseline, a pretrained tabular model, learning curves, a leaderboard claim.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Stronger tables</h4><p class="small mb0">Customer rates out of fold, constraints, the loss for each decision, and stacking.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Decisions</h4><p class="small mb0">Supplied quantile forecasts into orders and trucks; forecasters ranked by regret.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Shift and adoption</h4><p class="small mb0">A new region: shift found, validated, corrected; licence, cost and residency.</p></div>
+    <div class="card c-teal frag"><h4>Day 1 · Compare</h4><p class="small mb0">Does a ready-made model beat one we tuned ourselves?</p></div>
+    <div class="card c-cyan frag"><h4>Day 2 · Improve</h4><p class="small mb0">What makes our own model stronger, and what only looks stronger?</p></div>
+    <div class="card c-coral frag"><h4>Day 3 · Decide</h4><p class="small mb0">What do forecast errors cost once we order from them?</p></div>
+    <div class="card c-purple frag"><h4>Day 4 · Adopt</h4><p class="small mb0">Does it all hold in a new region, and may we use the model?</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> An evaluation protocol and an adoption decision for one task, in a public repository, defended before two assessors.</div>
-  <aside class="notes"><p>One sentence per day; do not teach yet. The capstone rubric: fair comparison 25, validation under shift 25, ensemble or decision analysis 20, adoption reasoning 15, reproducibility 15. Each day builds one part of it. The follow-up task, within three weeks, applies the same protocol to a workplace or public dataset.</p></aside>
+  <div class="callout tip mt frag"><b>Day 5 · Capstone.</b> An evaluation plan and an adoption decision for one task, in a public repository, defended before two assessors.</div>
+  <aside class="notes"><p>One press and one sentence per day; do not teach yet. Presses 1 to 4: the days. Press 5: the capstone. Its rubric: fair comparison 25, validation under shift 25, ensemble or decision analysis 20, adoption reasoning 15, reproducibility 15. Each day builds one part of it. The follow-up task, within three weeks, applies the same protocol to a workplace or public dataset.</p></aside>
 </section>
 
 <section class="slide" data-label="How we work" id="evidence-before-adoption">
   <div class="kicker">How this course works</div>
-  <h2>Every new model meets a fair baseline, the same splits and an interval</h2>
+  <h2>Every claim this week has to pass three tests</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Fair</h4><p class="small mb0">Same data, same folds, same metric, and the tuning budget written down.</p></div>
-    <div class="card c-teal"><h4>Sized</h4><p class="small mb0">A difference without an interval is an anecdote.</p></div>
-    <div class="card c-coral"><h4>Decided</h4><p class="small mb0">Accuracy is one column. Cost, licence and the data's classification are the others.</p></div>
+    <div class="card c-navy frag"><h4>Fair</h4><p class="small mb0">Same data, same test customers, same metric, and the tuning effort written down.</p></div>
+    <div class="card c-teal frag"><h4>Sized</h4><p class="small mb0">How large is the difference, and how sure are we?</p></div>
+    <div class="card c-coral frag"><h4>Decided</h4><p class="small mb0">Accuracy is one column. Cost, licence and the data's classification are the others.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> Artificial intelligence (AI) off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.</div>
-  <aside class="notes"><p>Say the AI policy aloud and why: the baseline of Lab 1.1 is the yardstick for the whole day, and the supervised check asks participants to choose a validation scheme, compute a newsvendor quantity and read a learning curve without help. The policy comes from the catalog entry, not from the trainer.</p></aside>
+  <div class="callout warn small mt frag"><b>AI policy.</b> Artificial intelligence (AI) off for the supervised check and the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.</div>
+  <aside class="notes"><p>Presses 1 to 3: one test each; every comparison this week goes through all three. Press 4: the AI policy. Say it aloud and say why: the baseline of Lab 1.1 is the yardstick for the whole day, and the supervised check asks participants to choose a validation scheme, work out an order quantity and read a curve without help. The policy is the course's and is the same in every cohort.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="food-wholesaler">
@@ -33,11 +33,11 @@
   <h2>A fictional food wholesaler wants to know which new models earn their place</h2>
   <p class="lead">The case organisation has four depots in three established regions, and a new northern region.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>80,000 orders</h4><p class="small mb0">Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.</p></div>
-    <div class="card c-cyan flat"><h4>400 demand series</h4><p class="small mb0">100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.</p></div>
-    <div class="card c-coral flat"><h4>Costs and capacity</h4><p class="small mb0">Margins, holding and spoilage, trucks, reefers and depot space.</p></div>
+    <div class="card c-teal flat frag"><h4>80,000 orders</h4><p class="small mb0">Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.</p></div>
+    <div class="card c-cyan flat frag"><h4>400 demand series</h4><p class="small mb0">100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.</p></div>
+    <div class="card c-coral flat frag"><h4>Costs and capacity</h4><p class="small mb0">Margins, holding and spoilage, trucks and depot space.</p></div>
   </div>
-  <aside class="notes"><p>Name the roles. The head of supply planning owns the decision. The northern region's operations manager runs the new region. The capacity planner plans trucks and depot space. The data protection officer owns the classification register. The planning analyst forwards the vendor's claim in Session 4. Participants play a senior data scientist. All data is synthetic, generated with a fixed seed by labs/prepare_data.py; the planted problems are listed in labs/solutions/answer_key.md. Do not reveal them yet.</p></aside>
+  <aside class="notes"><p>Press 1: the orders, used on Days 1, 2 and 4. Press 2: the demand series, used on Day 3. Press 3: the costs, also Day 3. Then name the roles. The head of supply planning owns the decision. The northern region's operations manager runs the new region. The capacity planner plans trucks and depot space. The data protection officer owns the classification register. The planning analyst forwards the vendor's claim in Session 4. Participants play a senior data scientist. All data is synthetic, generated with a fixed seed by labs/prepare_data.py; the planted problems are listed in labs/solutions/answer_key.md. Do not reveal them yet.</p></aside>
 </section>
 
 <section class="slide" data-label="Setup" id="where-models-run">
@@ -46,51 +46,71 @@
   <div class="cols cols-2">
     <ol class="bullets">
       <li>Run <code>00_setup_check.ipynb</code> before Session 1.</li>
-      <li>In <b>Colab</b>, the first cell installs the model's package and its weights download into the Colab runtime. Nothing downloads to your laptop.</li>
-      <li>Elsewhere a <b>stand-in</b> answers. Every result prints which one answered.</li>
-      <li>Every lab starts from supplied files. No lab needs another lab's output.</li>
+      <li class="frag">In <b>Colab</b>, the first cell installs the model's package and its weights download into the Colab runtime. Nothing downloads to your laptop.</li>
+      <li class="frag">Elsewhere a <b>stand-in</b>, a simpler model, answers. Every result prints which one answered.</li>
+      <li class="frag">Every lab starts from supplied files. No lab needs another lab's output.</li>
     </ol>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-404
 cd ds-404/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>The stand-in is honest about itself: for tables it is a spline logistic regression averaged with a nearest-neighbour vote; for series it is a weekday profile with holiday multipliers estimated from the context. It is there so that every notebook runs on any laptop. The numbers on these slides come from the course's own run, which used the stand-in because no pretrained weights were downloaded for it: say so when you show them, and invite participants with Colab to compare. Common failures: Colab's free runtime disconnects after idling (rerun the first cell); a proxy blocks huggingface.co (use the stand-in).</p></aside>
+  <aside class="notes"><p>Start with the setup check and the local commands. Press 1: Colab. Press 2: the stand-in. Press 3: every lab stands alone.</p><p>The stand-in is honest about itself: for tables it is a spline logistic regression averaged with a nearest-neighbour vote; for series it is a weekday profile with holiday multipliers estimated from the context. It is there so that every notebook runs on any laptop. The numbers on these slides come from the course's own run, which used the stand-in because no pretrained weights were downloaded for it: say so when you show them, and invite participants with Colab to compare. Common failures: Colab's free runtime disconnects after idling (rerun the first cell); a proxy blocks huggingface.co (use the stand-in).</p></aside>
 </section>
 
-<section class="slide" id="agenda" data-auto="agenda"></section>
+<section class="slide" id="agenda" data-auto="agenda">
+  <aside class="notes"><p>Four sessions, each with about 25 minutes of concepts and a 25-minute lab. Lab 1.1 is done without an AI assistant.</p></aside>
+</section>
+
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn from the course plan: four days of four sessions, then the capstone. Walk it one column at a time, as the path of one decision. Day 1: compare a pretrained model with a fair baseline. Day 2: make the baseline stronger, and check that the gain is real. Day 3: turn forecasts into orders and count what their errors cost. Day 4: see what still holds in the new region, then decide on licence, data and cost. The capstone does all four for one task. Every section slide repeats this map in small, with "You are here".</p></aside>
+</section>
+
+<section class="slide" data-label="What this course assumes" id="course-assumes" data-lo="LO1">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag"><dfn data-term="boosted trees|boosted tree|gradient boosting">Boosted trees</dfn> add many small decision trees, each correcting the errors left so far. LightGBM is one library for them.</li>
+    <li class="frag"><dfn>Random search</dfn> draws model settings (a configuration) at random, scores each and keeps the best.</li>
+    <li class="frag"><dfn data-term="cross-validation|cross-validates|cross-validated">Cross-validation</dfn> cuts the data into folds and scores each with a model trained on the others. <dfn data-term="grouped folds|grouped fold">Grouped folds</dfn> keep each customer in one fold.</li>
+    <li class="frag"><dfn>AUC</dfn>, the area under the receiver operating characteristic curve: the chance that a late order scores above an on-time one.</li>
+    <li class="frag">A <dfn data-term="95% interval|95% intervals|interval|intervals">95% interval</dfn> is the range of values the data leaves plausible for a result.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: AE-201, DS-305.</p>
+  <aside class="notes"><p>Three minutes: a refresher, not a lesson. Before each press, name the idea and ask someone to say it in their own words; then show the line.</p><p>Press 1: boosted trees, the baseline all week. Press 2: random search, today's way to tune. Press 3: cross-validation and grouped folds; every comparison of the day runs on them. Press 4: AUC; 0.5 is a coin toss and 1.0 a perfect ranking. Press 5: the interval; "how sure are we?" is asked of every number this week.</p><p>The lines are all the room needs; depth is in AE-201 and DS-305. Other assumed ideas (one-hot encoding, log loss, Poisson regression, backtests, conformal intervals) come back later, just before they are used.</p></aside>
+</section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" data-label="The question" id="new-model-old-baseline" data-lo="LO1">
   <div class="kicker">What the head of supply planning asks</div>
-  <h2>"Is the new model better?" means better than what, tuned how much?</h2>
+  <h2>"Is the new model better?"</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Head of supply planning</span>A vendor says its pretrained model predicts late deliveries better than anything we have. Should we switch?</div>
-      <div class="msg ai"><span class="who">Data scientist</span>Better than our boosted trees after we tune them with the same effort, on our own customers. Give me today.</div>
+      <div class="msg ai frag"><span class="who">Data scientist</span>Better than our boosted trees after we tune them with the same effort, on our own customers? Give me today.</div>
     </div>
     <div class="stack">
-      <div class="card c-teal flat"><h4>The target</h4><p class="small mb0">Late: delivered after the promised hours. 18% of orders in the established regions.</p></div>
-      <div class="card c-coral flat"><h4>The trap</h4><p class="small mb0">An untuned baseline makes any new model look good.</p></div>
+      <div class="card c-teal flat frag"><h4>The target</h4><p class="small mb0">Late: delivered after the promised hours. 18% of orders in the established regions.</p></div>
+      <div class="card c-coral flat frag"><h4>The trap</h4><p class="small mb0">An untuned baseline makes any new model look good.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The late rate is from the generated data: 18.1% in the established regions, 43.6% in the new north (Day 4). Ask the room: what is the cheapest way to make a new model win a comparison? Expected answers: tune it and not the baseline; test on data it saw; report the best of many runs. Today defends against all three.</p></aside>
+  <aside class="notes"><p>Ask: what would you answer her right now? Take two answers. Press 1: the data scientist's reply: better than what, tuned how much, on whose customers? Press 2: what is predicted. The late rate is from the generated data: 18.1% in the established regions, 43.6% in the new north (Day 4). Press 3: the trap. There are two more ways to flatter a new model: test on data it saw, and report the best of many runs. Today defends against all three.</p></aside>
 </section>
 
-<section class="slide" data-label="Budget" id="budget-before-search" data-lo="LO1">
+<section class="slide" data-label="Before the search" id="budget-before-search" data-lo="LO1">
   <div class="kicker">Before any search</div>
-  <h2>Write the tuning budget down before you search</h2>
+  <h2>Write the search effort down before you start</h2>
   <table class="t small">
-    <tr><th>Budget item</th><th>Lab 1.1</th><th>Why it is fixed first</th></tr>
-    <tr><td>Configurations</td><td>20, drawn at random</td><td>More draws always find a luckier one</td></tr>
-    <tr><td>Folds</td><td>5, grouped by customer</td><td>The estimate the search optimises</td></tr>
-    <tr><td>Fits</td><td>100, plus 3 refits</td><td>The unit a pretrained model is compared in</td></tr>
-    <tr><td>Seconds</td><td>measured, on a laptop's central processor (CPU)</td><td>The cost the adoption memo reports</td></tr>
+    <tr><th>Item</th><th>Lab 1.1</th><th>Why it is fixed first</th></tr>
+    <tr><td>Configurations</td><td>20, drawn at random</td><td class="frag" data-frag="a">More draws always find a luckier one</td></tr>
+    <tr><td>Folds</td><td>5, grouped by customer</td><td class="frag" data-frag="b">The estimate the search optimises</td></tr>
+    <tr><td>Fits</td><td>100, plus 3 refits</td><td class="frag" data-frag="c">The unit a pretrained model is compared in</td></tr>
+    <tr><td>Seconds</td><td>measured, on a laptop's central processor (CPU)</td><td class="frag" data-frag="c">The cost the adoption memo reports</td></tr>
   </table>
-  <div class="callout tip small mt"><b>A budget is part of the result.</b> "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot. AUC is the area under the receiver operating characteristic curve.</div>
-  <aside class="notes"><p>In the course run the 100 search fits took about 25 seconds on a laptop CPU at 5,000 orders. Random search beats a grid at the same budget when only a few parameters matter, which is usual for boosted trees (Bergstra and Bengio). Sources: Bergstra and Bengio, Random Search for Hyper-Parameter Optimization, JMLR 13 (2012).</p></aside>
+  <div class="callout tip small mt frag">This list is the <dfn data-term="tuning budget|tuning budgets">tuning budget</dfn>, and it is part of the result: "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot.</div>
+  <aside class="notes"><p>Ask for each row: what could go wrong if we fixed it only after seeing the scores? Press 1: the draws. Press 2: the folds. Press 3: fits and seconds. Press 4: the name, and why a score without its budget says little.</p><p>In the course run the 100 search fits took about 25 seconds on a laptop CPU at 5,000 orders. Random search beats a grid at the same budget when only a few parameters matter, which is usual for boosted trees. Sources: Bergstra and Bengio, Random Search for Hyper-Parameter Optimization, JMLR 13 (2012).</p></aside>
 </section>
 
 <section class="slide" data-label="Search space" id="search-space" data-lo="LO1">
@@ -102,36 +122,38 @@ uv run jupyter lab</code></pre>
  "n_estimators":      100, 200 or 400,
  "colsample_bytree":  0.6, 0.8 or 1.0,
  "reg_lambda":        0, 1 or 5}</code></pre>
-  <p class="small mt-s">The best of 20 in the course run: 7 leaves, learning rate 0.021, 400 trees, 60% of features per tree. Small trees and many of them.</p>
-  <aside class="notes"><p>Ask why the best trees are so small: 5,000 orders and a target where much of the variation is the customer, which the model cannot see for a new customer. Deep trees memorise customers. The spread between the best and the worst of the 20 configurations was 0.037 AUC: that is what the budget buys.</p></aside>
+  <p class="small mt-s frag">The best of 20 in the course run: 7 leaves, learning rate 0.021, 400 trees, 60% of features per tree. Small trees and many of them.</p>
+  <aside class="notes"><p>Ask: on 5,000 orders, which number of leaves will win: 7, 15, 31 or 63? Press 1: the winner. Then ask why. Much of the variation is the customer, which the model cannot see for a new customer, and deep trees memorise customers. The spread between the best and the worst of the 20 configurations was 0.037 AUC: that is what the budget buys.</p></aside>
 </section>
 
-<section class="slide" data-label="Recall AE-201" id="recall-validation-tuning" data-lo="LO1">
-  <div class="kicker">Recall from AE-201, not retaught</div>
-  <h2>Grouped folds and random search come from AE-201; here they build the yardstick</h2>
+<section class="slide" data-label="Two schemes" id="recall-validation-tuning" data-lo="LO1">
+  <div class="kicker">Two ways to cut the folds</div>
+  <h2>The same customers order again and again</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Customers repeat, and a customer's distance and segment never change.</li>
-      <li>Random folds let the model recognise them, so the folds keep each customer on one side.</li>
-      <li>The search draws 20 configurations at random and scores each on those folds.</li>
+      <li>A customer's distance and segment never change.</li>
+      <li class="frag" data-frag="a">Random folds put a customer on both sides, so the model recognises them.</li>
     </ul>
-    <div class="card c-coral"><h4>Measured in Lab 1.1</h4><p class="small mb0">Same model, 5,000 orders: random 5-fold 0.799, grouped 5-fold 0.779, held-out customers 0.785.</p></div>
+    <table class="t small">
+      <tr><th>Same model, 5,000 orders</th><th>AUC</th></tr>
+      <tr><td>Held-out customers: the truth</td><td>0.785</td></tr>
+      <tr><td>Random 5-fold</td><td class="frag" data-frag="b">0.799</td></tr>
+      <tr><td>Grouped 5-fold</td><td class="frag" data-frag="b">0.779</td></tr>
+    </table>
   </div>
-  <aside class="notes"><p>AE-201 owns validation schemes, grouped and temporal splits, tuning and nested search: recall them, do not reteach them. Keep the measured fact: random folds were 0.014 above the held-out customers and grouped folds 0.005 below (data/reference/d1_1.json). A 0.02 flattery is larger than most differences between models this week, so an unfair split can decide a comparison on its own. Participants who did not take AE-201 should read its validation sessions before Day 2.</p></aside>
+  <div class="callout tip small mt frag" data-frag="c">A gap of 0.02 is larger than most differences between models this week, so we keep each customer on one side.</div>
+  <aside class="notes"><p>Press 1: what random folds allow. Ask: the held-out customers give 0.785; how far from it will each scheme land: 0.002, 0.02 or 0.2? Press 2: both scores. Random folds were 0.014 above the held-out customers and grouped folds 0.005 below (data/reference/d1_1.json), so the two schemes differ by 0.02. Press 3: the rule for the week. An unfair split of this size can decide a comparison on its own. Validation schemes are recalled here, not taught; depth is in AE-201.</p></aside>
 </section>
 
-<section class="slide" data-label="Ensemble" id="top-three-ensemble" data-lo="LO1">
+<section class="slide" data-label="Top three" id="top-three-ensemble" data-lo="LO1">
   <div class="kicker">The last step of the baseline</div>
-  <h2>Average the top three configurations to make the baseline stable, not lucky</h2>
+  <h2>The single best of 20 draws is partly the best by chance</h2>
   <div class="cols cols-2">
-    <div class="stack">
-      <div class="card c-teal flat"><h4>Why</h4><p class="small mb0">The single best of 20 is partly the best by chance. Three good ones disagree in different places.</p></div>
-      <div class="card c-cyan flat"><h4>How</h4><p class="small mb0">Refit each on all training orders; average the <b>probabilities</b>.</p></div>
-    </div>
-    <div class="stat"><div class="big">0.784</div><div class="lbl">held-out AUC of the three-model average; the single best scored 0.785</div></div>
+    <div class="card c-teal flat frag"><h4>Average the top three</h4><p class="small mb0">Refit each on all training orders; average the <b>probabilities</b>. Several models answering as one are an <dfn data-term="ensemble|ensembles|ensembled|ensembling">ensemble</dfn>.</p></div>
+    <div class="stat frag"><div class="big">0.784</div><div class="lbl">held-out AUC of the three-model average; the single best scored 0.785</div></div>
   </div>
-  <div class="callout note small mt">Here the average did not raise the score. It is kept because the catalog asks for a tuned, ensembled baseline: a pretrained model must beat the strongest version.</div>
-  <aside class="notes"><p>Honest finding: in the course run the ensemble scored 0.7835 against 0.7845 for the single best, a difference well inside the noise. Ensembling buys stability across samples, which matters in Lab 1.3 where the baseline is retuned at every size. Averaging classes instead of probabilities would destroy the ranking that AUC measures.</p></aside>
+  <div class="callout note small mt frag">The average did not raise the score. We keep it because it moves less from sample to sample: the challenger must beat a stable baseline, not a lucky one.</div>
+  <aside class="notes"><p>Press 1: the step and its name. Three good configurations disagree in different places. Ask: the single best scored 0.785 on the held-out customers; will the average of three score higher? Press 2: 0.784. Press 3: why we keep it.</p><p>Honest finding: the average scored 0.7835 against 0.7845 for the single best, a difference well inside the noise. Stability matters in Lab 1.3, where the baseline is retuned at every size. Averaging classes instead of probabilities would destroy the ranking that AUC measures.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
@@ -157,53 +179,52 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="In-context" id="training-rows-as-context" data-lo="LO1">
-  <div class="kicker">What a tabular foundation model does</div>
-  <h2>It reads your training rows as context and predicts in one pass, with no training on them</h2>
+<section class="slide" data-label="In one pass" id="training-rows-as-context" data-lo="LO1">
+  <div class="kicker">Inside a pretrained model</div>
+  <h2>It reads your labelled rows and predicts, with no training on them</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Pretraining</b>once, by the vendor, on synthetic tables</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Context</b>your labelled training rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Query</b>your test rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Output</b>probabilities, one forward pass</div>
+    <div class="step c-navy frag" data-frag="a"><b>Pretraining</b>once, by the vendor, on synthetic tables</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b>Context</b>your labelled training rows</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Query</b>your test rows</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Output</b>probabilities, with no parameter updated</div>
   </div>
-  <div class="callout tip small mt"><b>No parameter updates.</b> "Fit" stores the rows; the work happens at prediction.</div>
-  <p class="small mt-s"><b>Recall AE-201:</b> a challenger meets the baseline on the same folds. Today the challenger is pretrained, and we look inside it.</p>
-  <aside class="notes"><p>The TabICL paper describes in-context learning on tables as setting the training data as context for the test data and predicting in a single forward pass without parameter updates. TabPFN and TabICL are both pretrained on synthetic datasets drawn from a prior, not on real company data. Sources: Qu et al., TabICL (arXiv 2502.05564); Qu et al., TabICLv2 (arXiv 2602.11139).</p></aside>
+  <div class="callout tip mt frag" data-frag="d"><b>Two names.</b> Predicting from rows read as context is <dfn>in-context learning</dfn>. A model pretrained to do it on any table is a <dfn data-term="tabular foundation model|tabular foundation models">tabular foundation model</dfn>.</div>
+  <aside class="notes"><p>Press 1: pretraining, done once by the vendor. Press 2: your rows go in, the labelled ones and the ones to predict. Press 3: the answer comes out of one pass. Press 4: the two names. Then say: the challenger meets our baseline on the same folds, like any other model.</p><p>The TabICL paper describes in-context learning on tables as setting the training data as context for the test data and predicting in a single forward pass without parameter updates. TabPFN and TabICL are both pretrained on synthetic datasets drawn from a prior, not on real company data. Sources: Qu et al., TabICL (arXiv 2502.05564); Qu et al., TabICLv2 (arXiv 2602.11139).</p></aside>
 </section>
 
-<section class="slide" data-label="Cost moves" id="cost-moves-to-predict" data-lo="LO1">
+<section class="slide" data-label="Where time goes" id="cost-moves-to-predict" data-lo="LO1">
   <div class="kicker">Where the seconds go</div>
-  <h2>The cost moves from fitting to predicting</h2>
+  <h2>The two models spend their time in different places</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th></th><th>Boosted trees</th><th>In-context model</th></tr>
-      <tr><td>Fit</td><td>builds trees</td><td>stores rows</td></tr>
-      <tr><td>Tuning</td><td>many fits</td><td>usually none</td></tr>
-      <tr><td>Predict</td><td>walks trees: cheap</td><td>attends to training rows: grows with both sizes</td></tr>
-      <tr><td>Hardware</td><td>CPU</td><td>graphics processor (GPU) for large tables</td></tr>
+      <tr><td>Fit</td><td class="frag" data-frag="a">builds trees</td><td class="frag" data-frag="a">stores rows</td></tr>
+      <tr><td>Tuning</td><td class="frag" data-frag="a">many fits</td><td class="frag" data-frag="a">usually none</td></tr>
+      <tr><td>Predict</td><td class="frag" data-frag="b">walks trees: cheap</td><td class="frag" data-frag="b">reads all training rows: grows with both sizes</td></tr>
+      <tr><td>Hardware</td><td class="frag" data-frag="c">CPU</td><td class="frag" data-frag="c">graphics processor (GPU) for large tables</td></tr>
     </table>
-    <div class="card c-coral"><h4>For the wholesaler</h4><p class="small mb0">Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.</p></div>
+    <div class="card c-coral frag" data-frag="d"><h4>For the wholesaler</h4><p class="small mb0">Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.</p></div>
   </div>
-  <aside class="notes"><p>The TabICL README recommends a GPU for larger datasets. In Lab 1.2's course run the stand-in's predict step took about 0.07 seconds per fold against 0.008 for the trees: the shape, not the size, is what to notice. With the real model in Colab the gap is larger. Sources: TabICL repository README (github.com/soda-inria/tabicl).</p></aside>
+  <aside class="notes"><p>Press 1: fitting and tuning. Ask: what would make the in-context model's prediction slower? Press 2: prediction grows with the training rows and with the test rows. Press 3: hardware. Press 4: what it means for the wholesaler. Say the lesson: the cost moves from fitting to predicting.</p><p>The TabICL README recommends a GPU for larger datasets. In Lab 1.2's course run the stand-in's predict step took about 0.07 seconds per fold against 0.008 for the trees: the shape, not the size, is what to notice. With the real model in Colab the gap is larger. Sources: TabICL repository README (github.com/soda-inria/tabicl).</p></aside>
 </section>
 
 <section class="slide" data-label="Families" id="two-families" data-lo="LO1 LO6">
   <div class="kicker">The models in the tool slot</div>
   <h2>Two families of tabular foundation models, with different licences</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal"><h4>TabICL (TabICLv2)</h4><p class="small mb0">Classification and regression. Code and weights under BSD-3-Clause, a permissive licence.</p></div>
-    <div class="card c-purple"><h4>TabPFN family (TabPFN-2.5, 2.6)</h4><p class="small mb0">Weights under Prior Labs' non-commercial licences: testing and research, not production, without a commercial licence.</p></div>
+    <div class="card c-teal frag"><h4>TabICL (TabICLv2)</h4><p class="small mb0">Classification and regression. Code and weights under BSD-3-Clause, a permissive licence.</p></div>
+    <div class="card c-purple frag"><h4>TabPFN family (TabPFN-2.5, 2.6)</h4><p class="small mb0">Weights under Prior Labs' non-commercial licences: testing and research, not production, without a commercial licence.</p></div>
   </div>
-  <div class="callout warn small mt"><b>Names and licences change.</b> Checked on the official pages in November 2026. Check again before a cohort.</div>
-  <aside class="notes"><p>These are examples in a capability slot, not endorsements. The licence matters on Day 4: a non-commercial licence also restricts the outputs, so a model can be fine for this course and unusable for the wholesaler's nightly scoring. Sources: TabICL repository (BSD-3-Clause); Hugging Face model pages Prior-Labs/tabpfn_2_5 and tabpfn_2_6, licence files read on 15 November 2026.</p></aside>
+  <div class="callout warn small mt frag"><b>Names and licences change.</b> Checked on the official pages in November 2026. Check again before a cohort.</div>
+  <aside class="notes"><p>Press 1: TabICL. Press 2: the TabPFN family. Press 3: the date of the check. These are examples in a capability slot, not endorsements. The licence matters on Day 4: a non-commercial licence also restricts the outputs, so a model can be fine for this course and unusable for the wholesaler's nightly scoring. Sources: TabICL repository (BSD-3-Clause); Hugging Face model pages Prior-Labs/tabpfn_2_5 and tabpfn_2_6, licence files read on 15 November 2026.</p></aside>
 </section>
 
 <section class="slide" data-label="Same folds" id="same-folds-same-metric" data-lo="LO1">
-  <div class="kicker">The rule of Lab 1.2</div>
-  <h2>Score both models on the same folds and pair the differences</h2>
+  <div class="kicker">A fair comparison in code</div>
+  <h2>Score both models on the same folds</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 1.2"><code class="language-python">folds = U.grouped_folds(data.customer, 5)
 gbm = fold_scores(lambda: U.lgbm(**best_cfg),
@@ -212,35 +233,35 @@ pre = fold_scores(make_pretrained, X, y, folds)
 diff = pre.auc - gbm.auc        # fold by fold
 U.mean_ci(diff)</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Paired</h4><p class="small mb0">A hard fold is hard for both models; the difference cancels it.</p></div>
-      <div class="card c-coral flat"><h4>Unpaired</h4><p class="small mb0">Each model on its own split adds split noise to the comparison.</p></div>
+      <div class="card c-teal flat frag"><h4>On the same folds</h4><p class="small mb0">A hard fold is hard for both models; the <dfn data-term="paired difference|paired differences">paired difference</dfn>, taken fold by fold, cancels it.</p></div>
+      <div class="card c-coral flat frag"><h4>On separate splits</h4><p class="small mb0">Each model on its own split adds split noise to the comparison.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Walk through the code. The configuration comes from Lab 1.1's supplied file, so a participant who did not finish Lab 1.1 starts from the same point. Ask: if fold 3 contains the wholesaler's three most erratic customers, what happens to both AUCs on that fold, and to their difference?</p></aside>
+  <aside class="notes"><p>Walk through the code. The configuration comes from Lab 1.1's supplied file, so a participant who did not finish Lab 1.1 starts from the same point. Ask: if fold 3 contains the wholesaler's three most erratic customers, what happens to both AUCs on that fold, and to their difference? Press 1: both fall, and the difference hardly moves. Press 2: what is lost when each model has its own split.</p></aside>
 </section>
 
-<section class="slide" data-label="Lab 1.2 result" id="comparison-with-tuning" data-lo="LO1">
-  <div class="kicker">Lab 1.2, the course run (stand-in)</div>
-  <h2>At 2,000 orders the two cannot be told apart, and one of them needed 40 seconds of tuning</h2>
+<section class="slide" data-label="2,000 orders" id="comparison-with-tuning" data-lo="LO1">
+  <div class="kicker">Two models, five folds (course run)</div>
+  <h2>At 2,000 orders, can you tell the two models apart?</h2>
   <table class="t small">
-    <tr><th>Answered by</th><th>AUC (5 folds)</th><th>Fit s</th><th>Predict s</th><th>Tuning s</th></tr>
-    <tr><td>Tuned LightGBM</td><td>0.779 ± 0.027</td><td>0.39</td><td>0.008</td><td>40</td></tr>
-    <tr><td>Stand-in</td><td>0.771 ± 0.035</td><td>0.23</td><td>0.073</td><td>0</td></tr>
+    <tr><th>Answered by</th><th>AUC (mean ± standard deviation)</th><th>Fit s</th><th>Predict s</th><th>Tuning s</th></tr>
+    <tr><td>Tuned LightGBM</td><td class="frag" data-frag="a">0.779 ± 0.027</td><td class="frag" data-frag="b">0.39</td><td class="frag" data-frag="b">0.008</td><td class="frag" data-frag="b">40</td></tr>
+    <tr><td>Stand-in</td><td class="frag" data-frag="a">0.771 ± 0.035</td><td class="frag" data-frag="b">0.23</td><td class="frag" data-frag="b">0.073</td><td class="frag" data-frag="b">0</td></tr>
   </table>
-  <p class="small mt-s">Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006.</p>
-  <aside class="notes"><p>From data/reference/d1_2.json. Tuning seconds are Lab 1.1's 103 fits times the mean fit time here. These are stand-in numbers: say it plainly, and ask a participant who ran the notebook in Colab to read TabICL's row aloud. Whatever the model, the reading is the same: no difference detectable at this size, and very different costs.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006. No difference we can detect, and one of the two needed 40 seconds of tuning.</p>
+  <aside class="notes"><p>Press 1: the two AUCs. Ask the heading's question, take votes and do not settle it yet. Press 2: the seconds. Press 3: the paired difference settles it: the interval contains zero.</p><p>From data/reference/d1_2.json. Tuning seconds are Lab 1.1's 103 fits times the mean fit time here. These are stand-in numbers: say it plainly, and ask a participant who ran the notebook in Colab to read TabICL's row aloud.</p></aside>
 </section>
 
 <section class="slide" data-label="Preprocessing" id="preprocessing-moves" data-lo="LO1">
   <div class="kicker">What changed besides the model</div>
   <h2>A pretrained model brings its own preprocessing: know what it does to your columns</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Scaling</h4><p class="small mb0">Rescaled inside the model. Trees never needed it.</p></div>
-    <div class="card c-cyan flat"><h4>Categories</h4><p class="small mb0">The segment is stored as a code 0 to 3. A careless pipeline feeds it as a number.</p></div>
-    <div class="card c-coral flat"><h4>Ensembling</h4><p class="small mb0">Several passes over transformed copies of the table (TabICL's <code>n_estimators</code>).</p></div>
+    <div class="card c-teal flat frag"><h4>Scaling</h4><p class="small mb0">Rescaled inside the model. Trees never needed it.</p></div>
+    <div class="card c-cyan flat frag"><h4>Categories</h4><p class="small mb0">The segment is stored as a code 0 to 3. A careless pipeline feeds it as a number.</p></div>
+    <div class="card c-coral flat frag"><h4>Several passes</h4><p class="small mb0">The average over transformed copies of the table (TabICL's <code>n_estimators</code>).</p></div>
   </div>
-  <div class="callout warn small mt"><b>Fairness cuts both ways.</b> The pretrained model ensembles by default; that is why the baseline is ensembled too.</div>
-  <aside class="notes"><p>The TabICL README documents n_estimators as the number of ensemble members, 8 by default. This slide prepares Session 4: the vendor's claim compares an eight-member pretrained ensemble with untuned single trees. Sources: TabICL repository README.</p></aside>
+  <div class="callout warn small mt frag"><b>Fairness cuts both ways.</b> The pretrained model is an ensemble by default; that is why the baseline is one too.</div>
+  <aside class="notes"><p>Press 1: scaling. Before press 2 ask: which of our columns looks like a number but is a category? Press 2: the segment. Press 3: several passes, averaged. Press 4: what that means for the baseline.</p><p>The TabICL README documents n_estimators as the number of ensemble members, 8 by default. Sources: TabICL repository README.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO1">
@@ -272,65 +293,65 @@ U.mean_ci(diff)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The wholesaler has <b>500 orders</b> for a new segment and <b>50,000</b> for its oldest depots.</li>
-      <li>Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.</li>
-      <li>Where the curves cross, if they cross, is the decision.</li>
+      <li class="frag" data-frag="a">Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.</li>
+      <li class="frag" data-frag="b">The score drawn against the training size is a <dfn data-term="learning curve|learning curves">learning curve</dfn>. Where two curves cross, if they cross, is the decision.</li>
     </ul>
-    <div class="card c-teal"><h4>Six sizes</h4><p class="small mb0">500, 1,000, 2,000, 5,000, 10,000 orders in the lab; 50,000 supplied.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>Six sizes</h4><p class="small mb0">500, 1,000, 2,000, 5,000, 10,000 orders in the lab; 50,000 supplied.</p></div>
   </div>
-  <aside class="notes"><p>The TabICL paper reports TabPFNv2 excelling on tables with up to 10,000 samples and TabICL scaling to larger ones: published claims are about sizes, so the wholesaler's evidence must be too. Sources: TabICL (arXiv 2502.05564).</p></aside>
+  <aside class="notes"><p>Ask: at which end would you expect a pretrained model to do best, and why? Press 1: what published results suggest. Press 2: the name, and the point that decides. Press 3: the six sizes of Lab 1.3.</p><p>The TabICL paper reports TabPFNv2 excelling on tables with up to 10,000 samples and TabICL scaling to larger ones: published claims are about sizes, so the wholesaler's evidence must be too. Sources: TabICL (arXiv 2502.05564).</p></aside>
 </section>
 
 <section class="slide" data-label="Repeats" id="repeats-make-intervals" data-lo="LO1">
-  <div class="kicker">The design of Lab 1.3</div>
+  <div class="kicker">How each point is made</div>
   <h2>Repeat every point on a fresh subsample to see how far it moves</h2>
   <div class="flow">
     <div class="step c-navy"><b>Draw</b><i>n</i> orders from the pool</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Tune</b>the baseline: 8 configurations, grouped folds</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Score</b>both on the same held-out customers</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Repeat</b>with a new seed</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Tune</b>the baseline: 8 configurations, grouped folds</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Score</b>both on the same held-out customers</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Repeat</b>with a new seed</div>
   </div>
-  <div class="callout tip small mt"><b>The interval is over samples.</b> It answers "what if the wholesaler had drawn other orders of this size?"</div>
-  <aside class="notes"><p>Three repeats per size in the lab, five at 50,000 in the supplied file. The baseline is retuned at every size and repeat with U.tuned_ensemble, the procedure of Lab 1.1 in one call. Retuning matters: hyperparameters good at 500 rows are bad at 50,000.</p></aside>
+  <div class="callout tip small mt frag" data-frag="d"><b>The interval is over samples.</b> It answers "what if the wholesaler had drawn other orders of this size?"</div>
+  <aside class="notes"><p>Press 1: tune, at every size and every repeat. Ask why one tuning is not enough: settings that are good at 500 rows are bad at 50,000. Press 2: score. Press 3: repeat. Press 4: what the interval means. Three repeats per size in the lab, five at 50,000 in the supplied file. U.tuned_ensemble runs the procedure of Lab 1.1 in one call.</p></aside>
 </section>
 
 <section class="slide" data-label="The curve" id="curves-overlap" data-lo="LO1" data-minutes="3">
-  <div class="kicker">Lab 1.3, the course run (stand-in)</div>
-  <h2>On the wholesaler's late deliveries the two curves overlap at every size</h2>
+  <div class="kicker">The wholesaler's late deliveries (course run)</div>
+  <h2>Where, if anywhere, does one model win?</h2>
   <table class="t small">
     <tr><th>Training orders</th><th>Tuned LightGBM, AUC (95% interval)</th><th>Stand-in, AUC (95% interval)</th></tr>
-    <tr><td>500</td><td>0.740 (0.704 to 0.775)</td><td>0.750 (0.725 to 0.775)</td></tr>
-    <tr><td>2,000</td><td>0.768 (0.733 to 0.804)</td><td>0.765 (0.754 to 0.775)</td></tr>
-    <tr><td>10,000</td><td>0.777 (0.747 to 0.807)</td><td>0.774 (0.770 to 0.778)</td></tr>
-    <tr><td>50,000 (supplied)</td><td>0.775 (0.764 to 0.786)</td><td>0.777 (0.777 to 0.778)</td></tr>
+    <tr><td>500</td><td class="frag" data-frag="a">0.740 (0.704 to 0.775)</td><td class="frag" data-frag="a">0.750 (0.725 to 0.775)</td></tr>
+    <tr><td>2,000</td><td class="frag" data-frag="b">0.768 (0.733 to 0.804)</td><td class="frag" data-frag="b">0.765 (0.754 to 0.775)</td></tr>
+    <tr><td>10,000</td><td class="frag" data-frag="b">0.777 (0.747 to 0.807)</td><td class="frag" data-frag="b">0.774 (0.770 to 0.778)</td></tr>
+    <tr><td>50,000 (supplied)</td><td class="frag" data-frag="b">0.775 (0.764 to 0.786)</td><td class="frag" data-frag="b">0.777 (0.777 to 0.778)</td></tr>
   </table>
-  <p class="small mt-s">The paired difference at every size has an interval that contains zero: no size where one approach wins.</p>
-  <aside class="notes"><p>From data/reference/d1_3.json; 1,000 and 5,000 are in the file too. Two honest readings. First, both curves flatten after about 5,000 orders: the rest is the customer effect no column carries. Second, the tuned baseline's intervals are much wider: retuning on each sample makes it less stable. That instability is a cost too. A real pretrained model in Colab may give another picture: that is exactly why the method, not the number, is what the capstone keeps.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Nowhere. At every size the interval of the paired difference contains zero.</p>
+  <aside class="notes"><p>Ask for votes: at 500, at 50,000, or nowhere? Press 1: 500 orders. Press 2: the larger sizes. Press 3: the answer.</p><p>From data/reference/d1_3.json; 1,000 and 5,000 are in the file too. Two honest readings. First, both curves flatten after about 5,000 orders: the rest is the customer effect no column carries. Second, the tuned baseline's intervals are much wider: retuning on each sample makes it less stable. That instability is a cost too. A real pretrained model in Colab may give another picture: the method, not the number, is what the capstone keeps.</p></aside>
 </section>
 
 <section class="slide" data-label="Reading" id="reading-a-crossover" data-lo="LO1">
-  <div class="kicker">How to read a learning curve</div>
-  <h2>A crossover counts only where the interval of the difference leaves zero</h2>
+  <div class="kicker">How to read two curves</div>
+  <h2>A crossing counts only where the interval of the difference leaves zero</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Pretrained wins</h4><p class="small mb0">The whole interval of (pretrained minus baseline) above zero.</p></div>
-    <div class="card c-coral flat"><h4>Baseline wins</h4><p class="small mb0">The whole interval below zero.</p></div>
-    <div class="card c-navy flat"><h4>Cannot tell</h4><p class="small mb0">The interval contains zero. Say so, and say what more evidence would decide it.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Pretrained wins</h4><p class="small mb0">The whole interval of (pretrained minus baseline) above zero.</p></div>
+    <div class="card c-coral flat frag" data-frag="a"><h4>Baseline wins</h4><p class="small mb0">The whole interval below zero.</p></div>
+    <div class="card c-navy flat frag" data-frag="b"><h4>Cannot tell</h4><p class="small mb0">The interval contains zero. Say so, and say what more evidence would decide it.</p></div>
   </div>
-  <div class="callout warn small mt"><b>Overlapping error bars are not the test.</b> Two bars can overlap while the paired difference is clear, because the repeats are paired.</div>
-  <aside class="notes"><p>The pairing point surprises people. Each repeat draws one sample and scores both models on it, so a hard sample is hard for both. The interval of the difference is usually narrower than the two separate intervals suggest. In the course run it did not help: the differences still straddled zero.</p></aside>
+  <div class="callout warn small mt frag" data-frag="c"><b>Overlapping error bars are not the test.</b> Two bars can overlap while the paired difference is clear, because the repeats are paired.</div>
+  <aside class="notes"><p>Press 1: the two wins. Press 2: the third verdict, the most common one. Then ask: the error bars of two models overlap on a plot; can one of them still be the clear winner? Press 3: yes. Each repeat draws one sample and scores both models on it, so a hard sample is hard for both, and the interval of the difference is usually narrower than the two separate intervals suggest. In the course run it did not help: the differences still straddled zero.</p></aside>
 </section>
 
-<section class="slide" data-label="Extrapolation" id="beyond-the-last-point" data-lo="LO1">
+<section class="slide" data-label="Past the end" id="beyond-the-last-point" data-lo="LO1">
   <div class="kicker">What the curve does not say</div>
   <h2>Do not extend a curve past its last measured size</h2>
   <ul class="bullets">
-    <li>The supplied 50,000-order point exists because the curve could not be guessed from 10,000.</li>
-    <li>Run time grows differently: in the course run, 24 seconds for the baseline at 50,000 (tuning included) and 21 for the stand-in.</li>
-    <li>A real in-context model at 50,000 rows needs a GPU; that is a cost line, not a footnote.</li>
+    <li class="frag">The 50,000-order point is supplied because it could not be guessed from 10,000.</li>
+    <li class="frag">Run time grows differently: at 50,000, 24 seconds for the baseline (tuning included) and 21 for the stand-in.</li>
+    <li class="frag">A real in-context model at 50,000 rows needs a GPU; that is a cost line, not a footnote.</li>
   </ul>
-  <aside class="notes"><p>Seconds are means over repeats from the course run; the 50,000-order point comes from labs/_tools/make_reference.py. Ask the room to predict how the stand-in's run time would grow at 200,000 orders and why the nearest-neighbour half of it makes the answer uncomfortable. The stretch of Lab 1.3 plots run time per size.</p></aside>
+  <aside class="notes"><p>Press 1: scores. Press 2: run time. Ask: what would the stand-in's 21 seconds become at 200,000 orders? Nobody has measured it, which is the point; its nearest-neighbour half compares every test row with every training row. Press 3: the real model's hardware. Seconds are means over repeats from the course run; the 50,000-order point comes from labs/_tools/make_reference.py. The stretch of Lab 1.3 plots run time per size.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO1">
@@ -362,22 +383,22 @@ U.mean_ci(diff)</code></pre>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Planning analyst</span>Look at this slide from the vendor. 35 out of 36! Should we just switch?</div>
-      <div class="msg ai"><span class="who">Data scientist</span>Send me the table behind it, not the slide.</div>
+      <div class="msg ai frag"><span class="who">Data scientist</span>Send me the table behind it, not the slide.</div>
     </div>
-    <div class="card c-coral"><h4>Three questions for any claim</h4><p class="small mb0">Was the baseline tuned as much? Was the model scored on data it was built or selected on? How big is each win, with an interval?</p></div>
+    <div class="card c-coral frag"><h4>Three questions for any claim</h4><p class="small mb0">Was the baseline tuned as much? Was the model scored on data it was built or selected on? How big is each win, with an interval?</p></div>
   </div>
-  <aside class="notes"><p>The vendor and its 36 datasets are invented (data/leaderboard_claim.csv). Real benchmarks for tabular models exist and are better run than this one; the TabICLv2 paper reports results on TabArena and TALENT. The point is the reading habit, not this vendor. Sources: TabICLv2 (arXiv 2602.11139).</p></aside>
+  <aside class="notes"><p>Read the email aloud. Press 1: the reply. Press 2: the three questions; the next three slides take them in order. The vendor and its 36 datasets are invented (data/leaderboard_claim.csv). Real benchmarks for tabular models exist and are better run than this one; the TabICLv2 paper reports results on TabArena and TALENT. The point is the reading habit, not this vendor. Sources: TabICLv2 (arXiv 2602.11139).</p></aside>
 </section>
 
-<section class="slide" data-label="Budgets" id="unequal-budgets" data-lo="LO1">
+<section class="slide" data-label="Recount" id="unequal-budgets" data-lo="LO1">
   <div class="kicker">The first column to read</div>
-  <h2>The claim's boosted trees got zero tuning trials; the pretrained model ensembled eight passes</h2>
+  <h2>The claim's boosted trees got zero tuning trials; the pretrained model averaged eight passes</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">35 / 36</div><div class="lbl">wins as claimed: defaults against an ensemble</div></div>
-    <div class="stat"><div class="big">23 / 36</div><div class="lbl">wins against trees tuned with 100 trials</div></div>
-    <div class="stat"><div class="big">11 / 23</div><div class="lbl">wins once overlapping datasets are removed</div></div>
+    <div class="stat frag"><div class="big">23 / 36</div><div class="lbl">wins against trees tuned with 100 trials</div></div>
+    <div class="stat frag"><div class="big">11 / 23</div><div class="lbl">wins without the datasets the model was built or chosen on</div></div>
   </div>
-  <aside class="notes"><p>Numbers from the course run of Lab 1.4 (data/reference/d1_4.json). Equal budget does not have to mean equal trials; it means the same compute or the same effort, stated. A pretrained model with eight ensemble members against one untuned tree model is not a fair fight in either direction.</p></aside>
+  <aside class="notes"><p>Ask: if the trees get 100 tuning trials, how many of the 35 wins survive? Press 1: 23. Press 2: 11 of 23, after the second question of the email slide; the next slide explains which datasets went.</p><p>Numbers from the course run of Lab 1.4 (data/reference/d1_4.json). Equal budget does not have to mean equal trials; it means the same compute or the same effort, stated. A pretrained model with eight ensemble members against one untuned tree model is not a fair fight in either direction.</p></aside>
 </section>
 
 <section class="slide" data-label="Overlap" id="pretraining-overlap" data-lo="LO1">
@@ -385,34 +406,33 @@ U.mean_ci(diff)</code></pre>
   <h2>A model scored on datasets it was selected on is grading its own homework</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Pretraining overlap</b>: the dataset, or a copy, was in the training data.</li>
-      <li><b>Selection overlap</b>: the dataset was used to choose the model's settings or checkpoint.</li>
-      <li>Either inflates the score on exactly that dataset.</li>
+      <li class="frag"><dfn>Pretraining overlap</dfn>: the dataset, or a copy, was in the training data.</li>
+      <li class="frag"><dfn>Selection overlap</dfn>: the dataset was used to choose the model's settings or version.</li>
     </ul>
-    <div class="card c-teal"><h4>In the table</h4><p class="small mb0">13 of 36 datasets carry the flag. Drop them before counting.</p></div>
+    <div class="card c-teal frag"><h4>In the table</h4><p class="small mb0">Either kind inflates the score on that dataset. 13 of 36 carry the flag: drop them before counting.</p></div>
   </div>
-  <div class="callout note small mt">Pretraining on synthetic tables lowers the risk of the first kind; public validation suites keep the second alive.</div>
-  <aside class="notes"><p>Both TabICL and Chronos-2 describe pretraining on synthetic data, which reduces overlap with public benchmarks; model selection on public suites can still create it. Ask participants where they would look for the overlap list: the model card, the paper's appendix, the benchmark's own rules. Sources: TabICL (arXiv 2502.05564); Chronos-2 (arXiv 2510.15821).</p></aside>
+  <div class="callout note small mt frag">Pretraining on synthetic tables lowers the risk of the first kind. Choosing models on public benchmarks keeps the second alive.</div>
+  <aside class="notes"><p>Press 1: the first kind. Press 2: the second kind. Press 3: what to do with the vendor's table. Press 4: which kind to expect. Ask participants where they would look for the list of datasets a model has seen: the model card, the paper's appendix, the benchmark's own rules.</p><p>Both TabICL and Chronos-2 describe pretraining on synthetic data, which reduces overlap with public benchmarks; model selection on public suites can still create it. Sources: TabICL (arXiv 2502.05564); Chronos-2 (arXiv 2510.15821).</p></aside>
 </section>
 
 <section class="slide" data-label="Size the win" id="paired-difference-slices" data-lo="LO1">
   <div class="kicker">The third question</div>
-  <h2>Without overlap the average advantage is zero; it splits by table size</h2>
+  <h2>On the 23 clean datasets, how big is the advantage?</h2>
   <table class="t small">
     <tr><th>Clean datasets</th><th>Count</th><th>Pretrained minus tuned, AUC</th><th>95% interval</th></tr>
-    <tr><td>All</td><td>23</td><td>-0.0005</td><td>-0.005 to +0.004</td></tr>
-    <tr><td>Under 3,000 rows</td><td>10</td><td>+0.009</td><td>+0.005 to +0.013</td></tr>
-    <tr><td>3,000 rows or more</td><td>13</td><td>-0.008</td><td>-0.011 to -0.005</td></tr>
+    <tr class="frag" data-frag="a"><td>All</td><td>23</td><td>-0.0005</td><td>-0.005 to +0.004</td></tr>
+    <tr class="frag" data-frag="b"><td>Under 3,000 rows</td><td>10</td><td>+0.009</td><td>+0.005 to +0.013</td></tr>
+    <tr class="frag" data-frag="b"><td>3,000 rows or more</td><td>13</td><td>-0.008</td><td>-0.011 to -0.005</td></tr>
   </table>
-  <p class="small mt-s">A bootstrap over datasets. Counting wins hid both effects.</p>
-  <aside class="notes"><p>From Lab 1.4's course run. The vendor table was generated to have a small-data advantage and a large-data disadvantage; the wholesaler's own curve did not show either at its sizes. That is the reply to the planning analyst: the claim shrinks to a small-table effect, and the wholesaler's own data does not confirm it.</p></aside>
+  <p class="small mt-s frag" data-frag="c">Zero on average hides two effects, and counting wins hid both. The intervals come from a <dfn data-term="bootstrap|bootstraps">bootstrap</dfn>: redraw the datasets many times and recompute the mean.</p>
+  <aside class="notes"><p>Ask for a guess: positive, negative or about zero? Press 1: about zero. Ask: does zero on average mean no effect anywhere? Press 2: split by table size. Press 3: the lesson, and how the intervals were made.</p><p>From Lab 1.4's course run. The vendor table was generated to have a small-data advantage and a large-data disadvantage; the wholesaler's own curve did not show either at its sizes. That is the reply to the planning analyst: the claim shrinks to a small-table effect, and the wholesaler's own data does not confirm it.</p></aside>
 </section>
 
 <section class="slide" data-label="Own evidence" id="own-curve-beats-claim" data-lo="LO1 LO6">
   <div class="kicker">The reply</div>
   <h2>Someone else's benchmark sets a hypothesis; your own curve tests it</h2>
-  <div class="prompt s" data-tool="Reply to the planning analyst">The claim compared an eight-member pretrained ensemble with untuned trees. At equal tuning and without the 13 overlapping datasets, the advantage is zero on average: positive under 3,000 rows, negative above. On our late-delivery data the two approaches cannot be told apart at any size from 500 to 50,000 orders.</div>
-  <aside class="notes"><p>Three lines, as Lab 1.4 asks. Note that the reply is not "the vendor is lying": it says what the evidence supports. Day 4's adoption memo will add licence, cost and residency, and the capstone protocol makes this whole day repeatable for any task.</p></aside>
+  <div class="prompt s frag" data-tool="Reply to the planning analyst">The claim compared an eight-member pretrained ensemble with untuned trees. At equal tuning and without the 13 overlapping datasets, the advantage is zero on average: positive under 3,000 rows, negative above. On our late-delivery data the two approaches cannot be told apart at any size from 500 to 50,000 orders.</div>
+  <aside class="notes"><p>Give pairs two minutes to say the reply aloud from the last three slides and Session 3's curve. Press 1: one good version. Note that it is not "the vendor is lying": it says what the evidence supports. Lab 1.4 asks for the same reply in three lines. Day 4's adoption memo will add licence, cost and where the data may go, and the capstone protocol makes this whole day repeatable for any task.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO1">
@@ -440,20 +460,20 @@ U.mean_ci(diff)</code></pre>
   <div class="kicker">Day 1 · Three things to keep</div>
   <h2>A fair comparison is designed before it is run</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Budget and folds</h4><p class="small mb0">Write the tuning budget down; keep each customer on one side.</p></div>
-    <div class="card c-cyan"><h4>Curves, not points</h4><p class="small mb0">Compare across sizes, with intervals of the paired difference.</p></div>
-    <div class="card c-coral"><h4>Claims are hypotheses</h4><p class="small mb0">Equal budgets, no overlap, an interval; then your own data.</p></div>
+    <div class="card c-teal frag"><h4>Budget and folds</h4><p class="small mb0">Write the tuning budget down; keep each customer on one side.</p></div>
+    <div class="card c-cyan frag"><h4>Curves, not points</h4><p class="small mb0">Compare across sizes, with intervals of the paired difference.</p></div>
+    <div class="card c-coral frag"><h4>Claims are hypotheses</h4><p class="small mb0">Equal budgets, no overlap, an interval; then your own data.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant to write one sentence for the head of supply planning that they could defend tomorrow. Collect two or three aloud. Remind them that the capstone rubric gives 25% to a fair comparison: today is that 25%.</p></aside>
+  <aside class="notes"><p>Ask each participant to write one sentence for the head of supply planning that they could defend tomorrow. Collect two or three aloud, then press three times and match them with the cards. The capstone rubric gives 25% to a fair comparison: today is that 25%.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow · Day 2</div>
   <h2>Stronger tabular models, built honestly</h2>
-  <p class="lead">The same orders, made stronger. Customer rates without leakage, constraints a planner signs, the loss each decision needs, and a stack that pays.</p>
+  <p class="lead">The same orders and four ways to improve our own model, each tested on customers it never saw.</p>
   <ul class="bullets">
     <li>Keep today's protocol: Day 2 scores every change on the same held-out customers.</li>
     <li>No download tomorrow: every lab runs on a laptop CPU.</li>
   </ul>
-  <aside class="notes"><p>Day 2 assumes AE-201's encoding basics and DS-301's Poisson and Tweedie families; each is recalled in one line, not retaught.</p></aside>
+  <aside class="notes"><p>Day 2 recalls one-hot encoding, log loss and Poisson regression in one line each, just before they are used; depth is in AE-201 and DS-301.</p></aside>
 </section>
