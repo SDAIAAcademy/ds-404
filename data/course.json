@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:55:31Z",
-    "version": "2027.3.1",
-    "commit": "9485294"
+    "at": "2026-12-20T13:33:16Z",
+    "version": "2027.4.0",
+    "commit": "86c7204"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-404",
     "code": "DS-404",
-    "version": "2027.3.1",
+    "version": "2027.4.0",
     "title": "Advanced Modelling for Structured Data",
     "tagline": "Decide when pretrained models, stronger table models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift",
     "description": "Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.",

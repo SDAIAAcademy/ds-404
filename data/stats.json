@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:55:31Z",
-    "version": "2027.3.1",
-    "commit": "9485294"
+    "at": "2026-12-20T13:33:16Z",
+    "version": "2027.4.0",
+    "commit": "86c7204"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 176,
-    "words": 12372,
+    "words": 12368,
     "notes": 158,
     "notes_ratio": 0.9,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Pretrained models for tables",
       "slides": 43,
-      "words": 3107,
+      "words": 3103,
       "notes": 39,
       "notes_ratio": 0.91,
       "activities": 4,

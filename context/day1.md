@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -42,7 +42,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Sized.** How large is the difference, and how sure are we?
 - **Decided.** Accuracy is one column. Cost, licence and the data's classification are the others.
 
-> **AI policy.** Artificial intelligence (AI) off for the supervised check and the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
+> **AI policy.** Artificial intelligence (AI) off for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
 
 #### [day1#food-wholesaler] A fictional food wholesaler wants to know which new models earn their place
 
