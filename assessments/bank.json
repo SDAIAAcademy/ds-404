@@ -40,7 +40,7 @@
         "400",
         "375",
         "434",
-        "466"
+        "464"
       ],
       "correct": [
         2
@@ -95,7 +95,7 @@
     {
       "id": "q-prework-coverage-01",
       "type": "single",
-      "prompt": "Pre-work. A forecaster's 80% bands held the actual demand on 62 of 100 days. What does that tell you?",
+      "prompt": "Pre-work. A forecaster's 80% bands held the actual demand on 62 of 100 days. Its median was too high on 50 days and too low on 50. What does that tell you?",
       "options": [
         "The bands are too wide, so the forecaster is less confident than it should be",
         "The bands are too narrow: the forecaster is more confident than it should be",

@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+- Corrected: day 2's `interaction-groups` and Lab 2.2 said that an interaction constraint acts on a whole tree; it acts on a branch, and one tree can hold columns of several groups.
+- Corrected: day 1 notes on pretraining data. Chronos-2 was trained on real and synthetic series, and the default TabPFN-2.5 classifier was trained further on real data. The slide `training-rows-as-context` now says "mostly on synthetic tables".
+- Corrected: day 3 notes. The week of Eid al-Adha in `two-rankings` is 25 to 31 May (it said 24 to 30 May); the three-reefer demonstration in `checkpoint-2` needs `gapRel=0.0`.
+- Corrected: day 4 notes. Lab 4.2 makes fifteen fits (they said fourteen); the transfer regulation asks for a risk assessment in the cases of its Article 7 (notes of `residency` and Lab 4.4), not before every transfer.
+- Corrected: lab text. Lab 2.3's stretch on which loss keeps the training total, Lab 3.3's last remark (a case of dairy, not a SAR), Lab 4.4's reference to Days 1 and 3, and a comment in `labs/wholesale.py`.
+- Corrected: the wrong option "466" of `q-prework-newsvendor-01` is now 464, the 0.9 quantile that its feedback names.
+- Changed: day 1 `checkpoint-2`, day 3 `checkpoint-4`, day 4 `checkpoint-4` and `q-prework-coverage-01` are reworded so that only the key can be defended. Day 4's checkpoints 2, 3 and 4 are shorter, so that an answered checkpoint fits its slide.
+- Answer keys, outcomes, slide ids, measured numbers and lab results are unchanged.
+
 ## 2027.3.0 (2026-12-20)
 
 - Changed: pacing of every day. Answers, results and rules now appear step by step after the question they answer; terms are defined once, where they are first needed, and listed under `terms` in `course.json`. New day 1 slides `course-map` and `course-assumes` (a short refresher). Slide ids, answer keys, outcomes, measured numbers and lab code are unchanged.

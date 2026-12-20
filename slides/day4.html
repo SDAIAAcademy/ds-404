@@ -185,20 +185,20 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which promise can you make the northern region's operations manager?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. Knowing what you know now, what should the report have said?</p>
+    <p class="lead">Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. What should the report have said?</p>
     <div class="opts">
       <div class="opt" data-ok>A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive</div>
       <div class="opt" data-why="Keeps the leaky estimate: random folds put the same customers on both sides">AUC 0.87, since random folds use the most data</div>
       <div class="opt" data-why="Picks a scheme that leaks across time through repeat customers">A temporal AUC of 0.88, since the north is later in time</div>
       <div class="opt" data-why="Overcorrects: ranking held up under region-held-out validation, only calibration failed">No estimate at all: nothing measured on old data applies to the north</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The scheme that held out a whole region matched the deployed ranking. Calibration depends on the late rate, which only northern outcomes reveal.</div>
+    <div class="callout tip why"><b>Why.</b> Holding out a region matched the deployed ranking. Calibration needs the north's late rate, which only its outcomes reveal.</div>
   </div>
   <aside class="notes"><p>Answer: A. Then ask what date to put on recalibration: as soon as a few hundred northern outcomes per segment are in.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>Fourteen LightGBM fits on 72,000 orders: about a minute and a half with one thread; quick mode uses a third of the old orders. Watch for a temporal split by order index instead of date, and for region-held-out folds that leave the north in training. The stretch (depot D3 to depot D6) shows whether a few months of the new region fix the calibration.</p></aside>
+  <aside class="notes"><p>Fifteen LightGBM fits on up to 72,000 orders: about a minute and a half with one thread; quick mode uses a third of the old orders. Watch for a temporal split by order index instead of date, and for region-held-out folds that leave the north in training. The stretch (depot D3 to depot D6) shows whether a few months of the new region fix the calibration.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -273,12 +273,12 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">After weighting, coverage in the north is 90.1% overall but 81.0% for institutional customers. Which statement is right?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes weighting gives coverage in every subgroup: its guarantee is marginal, over the deployment distribution">The weights are wrong: weighted conformal guarantees 90% in every segment</div>
+      <div class="opt" data-why="Assumes coverage in every subgroup: the guarantee is marginal">The weights are wrong: weighted conformal guarantees 90% in every segment</div>
       <div class="opt" data-why="Blames sample size: 956 orders are enough to see a 9-point gap">Institutional customers are too few to measure coverage</div>
       <div class="opt" data-why="Thinks larger weights fix concept shift: no reweighting of old orders reproduces a link that changed">Raising the institutional weights would fix it</div>
       <div class="opt" data-ok>Weights correct a change in the inputs; the institutional gap is a change in the link, which needs northern outcomes</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Reweighting old orders can only reproduce relationships the old orders had.</div>
+    <div class="callout tip why"><b>Why.</b> Reweighting old orders only reproduces links they already had.</div>
   </div>
   <aside class="notes"><p>Answer: D. Mention Mondrian (group-conditional) conformal as the tool for per-segment coverage once the segment has its own calibration data.</p></aside>
 </section>
@@ -324,7 +324,7 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
     <tr><td>Daily demand by product and depot</td><td>Restricted</td><td class="frag" data-frag="c">no</td><td class="frag" data-frag="c">the wholesaler's policy: an approved exception</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">Where data is stored and processed is its <dfn data-term="data residency|residency">residency</dfn>. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.</p>
-  <aside class="notes"><p>Ask: the orders hold customer ids and no names; is that personal data? Press 1: yes, some customers are sole traders. Press 2: what a transfer needs. Press 3: the demand series. Press 4: the name, and the way out.</p><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires a risk assessment before a transfer (Article 7) and, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4). The National Data Governance Policies define the classification levels for public entities; the wholesaler, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
+  <aside class="notes"><p>Ask: the orders hold customer ids and no names; is that personal data? Press 1: yes, some customers are sole traders. Press 2: what a transfer needs. Press 3: the demand series. Press 4: the name, and the way out.</p><p>The Personal Data Protection Law, Article 29, allows a transfer only for listed purposes, with an adequate level of protection and the minimum data needed. The Regulation on Personal Data Transfer outside the Kingdom requires, in its exempted cases, safeguards such as standard contractual clauses, binding common rules or a certificate (Article 4) and a risk assessment before the transfer (Article 7). The National Data Governance Policies define the classification levels for public entities; the wholesaler, a private company, applies the same levels in its own register by choice. Sources: the national references in the README.</p></aside>
 </section>
 
 <section class="slide" data-label="Four decisions" id="adoption-table" data-lo="LO6" data-minutes="3">
@@ -358,14 +358,14 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
   <div class="kicker">Checkpoint</div>
   <h2>Which option can the wholesaler use for late-delivery risk?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?</p>
+    <p class="lead">A cloud reseller hosts the open TabPFN-2.6 weights outside the Kingdom, for SAR 6 per 1,000 predictions, and shows a strong benchmark score. The task reads orders with customer ids. What would still block it if it ran inside the Kingdom?</p>
     <div class="opts">
-      <div class="opt" data-why="Puts cost first: a few riyals per thousand predictions is trivial next to the other two checks">The price per prediction</div>
+      <div class="opt" data-why="Puts cost first: a few riyals per thousand predictions is trivial">The price per prediction</div>
       <div class="opt" data-ok>The licence: its outputs are for non-commercial use only</div>
       <div class="opt" data-why="Treats the benchmark as evidence for the wholesaler: it is a hypothesis to test on the wholesaler's own data">The benchmark score is not high enough</div>
-      <div class="opt" data-why="Names a real obstacle but not the first: even self-hosted in the Kingdom, the licence forbids commercial use">Only the transfer of personal data outside the Kingdom</div>
+      <div class="opt" data-why="Names a real obstacle, but one that hosting in the Kingdom removes">The transfer of personal data outside the Kingdom</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Self-hosting would solve the residency question. A reseller cannot grant commercial rights it does not hold, so only an agreement with the model's maker solves the licence.</div>
+    <div class="callout tip why"><b>Why.</b> A reseller cannot grant commercial rights it does not hold. Only an agreement with the model's maker solves the licence.</div>
   </div>
   <aside class="notes"><p>Answer: B. D is the strongest distractor; point out that the residency problem has a remedy (self-hosting) and the licence does not. If someone asks about the maker's own hosted service: that is a different contract, with its own terms and its own residency question, and it would be assessed on those.</p></aside>
 </section>

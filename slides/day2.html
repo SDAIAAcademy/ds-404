@@ -269,7 +269,7 @@ model = U.fast_lgbm(
 
 <section class="slide" data-label="Groups" id="interaction-groups" data-lo="LO2">
   <div class="kicker">The second kind of constraint</div>
-  <h2>Which columns may meet inside one tree?</h2>
+  <h2>Which columns may meet on one branch?</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.2"><code class="language-python">GROUPS = [
   ["distance_km", "chilled_share",       # route
@@ -279,11 +279,11 @@ model = U.fast_lgbm(
   ["cases", "weight_kg", "lines",        # load
    "truck_util", "chilled_share"]]</code></pre>
     <ul class="bullets">
-      <li class="frag">An <dfn data-term="interaction constraint|interaction constraints|interaction groups|interaction group">interaction constraint</dfn> lists groups of columns; only columns of one group share a tree.</li>
+      <li class="frag">An <dfn data-term="interaction constraint|interaction constraints|interaction groups|interaction group">interaction constraint</dfn> lists groups of columns; only columns of one group share a branch.</li>
       <li class="frag">Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Press 1: the rule and its name; each tree then reads as a story about one group. Ask: the groups had the best grouped log loss two slides ago; keep them? Press 2: not yet. On the far northern orders the AUC with interaction groups was 0.671 against 0.676 monotone only. The rule written in the lab: keep the monotone constraints; add interaction groups only if they win on grouped folds and on the north.</p><p>LightGBM takes interaction_constraints as lists of column indices; a column may appear in several groups.</p></aside>
+  <aside class="notes"><p>Press 1: the rule and its name. A branch is one path from the root to a leaf; one tree can still hold columns of several groups. Ask: the groups had the best grouped log loss two slides ago; keep them? Press 2: not yet. On the far northern orders the AUC with interaction groups was 0.671 against 0.676 monotone only. The rule written in the lab: keep the monotone constraints; add interaction groups only if they win on grouped folds and on the north.</p><p>LightGBM takes interaction_constraints as lists of column indices; a column may appear in several groups.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">

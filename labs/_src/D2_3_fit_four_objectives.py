@@ -205,8 +205,8 @@ U.save_reference("d2_3", {"n_train": len(train), "n_test": len(test), "on_time_s
 # ## ✱ Stretch · Fit a Tweedie objective with power 1.5 and compare its total with the Poisson model's
 #
 # `{"objective": "tweedie", "tweedie_variance_power": 1.5}` treats the target as a mass at zero plus a positive
-# amount. Compare its training total with the Poisson model's. Only the Poisson deviance with a log link keeps
-# the training total exactly; read the LightGBM parameter page for what the power changes.
+# amount. Compare its training total with the Poisson model's. The Poisson deviance with a log link keeps the
+# training total, nearly in boosting; a Tweedie deviance need not. Read the LightGBM parameter page for what the power changes.
 #
 # ## Checkpoint
 #

@@ -243,7 +243,7 @@ U.save_reference("d3_3", {"overall": overall.reset_index().to_dict("records"), "
 # **Look at.** Over twelve weeks the two rankings agree on the order. Week by week they do not, and at the
 # origin 2026-05-10 the forecaster with the lower error has the higher regret. Error weighs the 0.1, 0.5 and
 # 0.9 quantiles equally on every product; the orders use the 0.9 quantile of dry goods and a low quantile of
-# dairy, and a SAR of dairy leftover weighs far more than a SAR of rice error.
+# dairy, and a case of dairy leftover costs far more than a case of rice left over or short.
 
 # %% [markdown]
 # ## ✱ Stretch · A lower shortage cost

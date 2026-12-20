@@ -226,7 +226,7 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Zero slack is not value. The depot space limits the plan; the reefers do not.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Ask a participant to prove it in the lab: change available_per_week to 3 and re-solve; the objective does not move.</p></aside>
+  <aside class="notes"><p>Answer: B. Ask a participant to prove it in the lab: change available_per_week to 3, solve with pulp.HiGHS(msg=False, gapRel=0.0), and the objective does not move. Without gapRel=0.0 the solver may stop within its default tolerance, at a plan that costs about SAR 1.50 more.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
@@ -281,7 +281,7 @@ prob.solve(pulp.HiGHS(msg=False))</code></pre>
     <tr><td>Smoothing</td><td class="frag" data-frag="a">0.598</td><td class="frag" data-frag="b">SAR 148,737</td><td class="frag" data-frag="c">0.565</td><td class="frag" data-frag="c">SAR 51,832</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">Over twelve weeks, yes; from one start date, no. The week's best forecaster differs between the two in 5 of 12 weeks.</p>
-  <aside class="notes"><p>The loss is the scaled quantile loss. Press 1: the ranking by error. Ask: same order in riyals? Press 2: yes. Press 3: the four weeks from 10 May; give the room time to find the two that swap. Press 4: the answer.</p><p>From data/reference/d3_3.json. At the origin 2026-05-10 the zero-shot forecaster has lower error than smoothing and higher regret: SAR 30,032 of it in the week of 24 to 30 May, which holds Eid al-Adha (27 May). Chilled dairy carries about 70% of every forecaster's regret.</p></aside>
+  <aside class="notes"><p>The loss is the scaled quantile loss. Press 1: the ranking by error. Ask: same order in riyals? Press 2: yes. Press 3: the four weeks from 10 May; give the room time to find the two that swap. Press 4: the answer.</p><p>From data/reference/d3_3.json. At the origin 2026-05-10 the zero-shot forecaster has lower error than smoothing and higher regret: SAR 30,032 of it in the week of 25 to 31 May, which holds Eid al-Adha (27 May). Chilled dairy carries about 70% of every forecaster's regret.</p></aside>
 </section>
 
 <section class="slide" data-label="Twelve weeks" id="regret-interval" data-lo="LO4 LO3">
@@ -389,10 +389,10 @@ daily = np.maximum(mu + scale * sd * z, 0)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>How likely are two shortages together?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?</p>
+    <p class="lead">With the orders fixed, rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?</p>
     <div class="opts">
       <div class="opt" data-ok>When a shared shock, such as a pre-Eid rush, lifts both demands in the same week</div>
-      <div class="opt" data-why="Confuses a common supplier truck with common demand: the plan fixes the orders, and shortages come from demand">When both come from the same supplier</div>
+      <div class="opt" data-why="Confuses a shared truck with shared demand: the cuts are already inside each 10%, and shortages now come from demand">When both orders were cut to fit the same truck</div>
       <div class="opt" data-why="Treats low daily correlation as no risk: the weekly totals still share any common shock">When each product's days are independent of each other</div>
       <div class="opt" data-why="Blames the width of each band: too-wide bands would make each 10% too high, while the 1% is wrong because it multiplies the two as if independent">When the forecaster's bands are too wide</div>
     </div>

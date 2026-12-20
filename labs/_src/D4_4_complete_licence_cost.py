@@ -86,8 +86,8 @@ U.check(cands.set_index("model").licence_ok.to_dict() == {"TabICLv2": True, "Tab
 #
 # - **Personal data leaving the Kingdom.** The Personal Data Protection Law (Article 29) allows a transfer only for
 #   listed purposes, with an adequate level of protection and the minimum data needed; the Regulation on Personal
-#   Data Transfer outside the Kingdom requires a risk assessment before it (Article 7) and appropriate safeguards
-#   (standard contractual clauses, binding common rules or a certificate) in the exempted cases (Article 4).
+#   Data Transfer outside the Kingdom requires, in its exempted cases, appropriate safeguards (standard contractual
+#   clauses, binding common rules or a certificate: Article 4) and a risk assessment before the transfer (Article 7).
 # - **Restricted data.** The wholesaler's policy, which follows the levels of the National Data Governance Policies, keeps
 #   Restricted data on systems the wholesaler controls in the Kingdom unless the data protection officer approves an exception.
 # - Any option whose location the user does not choose (such as Google Colab) counts as outside the Kingdom; it is
@@ -137,7 +137,7 @@ U.check(rows[rows.deployment.str.contains("in the Kingdom")].residency.eq("allow
 # The workload, as the capacity planner's IT colleague estimated it (synthetic, like the rates): late-delivery risk scores about
 # 2,300 orders a month (every order once, when it is booked), well under an hour of CPU self-hosted; the weekly demand run forecasts 400
 # series for 28 days, about 3 CPU hours or 0.5 GPU hours a week. Neither course run measured a real pretrained
-# model's run time: the stand-ins answered (Days 1 and 2).
+# model's run time: the stand-ins answered (Days 1 and 3).
 #
 # ✏️ **Exercise** · Return the monthly cost in SAR of each option in `WORKLOAD`.
 

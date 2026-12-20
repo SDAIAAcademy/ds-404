@@ -191,7 +191,7 @@ U.check(table["far north mean risk"].max() < observed_far,
 #
 # ## 5 · Interaction constraints, and the rule to keep (4')
 #
-# `interaction_constraints` lists groups of columns that may meet inside one tree; columns in different groups
+# `interaction_constraints` lists groups of columns that may meet on one branch; columns that share no group
 # never interact. Here the route columns stay together, the calendar and customer columns stay together, and
 # the load columns stay together.
 
