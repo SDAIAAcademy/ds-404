@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:42:57Z",
-    "version": "2027.3.0",
-    "commit": "1deb744"
+    "at": "2026-12-20T08:55:31Z",
+    "version": "2027.3.1",
+    "commit": "9485294"
   },
   "lang": "en",
   "dir": "ltr",
@@ -168,7 +168,7 @@
       "n": 18,
       "session": 2,
       "title": "It reads your labelled rows and predicts, with no training on them",
-      "text": "Inside a pretrained model It reads your labelled rows and predicts, with no training on them Pretraining once, by the vendor, on synthetic tables → Context your labelled training rows → Query your test rows → Output probabilities, with no parameter updated Two names. Predicting from rows read as context is in-context learning. A model pretrained to do it on any table is a tabular foundation model.",
+      "text": "Inside a pretrained model It reads your labelled rows and predicts, with no training on them Pretraining once, by the vendor, mostly on synthetic tables → Context your labelled training rows → Query your test rows → Output probabilities, with no parameter updated Two names. Predicting from rows read as context is in-context learning. A model pretrained to do it on any table is a tabular foundation model.",
       "href": "../slides/day1.html#training-rows-as-context"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "What makes the run-time comparison fair?",
-      "text": "Checkpoint What makes the run-time comparison fair? The pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison? The type of processor each model ran on Nothing: fit time is the cost that matters The 103 fits the baseline's tuning cost before that fit The AUC of each model on the same folds",
+      "text": "Checkpoint What makes the run-time comparison fair? On the same processor, the pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison? The type of processor each model ran on Nothing: fit time is the cost that matters The 103 fits the baseline's tuning cost before that fit The AUC of each model on the same folds",
       "href": "../slides/day1.html#checkpoint-2"
     },
     {
@@ -590,8 +590,8 @@
       "id": "interaction-groups",
       "n": 22,
       "session": 2,
-      "title": "Which columns may meet inside one tree?",
-      "text": "The second kind of constraint Which columns may meet inside one tree? GROUPS = [ [\"distance_km\", \"chilled_share\", # route \"driver_tenure_m\", \"truck_util\"], [\"segment\", \"ramadan\", \"pre_eid\", # customer, \"dow\", \"lines\", \"promised_hours\"], # calendar [\"cases\", \"weight_kg\", \"lines\", # load \"truck_util\", \"chilled_share\"]] An interaction constraint lists groups of columns; only columns of one group share a tree. Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.",
+      "title": "Which columns may meet on one branch?",
+      "text": "The second kind of constraint Which columns may meet on one branch? GROUPS = [ [\"distance_km\", \"chilled_share\", # route \"driver_tenure_m\", \"truck_util\"], [\"segment\", \"ramadan\", \"pre_eid\", # customer, \"dow\", \"lines\", \"promised_hours\"], # calendar [\"cases\", \"weight_kg\", \"lines\", # load \"truck_util\", \"chilled_share\"]] An interaction constraint lists groups of columns; only columns of one group share a branch. Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.",
       "href": "../slides/day2.html#interaction-groups"
     },
     {
@@ -1131,7 +1131,7 @@
       "n": 38,
       "session": 4,
       "title": "How likely are two shortages together?",
-      "text": "Checkpoint How likely are two shortages together? Rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong? When a shared shock, such as a pre-Eid rush, lifts both demands in the same week When both come from the same supplier When each product's days are independent of each other When the forecaster's bands are too wide",
+      "text": "Checkpoint How likely are two shortages together? With the orders fixed, rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong? When a shared shock, such as a pre-Eid rush, lifts both demands in the same week When both orders were cut to fit the same truck When each product's days are independent of each other When the forecaster's bands are too wide",
       "href": "../slides/day3.html#checkpoint-4"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 18,
       "session": 2,
       "title": "Which promise can you make the northern region's operations manager?",
-      "text": "Checkpoint Which promise can you make the northern region's operations manager? Before the north opened, the analyst reported \"AUC 0.87, well calibrated\" from random 5-fold validation on the old depots. Knowing what you know now, what should the report have said? A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive AUC 0.87, since random folds use the most data A temporal AUC of 0.88, since the north is later in time No estimate at all: nothing measured on old data applies to the north",
+      "text": "Checkpoint Which promise can you make the northern region's operations manager? Before the north opened, the analyst reported \"AUC 0.87, well calibrated\" from random 5-fold validation on the old depots. What should the report have said? A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive AUC 0.87, since random folds use the most data A temporal AUC of 0.88, since the north is later in time No estimate at all: nothing measured on old data applies to the north",
       "href": "../slides/day4.html#checkpoint-2"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 34,
       "session": 4,
       "title": "Which option can the wholesaler use for late-delivery risk?",
-      "text": "Checkpoint Which option can the wholesaler use for late-delivery risk? A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first? The price per prediction The licence: its outputs are for non-commercial use only The benchmark score is not high enough Only the transfer of personal data outside the Kingdom",
+      "text": "Checkpoint Which option can the wholesaler use for late-delivery risk? A cloud reseller hosts the open TabPFN-2.6 weights outside the Kingdom, for SAR 6 per 1,000 predictions, and shows a strong benchmark score. The task reads orders with customer ids. What would still block it if it ran inside the Kingdom? The price per prediction The licence: its outputs are for non-commercial use only The benchmark score is not high enough The transfer of personal data outside the Kingdom",
       "href": "../slides/day4.html#checkpoint-4"
     },
     {

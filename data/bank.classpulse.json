@@ -63,14 +63,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 15
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "The pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?",
+      "prompt": "On the same processor, the pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?",
       "options": [
         "The type of processor each model ran on",
         "Nothing: fit time is the cost that matters",
@@ -91,7 +91,7 @@
       "displayMode": "full",
       "explanation": "The baseline's single fit was bought with a search; the pretrained model ran with defaults. The table carries tuning time, fit time and predict time.",
       "misconceptions": [
-        "Thinks hardware explains everything: both ran on the same CPU here",
+        "Thinks hardware explains everything: both ran on the same processor here",
         "Treats prediction as free: for an in-context model it is where most of the cost lives, so it must be counted, not dropped",
         "",
         "Confuses accuracy with cost: AUC is a separate column of the same table"
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 24
     },
     {
@@ -135,8 +135,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 32
     },
     {
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 40
     },
     {
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 13
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 23
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 32
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 41
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 3
     },
     {
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 12
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 21
     },
     {
@@ -495,17 +495,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 29
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?",
+      "prompt": "With the orders fixed, rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?",
       "options": [
         "When a shared shock, such as a pre-Eid rush, lifts both demands in the same week",
-        "When both come from the same supplier",
+        "When both orders were cut to fit the same truck",
         "When each product's days are independent of each other",
         "When the forecaster's bands are too wide"
       ],
@@ -524,15 +524,15 @@
       "explanation": "10% times 10% assumes independence. A shared shock makes shortages arrive together.",
       "misconceptions": [
         "",
-        "Confuses a common supplier truck with common demand: the plan fixes the orders, and shortages come from demand",
+        "Confuses a shared truck with shared demand: the cuts are already inside each 10%, and shortages now come from demand",
         "Treats low daily correlation as no risk: the weekly totals still share any common shock",
         "Blames the width of each band: too-wide bands would make each 10% too high, while the 1% is wrong because it multiplies the two as if independent"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 38
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 3
     },
     {
@@ -603,14 +603,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 10
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "Before the north opened, the analyst reported \"AUC 0.87, well calibrated\" from random 5-fold validation on the old depots. Knowing what you know now, what should the report have said?",
+      "prompt": "Before the north opened, the analyst reported \"AUC 0.87, well calibrated\" from random 5-fold validation on the old depots. What should the report have said?",
       "options": [
         "A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive",
         "AUC 0.87, since random folds use the most data",
@@ -629,7 +629,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The scheme that held out a whole region matched the deployed ranking. Calibration depends on the late rate, which only northern outcomes reveal.",
+      "explanation": "Holding out a region matched the deployed ranking. Calibration needs the north's late rate, which only its outcomes reveal.",
       "misconceptions": [
         "",
         "Keeps the leaky estimate: random folds put the same customers on both sides",
@@ -639,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 18
     },
     {
@@ -665,9 +665,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Reweighting old orders can only reproduce relationships the old orders had.",
+      "explanation": "Reweighting old orders only reproduces links they already had.",
       "misconceptions": [
-        "Assumes weighting gives coverage in every subgroup: its guarantee is marginal, over the deployment distribution",
+        "Assumes coverage in every subgroup: the guarantee is marginal",
         "Blames sample size: 956 orders are enough to see a 9-point gap",
         "Thinks larger weights fix concept shift: no reweighting of old orders reproduces a link that changed",
         ""
@@ -675,19 +675,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 26
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?",
+      "prompt": "A cloud reseller hosts the open TabPFN-2.6 weights outside the Kingdom, for SAR 6 per 1,000 predictions, and shows a strong benchmark score. The task reads orders with customer ids. What would still block it if it ran inside the Kingdom?",
       "options": [
         "The price per prediction",
         "The licence: its outputs are for non-commercial use only",
         "The benchmark score is not high enough",
-        "Only the transfer of personal data outside the Kingdom"
+        "The transfer of personal data outside the Kingdom"
       ],
       "key": {
         "indices": [
@@ -701,18 +701,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Self-hosting would solve the residency question. A reseller cannot grant commercial rights it does not hold, so only an agreement with the model's maker solves the licence.",
+      "explanation": "A reseller cannot grant commercial rights it does not hold. Only an agreement with the model's maker solves the licence.",
       "misconceptions": [
-        "Puts cost first: a few riyals per thousand predictions is trivial next to the other two checks",
+        "Puts cost first: a few riyals per thousand predictions is trivial",
         "",
         "Treats the benchmark as evidence for the wholesaler: it is a hypothesis to test on the wholesaler's own data",
-        "Names a real obstacle but not the first: even self-hosted in the Kingdom, the licence forbids commercial use"
+        "Names a real obstacle, but one that hosting in the Kingdom removes"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 34
     },
     {
@@ -747,8 +747,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 28
     },
     {
@@ -759,7 +759,7 @@
         "400",
         "375",
         "434",
-        "466"
+        "464"
       ],
       "key": {
         "indices": [
@@ -783,8 +783,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 7
     },
     {
@@ -819,14 +819,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 17
     },
     {
       "id": "q-prework-coverage-01",
       "type": "single",
-      "prompt": "Pre-work. A forecaster's 80% bands held the actual demand on 62 of 100 days. What does that tell you?",
+      "prompt": "Pre-work. A forecaster's 80% bands held the actual demand on 62 of 100 days. Its median was too high on 50 days and too low on 50. What does that tell you?",
       "options": [
         "The bands are too wide, so the forecaster is less confident than it should be",
         "The bands are too narrow: the forecaster is more confident than it should be",
@@ -855,8 +855,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 4
     },
     {
@@ -891,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 11
     },
     {
@@ -928,8 +928,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 13
     },
     {
@@ -964,8 +964,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 30
     },
     {
@@ -1000,8 +1000,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 37
     },
     {
@@ -1036,8 +1036,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 40
     },
     {
@@ -1072,8 +1072,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 39
     },
     {
@@ -1108,8 +1108,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 37
     },
     {
@@ -1144,8 +1144,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 26
     },
     {
@@ -1180,8 +1180,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 20
     },
     {
@@ -1216,8 +1216,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 18
     },
     {
@@ -1252,8 +1252,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 34
     },
     {
@@ -1288,8 +1288,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 6
     },
     {
@@ -1324,8 +1324,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 13
     },
     {
@@ -1360,8 +1360,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 22
     },
     {
@@ -1396,8 +1396,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 13
     },
     {
@@ -1432,8 +1432,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 30
     },
     {
@@ -1468,8 +1468,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 31
     },
     {
@@ -1504,8 +1504,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 32
     },
     {
@@ -1540,8 +1540,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 29
     },
     {
@@ -1576,8 +1576,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 11
     },
     {
@@ -1612,8 +1612,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 19
     },
     {
@@ -1648,8 +1648,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 30
     },
     {
@@ -1685,8 +1685,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 36
     },
     {
@@ -1721,8 +1721,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 9
     },
     {
@@ -1757,8 +1757,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 7
     },
     {
@@ -1793,8 +1793,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 19
     },
     {
@@ -1829,8 +1829,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 20
     },
     {
@@ -1865,8 +1865,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 27
     },
     {
@@ -1901,8 +1901,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 29
     },
     {
@@ -1937,8 +1937,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 30
     },
     {
@@ -1973,8 +1973,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 36
     },
     {
@@ -2009,8 +2009,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 40
     },
     {
@@ -2045,8 +2045,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 7
     },
     {
@@ -2081,8 +2081,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 16
     },
     {
@@ -2117,8 +2117,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 26
     },
     {
@@ -2153,8 +2153,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 33
     },
     {
@@ -2190,8 +2190,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 8
     },
     {
@@ -2226,8 +2226,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 16
     },
     {
@@ -2262,8 +2262,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 23
     },
     {
@@ -2298,8 +2298,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730977000,
-      "updatedAt": 1797730977000,
+      "createdAt": 1797756931000,
+      "updatedAt": 1797756931000,
       "slide": 29
     }
   ]

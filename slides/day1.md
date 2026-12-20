@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -215,7 +215,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 *Inside a pretrained model*
 
-1. **Pretraining** once, by the vendor, on synthetic tables
+1. **Pretraining** once, by the vendor, mostly on synthetic tables
 2. **Context** your labelled training rows
 3. **Query** your test rows
 4. **Output** probabilities, with no parameter updated
@@ -286,7 +286,7 @@ Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.00
 
 *Checkpoint*
 
-**Question:** The pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?
+**Question:** On the same processor, the pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?
 
 - A. The type of processor each model ran on
 - B. Nothing: fit time is the cost that matters

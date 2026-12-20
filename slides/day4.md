@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -214,7 +214,7 @@ The average hid them: an AUC of 0.651 is weak, where 0.5 is a coin toss.
 
 *Checkpoint*
 
-**Question:** Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. Knowing what you know now, what should the report have said?
+**Question:** Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. What should the report have said?
 
 - A. A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive
 - B. AUC 0.87, since random folds use the most data
@@ -404,12 +404,12 @@ Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small ne
 
 *Checkpoint*
 
-**Question:** A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?
+**Question:** A cloud reseller hosts the open TabPFN-2.6 weights outside the Kingdom, for SAR 6 per 1,000 predictions, and shows a strong benchmark score. The task reads orders with customer ids. What would still block it if it ran inside the Kingdom?
 
 - A. The price per prediction
 - B. The licence: its outputs are for non-commercial use only
 - C. The benchmark score is not high enough
-- D. Only the transfer of personal data outside the Kingdom
+- D. The transfer of personal data outside the Kingdom
 
 #### [day4#lab-4-4] Licence, cost and residency
 

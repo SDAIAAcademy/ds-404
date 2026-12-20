@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -231,7 +231,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 *Inside a pretrained model*
 
-1. **Pretraining** once, by the vendor, on synthetic tables
+1. **Pretraining** once, by the vendor, mostly on synthetic tables
 2. **Context** your labelled training rows
 3. **Query** your test rows
 4. **Output** probabilities, with no parameter updated
@@ -302,7 +302,7 @@ Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.00
 
 *Checkpoint*
 
-**Question:** The pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?
+**Question:** On the same processor, the pretrained model took 0.3 seconds per fold and the baseline 0.4. The planning analyst concludes the pretrained model is cheaper. What is missing from his comparison?
 
 - A. The type of processor each model ran on
 - B. Nothing: fit time is the cost that matters
@@ -797,7 +797,7 @@ Nothing here. A constraint can win because it forbids shapes that fit only the t
 
 A constraint fixes the direction, not the slope: past the last training distance every tree is flat.
 
-#### [day2#interaction-groups] Which columns may meet inside one tree?
+#### [day2#interaction-groups] Which columns may meet on one branch?
 
 *The second kind of constraint*
 
@@ -812,7 +812,7 @@ GROUPS = [
    "truck_util", "chilled_share"]]
 ```
 
-- An interaction constraint lists groups of columns; only columns of one group share a tree.
+- An interaction constraint lists groups of columns; only columns of one group share a branch.
 - Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.
 
 #### [day2#checkpoint-2] Keep the constraint?
@@ -1511,10 +1511,10 @@ Independent days and bands taken at face value are the optimistic corner. P003, 
 
 *Checkpoint*
 
-**Question:** Rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?
+**Question:** With the orders fixed, rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?
 
 - A. When a shared shock, such as a pre-Eid rush, lifts both demands in the same week
-- B. When both come from the same supplier
+- B. When both orders were cut to fit the same truck
 - C. When each product's days are independent of each other
 - D. When the forecaster's bands are too wide
 
@@ -1752,7 +1752,7 @@ The average hid them: an AUC of 0.651 is weak, where 0.5 is a coin toss.
 
 *Checkpoint*
 
-**Question:** Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. Knowing what you know now, what should the report have said?
+**Question:** Before the north opened, the analyst reported "AUC 0.87, well calibrated" from random 5-fold validation on the old depots. What should the report have said?
 
 - A. A region-held-out AUC near 0.77, and no promise on calibrated probabilities until northern outcomes arrive
 - B. AUC 0.87, since random folds use the most data
@@ -1942,12 +1942,12 @@ Running costs from the synthetic sheet: SAR 2 to 84 a month per option, small ne
 
 *Checkpoint*
 
-**Question:** A cloud reseller offers the open TabPFN-2.6 weights as a hosted service outside the Kingdom. It charges SAR 6 per 1,000 predictions and shows a strong benchmark score. The task reads the wholesaler's orders with customer ids. What blocks it first?
+**Question:** A cloud reseller hosts the open TabPFN-2.6 weights outside the Kingdom, for SAR 6 per 1,000 predictions, and shows a strong benchmark score. The task reads orders with customer ids. What would still block it if it ran inside the Kingdom?
 
 - A. The price per prediction
 - B. The licence: its outputs are for non-commercial use only
 - C. The benchmark score is not high enough
-- D. Only the transfer of personal data outside the Kingdom
+- D. The transfer of personal data outside the Kingdom
 
 #### [day4#lab-4-4] Licence, cost and residency
 

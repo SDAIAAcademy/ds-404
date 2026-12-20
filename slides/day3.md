@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -437,10 +437,10 @@ Independent days and bands taken at face value are the optimistic corner. P003, 
 
 *Checkpoint*
 
-**Question:** Rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?
+**Question:** With the orders fixed, rice and sugar each run short in 10% of weeks. A planner reports a 1% chance that both run short in the same week. When is that report most wrong?
 
 - A. When a shared shock, such as a pre-Eid rush, lifts both demands in the same week
-- B. When both come from the same supplier
+- B. When both orders were cut to fit the same truck
 - C. When each product's days are independent of each other
 - D. When the forecaster's bands are too wide
 

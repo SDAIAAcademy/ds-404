@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -288,7 +288,7 @@ Nothing here. A constraint can win because it forbids shapes that fit only the t
 
 A constraint fixes the direction, not the slope: past the last training distance every tree is flat.
 
-#### [day2#interaction-groups] Which columns may meet inside one tree?
+#### [day2#interaction-groups] Which columns may meet on one branch?
 
 *The second kind of constraint*
 
@@ -303,7 +303,7 @@ GROUPS = [
    "truck_util", "chilled_share"]]
 ```
 
-- An interaction constraint lists groups of columns; only columns of one group share a tree.
+- An interaction constraint lists groups of columns; only columns of one group share a branch.
 - Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.
 
 #### [day2#checkpoint-2] Keep the constraint?
