@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -104,7 +104,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible, and re-run the protocol when the data or the candidates change
 - **The follow-up task, within three weeks:** apply the evaluation protocol to one workplace or public dataset and report the measured results to the trainer
-- **Next in the Academy:** no catalog course follows DS-404; DS-304 and DS-305 are its foundations if a colleague needs them
+- **Next in the Academy:** DS-401 for decisions from Bayesian models, DS-403 for evaluating AI systems, DS-407 for leading analytical work
 
 #### [capstone#thanks] Thank you
 

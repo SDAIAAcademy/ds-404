@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T09:58:34Z",
-    "version": "2027.2.0",
-    "commit": "2e8255d"
+    "at": "2026-12-20T01:42:57Z",
+    "version": "2027.3.0",
+    "commit": "1deb744"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-404",
     "code": "DS-404",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Advanced Modelling for Structured Data",
     "tagline": "Decide when pretrained models, stronger table models, stacked ensembles and decision-aware pipelines earn their place, measured against tuned baselines and under shift",
     "description": "Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.",
@@ -245,7 +245,7 @@
             "n": 4,
             "label": "Session 4",
             "title": "Reading a leaderboard claim",
-            "summary": "A benchmark win counts only at equal tuning budgets, without pretraining overlap and with an interval",
+            "summary": "Recount a vendor's benchmark wins before you believe them",
             "outcomes": [
               "Find unequal tuning budgets in a benchmark table",
               "Remove datasets the pretrained model may have seen or been selected on",
@@ -305,7 +305,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Many categories: target statistics without leakage",
-            "summary": "A customer's late rate helps only when no row's own label is inside it, and only for known customers",
+            "summary": "Turn 1,500 customers into one useful column, and check what it promises",
             "outcomes": [
               "Show how a target statistic computed on all rows leaks each row's label into cross-validation",
               "Encode a column with many categories out of fold, shrunk toward the overall rate",
@@ -350,7 +350,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "Constraints that encode what you know",
-            "summary": "A constraint fixes the direction a planner can defend; it cannot supply the slope beyond the training range",
+            "summary": "Tell a boosted model which way each risk must move, and measure what that costs",
             "outcomes": [
               "Count the orders whose predicted risk falls as the distance grows",
               "Fit monotone and interaction constraints in a boosted-tree model",
@@ -395,7 +395,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "The loss decides what is estimated",
-            "summary": "The decision names the statistic: a total needs the mean, a promise needs a quantile",
+            "summary": "Three teams need three numbers about the same delay; choose the training goal for each",
             "outcomes": [
               "Name the statistic each loss estimates: the mean, the median or a quantile",
               "Fit one boosted model with squared, absolute, Poisson and quantile objectives",
@@ -440,7 +440,7 @@
             "n": 4,
             "label": "Session 4",
             "title": "Stacking worth its cost",
-            "summary": "A stack learned out of fold must beat the best single model beyond its interval, and pay for its models",
+            "summary": "Let a second model weigh four others, then decide whether it earns its cost",
             "outcomes": [
               "Build out-of-fold predictions from four table models on the same grouped folds",
               "Fit non-negative stacking weights on the judged loss",
@@ -500,7 +500,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Asymmetric costs",
-            "summary": "When a shortage costs more than a leftover, order a high quantile of demand, not its mean",
+            "summary": "Turn the cost of a shortage and the cost of a leftover into an order",
             "outcomes": [
               "Compute underage and overage costs from a cost table",
               "Turn a critical ratio into an order quantity from quantile forecasts",
@@ -545,7 +545,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "Optimising under capacity",
-            "summary": "A rule per product ignores shared trucks and space: an integer programme decides them together",
+            "summary": "Twenty orders share the same trucks and depot: plan them together",
             "outcomes": [
               "Write an order and truck plan as variables, constraints and an objective",
               "Solve it with an open solver and read the solution",
@@ -724,7 +724,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "Validating under shift",
-            "summary": "The validation scheme that matches the deployment shift is the one whose error you can promise",
+            "summary": "Compare four ways to validate with what happened in the new region",
             "outcomes": [
               "Run random, grouped, temporal and region-held-out validation on one model",
               "Compare each estimate with the error in the new region",
@@ -765,7 +765,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Correcting for shift",
-            "summary": "Weighting calibration rows by how deployment-like they are restores interval coverage under covariate shift",
+            "summary": "Repair the intervals for a new region, and check how far the repair goes",
             "outcomes": [
               "Recall split conformal intervals and the exchangeability they assume",
               "Estimate density-ratio weights from an adversarial classifier",

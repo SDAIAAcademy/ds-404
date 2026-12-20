@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,8 +27,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Asymmetric costs**: When a shortage costs more than a leftover, order a high quantile of demand, not its mean
-- **Session 2 · Optimising under capacity**: A rule per product ignores shared trucks and space: an integer programme decides them together
+- **Session 1 · Asymmetric costs**: Turn the cost of a shortage and the cost of a leftover into an order
+- **Session 2 · Optimising under capacity**: Twenty orders share the same trucks and depot: plan them together
 - **Session 3 · Scoring by regret**: Judge a forecaster by the cost of the decisions it causes, not only by its error
 - **Session 4 · Uncertainty in the plan**: A plan that works on the forecast can still run short: simulate demand and report the risk
 
@@ -43,18 +43,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. Use the simple average instead, because it needs no weights
 - D. Wait for more customers before deciding anything at all
 
-#### [day3#recall-supplied-forecasts] Today's quantile forecasts are supplied, made with DS-304's methods
+#### [day3#recall-supplied-forecasts] Four sets of demand forecasts are ready; today we order from them
 
-*Recall from DS-304, not retaught*
+*The inputs of the day*
 
-| Forecaster | What it is | Scaled quantile loss | 80% band held |
+> **Recap.** A rolling-origin backtest forecasts from several past dates and scores what followed. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.
+
+| Forecaster | What it is | Scaled quantile loss | Days inside its 80% band |
 | --- | --- | --- | --- |
 | Seasonal naive | last week repeated: the floor | 0.811 | 75% |
 | Smoothing | exponential smoothing, weekday-adjusted | 0.676 | 71% |
-| LightGBM, tuned | one global boosted model, quantile objectives | 0.491 | 81% |
-| Zero-shot + covariates | a pretrained forecaster's slot, with Ramadan and Eid | 0.559 | 74% |
+| LightGBM, tuned | one boosted model for all series | 0.491 | 81% |
+| Zero-shot + covariates | a pretrained forecaster, not trained on our series, told the dates of Ramadan and Eid | 0.559 | 74% |
 
-Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.
+400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9.
 
 ### Session 1: Asymmetric costs
 
@@ -68,40 +70,44 @@ Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 a
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#two-costs] A case short and a case left over do not cost the same
+#### [day3#two-costs] What does one case too few cost? And one case too many?
 
 *What a wrong order costs*
 
-- **Underage: one case short.** The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.
-- **Overage: one case left over.** Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.
+- **One case short: the underage cost.** The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.
+- **One case left over: the overage cost.** Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.
 
 > The wholesaler's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.
 
-#### [day3#critical-ratio] Order up to the demand quantile at underage / (underage + overage)
+#### [day3#critical-ratio] When a shortage costs more than a leftover, how much do you order?
 
-*The newsvendor result*
+*From two costs to one order*
 
-1. **Costs** underage, overage per case
+1. **Costs** underage u, overage o, per case
 2. **Critical ratio** u / (u + o)
-3. **Quantile** of the week's demand
+3. **Quantile** of the week's demand at that ratio
 4. **Order** rounded up to cases
 
-> **Takeaway.** The mean is the right order only when a shortage and a leftover cost the same.
+> This is the newsvendor rule. The median is the right order only when a shortage and a leftover cost the same.
 
-#### [day3#ratios-by-category] Same forecaster, opposite decisions: dry goods above the median, dairy below it
+#### [day3#ratios-by-category] For each category, do you order above or below the median?
 
-*Lab 3.1, the course run, 20 products at depot D5*
+*20 products at depot D5 (course run)*
 
 | Category | Critical ratio | Order |
 | --- | --- | --- |
 | Rice, flour, sugar | 0.82 to 0.92 | well above the median |
 | Beverages | 0.83 to 0.92 | well above the median |
 | Dates | 0.83 to 0.91 | well above the median |
-| Chilled dairy (21 days) | 0.17 to 0.33 | below the median |
+| Chilled dairy (keeps 21 days) | 0.17 to 0.33 | below the median |
 
-#### [day3#weekly-from-daily] Add the daily medians; add the daily variances, not the spreads
+Same forecaster, opposite decisions.
+
+#### [day3#weekly-from-daily] How do seven daily forecasts become one weekly forecast?
 
 *The forecaster gives days; the capacity planner orders weeks*
+
+Add the medians. The spreads do not add: add their squares (the variances), then take the square root.
 
 ```python
 # file: labs/_src/D3_1_compute_newsvendor_quantities.py
@@ -110,31 +116,33 @@ sd = np.sqrt((((q[:, 2] - q[:, 0]) / 2.563) ** 2).sum(axis=1))  # 0.1 to 0.9 spa
 order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))
 ```
 
-> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on the wholesaler's own errors.
+> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on the forecaster's own errors.
 
-#### [day3#worked-order-p001] Rice P001: from two costs to an order of 527 cases
+#### [day3#worked-order-p001] Rice P001: from two costs to an order
 
 *One product, step by step*
+
+A case short costs 14.10 Saudi riyals (SAR); a case left over costs SAR 1.85.
 
 | Step | Calculation | Result |
 | --- | --- | --- |
 | 1. Critical ratio | 14.10 / (14.10 + 1.85) | 0.884 |
 | 2. The week's median | sum of seven daily medians | 459.75 cases |
-| 3. The week's spread | daily variances added, then the square root | 56.0 cases |
-| 4. The quantile | 459.75 + 1.195 × 56.0 = 526.6 | order 527 cases |
+| 3. The week's spread | daily variances added, then the square root | 55.97 cases |
+| 4. The quantile | 459.75 + 1.195 × 55.97 = 526.6 | order 527 cases |
 
-1.195 is the standard normal value with 88.4% below it. Expected cost: 175 Saudi riyals (SAR) a week, against SAR 360 for ordering the median.
+1.195 is the standard normal value with 88.4% below it. Expected cost: SAR 175 a week, against SAR 360 for ordering the median.
 
-#### [day3#median-costs-more] Ordering the median costs a third more than ordering the critical quantile
+#### [day3#median-costs-more] What does the newsvendor order save, compared with ordering the median?
 
-*Lab 3.1, the course run, expected cost of one week (20,000 simulated weeks)*
+*Expected cost of one week, 20 products, one depot (course run)*
 
 | Item | Value |
 | --- | --- |
 | Order the median | SAR 10,592 |
 | Newsvendor order | SAR 7,127 |
 
-Saving SAR 3,465 a week (33%) for 20 products at one depot. Chilled dairy is SAR 4,984 of the newsvendor's cost.
+It saves a third: SAR 3,465 a week. Of the SAR 7,127 that remains, SAR 4,984 is chilled dairy.
 
 #### [day3#checkpoint-1] Which quantile do you order?
 
@@ -174,47 +182,49 @@ Compute newsvendor quantities from quantile forecasts for 20 products: underage 
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#shared-limits] The 20 orders share trucks, two reefers and 200 cubic metres of depot space
+#### [day3#shared-limits] The 20 orders travel in the same trucks and share one depot
 
 *Why one rule per product is not enough*
 
 - **Trucks.** 60 m3 and 20 tonnes, SAR 2,400 a trip, one supplier per truck.
-- **Reefers.** Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.
+- **Refrigerated trucks (reefers).** Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.
 - **Depot space.** 200 m3 received a week at depot D5. The newsvendor orders need 218.8.
 
 #### [day3#programme-in-words] What the solver may change, what it pays, and what it must respect
 
-*The programme in plain words*
+*The plan in plain words*
 
-- **It may change.** Cases of each of the 20 products, and how many trucks and reefers each supplier sends. All whole numbers.
-- **It pays.** Each trip, plus the newsvendor's rate for each case below or above the target.
-- **It must respect.** 60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.
+- **It may change: the variables.** Cases of each of the 20 products, and how many trucks and reefers each supplier sends.
+- **It pays: the objective.** Each trip, plus the newsvendor's rate for each case below or above the target.
+- **It must respect: the constraints.** 60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.
+
+> When the variables are whole numbers, this is an integer programme.
 
 #### [day3#integer-programme] Variables, an objective and constraints, solved together by HiGHS
 
-*From rule to programme*
+*The same three parts in code*
 
 ```python
 # file: labs/_src/D3_2_solve_order_truck.py
 q[i]      = prob.add_variable(f"q_{p}", lowBound=0, cat="Integer")   # cases
 trucks[s] = prob.add_variable(f"trucks_{s}", lowBound=0, cat="Integer")
-prob += trip_cost * trucks + underage * short + overage * over        # objective
-prob += q[i] - target[i] == over[i] - short[i]                          # distance from target
+prob += trip_cost * trucks + underage * short + overage * over
+prob += q[i] - target[i] == over[i] - short[i]
 prob += lpSum(case_m3 * q[i] for i in s) <= 60 * trucks[s], f"m3_{s}"  # and kg_, reefers
 prob += lpSum(case_m3 * q[i]) <= 200, "depot_space"
 prob.solve(pulp.HiGHS(msg=False))
 ```
 
-#### [day3#why-integers] Half a truck costs a whole trip, so trucks are integer variables
+#### [day3#why-integers] The dry goods fill 1.26 trucks. How many do you send?
 
-*Why whole numbers matter*
+*From volume to trips*
 
-- **Continuous.** 1.26 trucks of dry goods at SAR 3,014: a price no driver charges. The plan looks cheaper than it is.
-- **Integer.** One truck or two. The solver searches the whole numbers (branch and bound) and proves the best.
+- **Continuous variable.** 1.26 trucks at SAR 3,014: a price no driver charges. The plan looks cheaper than it is.
+- **Integer variable.** One truck or two, and half a truck costs a whole trip. The solver searches the whole numbers (branch and bound) and proves the best.
 
-#### [day3#plan-result] The programme cuts dry goods to fit one truck, and the depot space binds
+#### [day3#plan-result] One truck or two for the dry goods: what did the solver choose?
 
-*Lab 3.2, the course run, 11 to 17 May 2026*
+*Depot D5, 11 to 17 May 2026 (course run)*
 
 | Supplier | Trucks | Cut below target |
 | --- | --- | --- |
@@ -223,17 +233,21 @@ prob.solve(pulp.HiGHS(msg=False))
 | S3 chilled dairy | 2 reefers | none |
 | S4 dates | 1 | none |
 
-Objective SAR 21,585. Inbound 200.0 of 200 m3. Ten more cubic metres would save SAR 1,703 that week.
+Objective SAR 21,585. The depot is full: 200.0 of 200 m3.
 
-#### [day3#binding-constraints] A constraint binds when it has no slack; it matters when relaxing it lowers the cost
+#### [day3#binding-constraints] Which limit is worth paying to relax?
 
 *Reading the solution*
 
-| Constraint | Slack | Relax it by one unit |
+Slack is the unused part of a limit. A limit with no slack left binds.
+
+| Limit | Slack | If we relax it |
 | --- | --- | --- |
-| depot_space | 0.02 m3 | 10 m3 saves SAR 1,703 |
-| reefers | 0 reefers | a third reefer saves nothing: the two have 26.5 m3 free |
-| kg_S1 | 1 kg | tight because the cut was sized to fit one truck |
+| Depot space | 0.02 m3 | 10 m3 more saves SAR 1,703 that week |
+| Two reefers | 0 reefers | a third saves nothing: the two have 26.5 m3 free |
+| Weight of the dry-goods truck | 1 kg | tight because the cut was sized to fit one truck |
+
+Binding is not enough: a limit matters only when relaxing it lowers the cost.
 
 #### [day3#checkpoint-2] Should the capacity planner pay for a third reefer?
 
@@ -281,49 +295,47 @@ Course map: Day 3 of 4, session 3 of 4
 3. **Demand happens** cost of short and left over
 4. **Regret** minus the hindsight cost
 
-> **Takeaway.** Without capacity limits the hindsight order is the demand itself, so regret is the realised cost.
+> **Without capacity limits** the hindsight order is the demand itself, so regret is the realised cost.
 
-DS-401's Bayesian decision table chooses an action by its expected cost before demand is known; regret scores the chosen action after demand is known.
+#### [day3#regret-one-week] The same order misses demand by 27 cases twice. Which week costs more?
 
-#### [day3#regret-one-week] The same 27-case miss costs SAR 50 one way and SAR 381 the other
-
-*Regret for one product-week*
+*One product, two weeks*
 
 | Rice P001, order 527 cases | Demand | Miss | Cost per case | Regret |
 | --- | --- | --- | --- | --- |
 | A quiet week | 500 | 27 left over | SAR 1.85 | SAR 50 |
 | A busy week | 554 | 27 short | SAR 14.10 | SAR 381 |
 
-With no capacity limit, the best order in hindsight equals the demand and costs nothing. So the regret is the whole cost.
+An error measure that counts cases sees two equal misses; regret sees one week that costs over seven times the other.
 
 #### [day3#error-vs-regret] Error weighs every quantile and product alike; regret weighs them by what they cost
 
-*Why the two scores can disagree*
+*Two ways to weigh a miss*
 
 - **Scaled quantile loss.** The 0.1, 0.5 and 0.9 quantiles of every product, each scaled to its own series.
 - **Regret.** The 0.9 quantile of rice and the 0.25 quantile of dairy, in riyals: a dairy leftover costs SAR 40 to 97 a case.
 
-#### [day3#two-rankings] Over twelve weeks the rankings agree; at one origin they flip
+#### [day3#two-rankings] Do the two rankings agree?
 
-*Lab 3.3, the course run, 12 weeks, 20 products, no capacity limit*
+*12 weeks, 20 products, no capacity limit (course run)*
 
-| Forecaster | Scaled quantile loss | Regret, 12 weeks | At 2026-05-10: loss | regret |
+| Forecaster | Loss, 12 weeks | Regret, 12 weeks | Loss, from 2026-05-10 only | Regret, from 2026-05-10 only |
 | --- | --- | --- | --- | --- |
 | LightGBM, tuned | 0.421 | SAR 100,672 | 0.384 | SAR 30,761 |
 | Zero-shot + covariates (stand-in) | 0.506 | SAR 136,339 | 0.530 | SAR 56,845 |
 | Smoothing | 0.598 | SAR 148,737 | 0.565 | SAR 51,832 |
 
-The week's best forecaster differs between the two rankings in 5 of 12 weeks.
+Over twelve weeks, yes; from one start date, no. The week's best forecaster differs between the two in 5 of 12 weeks.
 
-#### [day3#regret-interval] Twelve weeks cannot separate LightGBM from the zero-shot forecaster
+#### [day3#regret-interval] LightGBM had the lower regret. Skill, or twelve lucky weeks?
 
-*Lab 3.3, paired by week*
+*Weekly regret, paired by week*
 
 | Item | Value |
 | --- | --- |
 | LightGBM minus zero-shot | SAR -2,972 a week (-7,820 to +506) |
 
-Mean difference in weekly regret with a 95% bootstrap interval over the 12 weeks. The interval crosses zero.
+Twelve weeks cannot tell: the 95% bootstrap interval of the mean weekly difference crosses zero.
 
 #### [day3#checkpoint-3] Why did the rankings flip?
 
@@ -362,17 +374,17 @@ Rank three forecasters by regret and by error: plans from each forecaster's quan
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#plan-risk] A plan that is right on average can still run short in the weeks that matter
+#### [day3#plan-risk] A plan that is right on average can still fail in the weeks that matter
 
 *What the expected cost hides*
 
-- **Simulate** 2,000 weeks of demand from the forecast and run the fixed plan through them.
-- **Report** per product: the share of weeks with a shortage and the fill rate.
+- **Simulate** 2,000 possible weeks of demand, called scenarios, and run the fixed plan through them.
+- **Report** for each product how often it runs short and how much demand it serves.
 - **Check the assumptions** on past errors: are the bands the right width, are days and products independent?
 
-#### [day3#shortage-and-fill] Shortage probability counts bad weeks; fill rate counts cases served
+#### [day3#shortage-and-fill] Count the bad weeks, or count the cases served
 
-*Two ways to report shortage*
+*Two ways to report a shortage*
 
 - **Shortage probability.** The share of weeks with any case short. A week 1 case short counts like a week 300 short.
 - **Fill rate.** Cases delivered divided by cases demanded. Order 527, demand 554: 527 / 554 = 95.1%.
@@ -381,7 +393,7 @@ Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#shared-shocks] One shock shared by all products, one per product-week, one per day
 
-*Building correlated scenarios*
+*How demand moves together*
 
 ```python
 # file: labs/_src/D3_4_stress_test_plan.py
@@ -392,32 +404,34 @@ z = a * N(n, 1, 1) + b * N(n, 20, 1) + c * N(n, 20, 7)
 daily = np.maximum(mu + scale * sd * z, 0)
 ```
 
-#### [day3#measured-errors] The correlations are small; the errors spread about 30% wider than the bands
+The two `rho` values are correlations: how far errors move together, from 0 (not at all) to 1.
 
-*Lab 3.4, the course run, the zero-shot forecaster's past errors*
+#### [day3#measured-errors] Are the bands right, and are days and products independent?
 
-- **Scale 1.29.** Errors spread 29% wider than the bands say, as the backtest's 74% coverage warned.
+*The zero-shot forecaster's past errors (course run)*
+
+- **Scale 1.29.** Errors spread 29% wider than the bands say, as the backtest's 74% warned.
 - **Across products 0.09.** Same-day errors of two products move together a little.
 - **Across days 0.04.** Within a week, one product's days are nearly independent.
 
-#### [day3#stress-result] Independence with face-value bands is the optimistic corner
+#### [day3#stress-result] How bad is a bad week?
 
-*Lab 3.4, the course run, 2,000 weeks each, the plan of Lab 3.2*
+*2,000 weeks in each row, the truck plan of Session 2 (course run)*
 
-| Scenarios | Mean shortage probability | 3 or more in-stock products short | Fill rate | Shortage cost, bad week (95th pct) |
+| Scenarios | Mean shortage probability | 3 or more in-stock products short | Fill rate | Shortage cost, bad week (95th percentile) |
 | --- | --- | --- | --- | --- |
 | Independent, bands as given | 32% | 27% | 90.8% | SAR 11,544 |
 | As measured | 38% | 49% | 88.5% | SAR 23,829 |
 | Stress (shared shock 0.3) | 41% | 46% | 86.1% | SAR 39,343 |
 
-P003, cut to fit one truck, runs short in every scenario (fill rate 12%).
+Independent days and bands taken at face value are the optimistic corner. P003, cut to fit one truck, runs short in every scenario (fill rate 12%).
 
 #### [day3#sample-average] Optimise on the scenarios themselves: sample average approximation
 
 *When the risk is too high*
 
 - **Today's plan.** One target per product from the forecast, then a programme that charges distance from the target.
-- **Sample average.** Shortfall and leftover variables for each of 200 scenarios; minimise the average cost under the same capacity.
+- **On scenarios.** Shortfall and leftover variables for each of 200 scenarios; minimise the average cost under the same capacity.
 
 #### [day3#checkpoint-4] How likely are two shortages together?
 
@@ -456,7 +470,7 @@ Stress-test the plan with simulated demand and report shortage risk: 2,000 scena
 
 *Tomorrow · Day 4*
 
-The northern region changes the data under the model: detecting the shift, validating as you will deploy, correcting intervals, and the licence, cost and residency conditions of adoption.
+The new northern region: what has changed, what our models can still promise there, and what must be true before one of them is adopted.
 
 - Unfinished labs from today can be finished at home; every Day 4 lab starts from supplied files.
 - Skim the Personal Data Protection Law's transfer regulation summary in the course README.

@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -27,10 +27,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Many categories: target statistics without leakage**: A customer's late rate helps only when no row's own label is inside it, and only for known customers
-- **Session 2 · Constraints that encode what you know**: A constraint fixes the direction a planner can defend; it cannot supply the slope beyond the training range
-- **Session 3 · The loss decides what is estimated**: The decision names the statistic: a total needs the mean, a promise needs a quantile
-- **Session 4 · Stacking worth its cost**: A stack learned out of fold must beat the best single model beyond its interval, and pay for its models
+- **Session 1 · Many categories: target statistics without leakage**: Turn 1,500 customers into one useful column, and check what it promises
+- **Session 2 · Constraints that encode what you know**: Tell a boosted model which way each risk must move, and measure what that costs
+- **Session 3 · The loss decides what is estimated**: Three teams need three numbers about the same delay; choose the training goal for each
+- **Session 4 · Stacking worth its cost**: Let a second model weigh four others, then decide whether it earns its cost
 
 #### [day2#review-day1] What would change the data scientist's verdict?
 
@@ -47,10 +47,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today's question*
 
-- **Many categories.** A customer column that quietly contains each row's own label.
-- **Constraints.** Shapes no planner would sign, such as risk that falls with distance.
-- **The loss.** A model that estimates the median when the budget needs the mean.
-- **Stacking.** A gain smaller than its interval, bought with four models.
+- **The customer.** Can we use how often each customer's orders arrive late?
+- **The planners.** Can we tell the model what they already know?
+- **The training goal.** Which kind of error should the model reduce?
+- **Several models.** Do four together beat the best one?
 
 > **One rule all day.** Score every change three ways: cross-validation, customers the model never saw, and the new northern region.
 
@@ -66,14 +66,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#many-customers] One-hot encoding adds 1,500 columns; a target statistic adds one
+#### [day2#many-customers] How can a model use the name of the customer?
 
-*The strongest column nobody wrote down*
+*A column with 1,500 levels*
 
 - Customers have habits no column records: receiving hours, a narrow street, a slow gate.
-- Each customer's own **late rate** sums those habits up in one number.
-- A summary of the label by category is a **target statistic**, or target encoding.
-- Recall AE-201: one-hot and ordinal encoding. Here the category has 1,500 levels.
+- **Recap.** One-hot encoding gives each level its own column: 1,500 columns here.
+- One column can do it: each customer's **late rate**. Such a summary of the label is a target statistic, or target encoding.
 
 | Lab 2.1 set | Orders | Late |
 | --- | --- | --- |
@@ -82,9 +81,9 @@ Course map: Day 2 of 4, session 1 of 4
 | New customers (299) | 3,873 | 19.2% |
 | New northern region (250) | 8,000 | 43.6% |
 
-#### [day2#own-label-inside] Computed on all rows, each customer's rate contains the row's own label
+#### [day2#own-label-inside] Three customers, and a late rate computed on all training rows
 
-*The leak*
+*The simple version*
 
 | Customer | Orders | Late | Naive rate |
 | --- | --- | --- | --- |
@@ -92,15 +91,15 @@ Course map: Day 2 of 4, session 1 of 4
 | C-0977 | 4 | 2 | 0.500 |
 | C-1203 | 40 | 6 | 0.150 |
 
-- Customer C-0412's one row carries its answer in a column.
+- C-0412's one row carries its answer in a column. An answer inside an input is a leak.
 - The fewer the orders, the more the rate is the label itself.
 - The folds are cut after the rates, so cross-validation cannot see the leak.
 
 > **Same leak, other names.** Supplier, product, postcode, store, doctor: any category with many levels.
 
-#### [day2#naive-promise] The naive rate promised an AUC of 0.968 and delivered 0.894 next quarter
+#### [day2#naive-promise] Cross-validation promised an AUC of 0.968. What did the next quarter deliver?
 
-*Lab 2.1, the course run*
+*A promise, then the next quarter*
 
 | Item | Value |
 | --- | --- |
@@ -108,32 +107,37 @@ Course map: Day 2 of 4, session 1 of 4
 | Naive rate, later orders | 0.894 |
 | No customer column, later orders | 0.853 |
 
-Five random folds of 16,000 training orders. Later orders: 15,576 orders of the same customers after 1 September 2025.
+Five random folds of the training orders. Later orders: the same customers, after 1 September 2025.
 
-#### [day2#shrink-and-fold] Shrink thin customers toward the overall rate, and never let a row see its own label
+#### [day2#shrink-and-fold] How do we repair each customer's late rate?
 
-*Two repairs, used together*
+*The same column, repaired*
+
+Shrinkage pulls each customer's rate toward the overall rate.
 
 ```python
 # file: Lab 2.1
-# shrinkage: m = 20 is a weight in orders
+# prior: overall late rate, 0.173
+# m = 20: a weight in orders
 rate = (late + m * prior) / (orders + m)
+```
 
-# out of fold: five folds of the training rows
+- **One order, late.** (1 + 20 × 0.173) / 21 = 0.212, not 1.000.
+- **Forty orders, six late.** (6 + 3.46) / 60 = 0.158, near its own 0.150. Customers with few orders move most.
+
+Out of fold: a row's rate comes from the other folds only, so without its own label.
+
+```python
+# file: Lab 2.1
 for fit_rows, own_rows in folds:
     r = rates(train[fit_rows])
     col[own_rows] = r[customer[own_rows]]
-
-# new rows: rates from all training rows
-# a customer never seen: the prior
+# new rows: all training rows; unseen customer: the prior
 ```
 
-- **One order, late.** (1 + 20 × 0.173) / (1 + 20) = 0.212, not 1.000.
-- **Forty orders, six late.** (6 + 3.46) / (40 + 20) = 0.158, close to its own 0.150.
+#### [day2#encoding-three-sets] Did the repaired column keep its promise?
 
-#### [day2#encoding-three-sets] Out of fold, the promise held for known customers; no version helped new ones
-
-*Lab 2.1, the course run, AUC on each set*
+*AUC on each set (course run)*
 
 | Version | Cross-validated | Later orders, known customers | New customers | Northern region |
 | --- | --- | --- | --- | --- |
@@ -141,14 +145,14 @@ for fit_rows, own_rows in folds:
 | Naive rate | 0.968 | 0.894 | 0.746 | 0.627 |
 | Out of fold, shrunk | 0.940 | **0.940** | 0.767 | 0.612 |
 
-Read across a row: the cross-validated column is a promise; the next column is what it delivered.
+Yes, for known customers. On customers it never saw, no version of the column helped.
 
-#### [day2#route-new-customers] A new customer's rate is the prior, so route new customers to the model without it
+#### [day2#route-new-customers] A new customer gets the overall rate, so send new customers to the model without it
 
-*Why new customers lose, and what to do*
+*What to do with new customers*
 
 - For a new customer the column says only "average customer".
-- The encoded model still splits on it first, and has learned less from the other columns.
+- The encoded model still splits on it first, and knows less about the other columns.
 - **Route:** customers with training orders go to the encoded model; everyone else to the plain one.
 
 | Routed | AUC |
@@ -157,15 +161,15 @@ Read across a row: the cross-validated column is a promise; the next column is w
 | New customers | 0.780 |
 | Northern region | 0.712 |
 
-#### [day2#encoders-in-libraries] Libraries cross-fit for you, if you call the right method
+#### [day2#encoders-in-libraries] Three libraries offer the repair, and each has a trap
 
 *The same repair in common libraries*
 
 | Tool | What it does | The trap |
 | --- | --- | --- |
-| scikit-learn `TargetEncoder` | `fit_transform` cross-fits the training rows and shrinks toward the mean | `fit` then `transform` on the same rows leaks again |
+| scikit-learn `TargetEncoder` | `fit_transform` computes rates out of fold and shrinks toward the mean | `fit` then `transform` on the same rows leaks again |
 | LightGBM categorical columns | orders categories by gradient statistics at each split | can memorise 1,500 levels; raise `cat_smooth` |
-| CatBoost ordered statistics | each row uses only rows before it in a random order | slower, and still the prior for new customers |
+| CatBoost ordered statistics | each row uses only rows before it in a random order | slower, and still the overall rate for new customers |
 
 #### [day2#checkpoint-1] Where did the extra AUC come from?
 
@@ -213,28 +217,30 @@ Course map: Day 2 of 4, session 2 of 4
 | --- | --- | --- |
 | Distance, km | rises | a longer trip has more to go wrong |
 | Truck utilisation | rises | a fuller truck makes more stops first |
-| Chilled share | rises | reefer slots and temperature checks |
+| Chilled share | rises | cold-truck slots and temperature checks |
 | Driver tenure, months | falls | experience with routes and receivers |
 | Promised hours | unknown | more time, but given to harder orders |
 
-#### [day2#safer-when-farther] Unconstrained, 30% of orders look safer 10 km farther away
+#### [day2#safer-when-farther] Move the same orders farther away: what happens to the predicted risk?
 
-*Lab 2.2, the course run, 12,000 orders*
+*1,000 orders, seven distances (course run)*
 
-| Distance, km | 5 | 10 | 20 | 40 | 60 | 80 | 120 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Unconstrained | 0.188 | 0.137 | 0.156 | 0.340 | 0.436 | 0.367 | 0.402 |
-| Monotone | 0.119 | 0.143 | 0.206 | 0.304 | 0.374 | 0.402 | 0.447 |
+Average predicted late risk when all the orders are moved to each distance.
 
-Average predicted late risk when 1,000 orders are all moved to each distance. With the constraint, no order looks safer farther away.
+| Distance, km | 5 | 10 | 20 | 40 | 60 | 80 | 120 | Orders whose risk falls at +10 km |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | 0.188 | 0.137 | 0.156 | 0.340 | 0.436 | 0.367 | 0.402 | 30% |
+| Monotone | 0.119 | 0.143 | 0.206 | 0.304 | 0.374 | 0.402 | 0.447 | 0% |
 
-#### [day2#bumps-are-customers] The dips follow customers, not roads
+A monotone constraint lets the prediction move one way only as a column grows.
 
-*Where the dips come from*
+#### [day2#bumps-are-customers] Where do the dips come from?
 
-- A customer's distance never changes, so a bump at 60 km may be one customer's habits.
+*Behind the curve*
+
+- From customers, not roads. A customer's distance never changes, so a bump at 60 km may be one customer's habits.
 - Grouped folds hold that customer out, so the bump cannot help there.
-- Beyond 66 km, the 99th percentile in training, rows are thin.
+- 99% of training orders lie within 66 km. Beyond it, data is thin.
 
 **30%** of northern orders are farther than 66 km
 
@@ -256,21 +262,23 @@ model = U.fast_lgbm(
 - **The guarantee.** For every order, raising distance with all else fixed never lowers the prediction.
 - **The method.** "advanced" constrains the trees least, at some fitting time.
 
-#### [day2#constraint-cost] The constraint cost nothing: it won on grouped folds and on the north
+#### [day2#constraint-cost] What did the constraint cost?
 
-*Lab 2.2, the course run, five folds grouped by customer, then the north*
+*Five folds grouped by customer, then the north (course run)*
+
+> **Recap.** Log loss scores probabilities: being confident and wrong costs most. Lower is better.
 
 | Model | Grouped AUC | Grouped log loss | North AUC | North log loss |
 | --- | --- | --- | --- | --- |
 | Unconstrained | 0.769 | 0.389 | 0.745 | 0.613 |
 | Monotone | **0.781** | 0.379 | 0.747 | **0.605** |
-| Monotone and interaction groups | 0.779 | **0.376** | **0.751** | 0.609 |
+| Monotone, columns in groups | 0.779 | **0.376** | **0.751** | 0.609 |
 
-A constraint can win because it forbids shapes that fit only the training customers.
+Nothing here. A constraint can win because it forbids shapes that fit only the training customers.
 
-#### [day2#direction-not-slope] A constraint fixes the direction, not the slope beyond the data
+#### [day2#direction-not-slope] Past the training distances, how close does the prediction come?
 
-*What a constraint cannot do*
+*Northern orders beyond 66 km*
 
 | Item | Value |
 | --- | --- |
@@ -278,9 +286,9 @@ A constraint can win because it forbids shapes that fit only the training custom
 | Monotone model | 54.5% |
 | Unconstrained model | 51.8% |
 
-Mean late rate of northern orders beyond 66 km, observed and predicted. Past the last training distance every tree is flat.
+A constraint fixes the direction, not the slope: past the last training distance every tree is flat.
 
-#### [day2#interaction-groups] Interaction groups decide which columns may meet inside one tree
+#### [day2#interaction-groups] Which columns may meet inside one tree?
 
 *The second kind of constraint*
 
@@ -295,8 +303,7 @@ GROUPS = [
    "truck_util", "chilled_share"]]
 ```
 
-- Columns in different groups never share a tree.
-- Each tree reads as a story about one group.
+- An interaction constraint lists groups of columns; only columns of one group share a tree.
 - Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.
 
 #### [day2#checkpoint-2] Keep the constraint?
@@ -341,76 +348,76 @@ Course map: Day 2 of 4, session 3 of 4
 
 *A new target: hours late*
 
-- **Finance.** Next quarter's penalty budget: a **total**, so the mean.
-- **Sales.** A delay quote the order beats nine times in ten: the **0.9 quantile**.
-- **Dashboard.** The delay of a typical order: the **median**.
+- **Finance.** Next quarter's penalty budget. A total, so the **mean**.
+- **Sales.** A delay quote that most orders beat. Nine in ten: the 0.9 quantile, the value 90% of orders stay within: 7.6 h.
+- **Dashboard.** The delay of a typical order. The **median**, the middle order: 0 h, because 82% are on time.
 
-Hours late is 0 for 82% of orders; the median is 0 h, the 90th percentile 7.6 h, and the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.
+The contract caps hours late at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.
 
 #### [day2#loss-to-statistic] Each loss is minimised by a different summary of the outcome
 
-*The loss chooses the statistic*
+*What each loss aims at*
 
-| Objective | Estimates | On hours late |
+> **Recap.** Poisson deviance is the error measure of a regression for counts, fitted on a log scale.
+
+| Loss used in training | Estimates | On hours late |
 | --- | --- | --- |
 | Squared error | the mean | can predict below zero |
 | Absolute error | the median | predicts about 0 for most orders |
 | Poisson deviance, log link | the mean | never below zero; effects multiply |
-| Pinball loss at 0.9 | the 0.9 quantile | a quote beaten nine times in ten |
+| Pinball loss at 0.9: a miss below the outcome costs nine times a miss above | the 0.9 quantile | a quote beaten nine times in ten |
 | Tweedie, power 1 to 2 | the mean | a mass at zero plus a positive amount |
 
-> **Recall DS-301.** Poisson regression with a log link. Here its deviance is a boosted model's objective; Tweedie adds a mass at zero.
+#### [day2#each-score-its-own] Four models, four scores: is there one winner?
 
-#### [day2#each-score-its-own] Each score is won by a model of its own statistic
+*14,289 orders of 300 new customers (course run)*
 
-*Lab 2.3, the course run, 14,289 orders of 300 new customers*
-
-| Objective | Root mean squared error | Mean absolute error | Poisson deviance | Pinball loss, 0.9 |
+| Trained on | Root mean squared error | Mean absolute error | Poisson deviance | Pinball loss, 0.9 |
 | --- | --- | --- | --- | --- |
 | Squared error | 7.64 | 3.48 | 8.94 | 1.80 |
 | Absolute error | 8.14 | **2.63** | 42.28 | 2.13 |
 | Poisson deviance | **7.61** | 3.48 | **8.30** | 1.83 |
-| Quantile 0.9 | 10.90 | 5.86 | 12.33 | **1.45** |
+| Pinball loss, 0.9 | 10.90 | 5.86 | 12.33 | **1.45** |
 
-A score is **consistent** for a statistic when forecasting that statistic minimises its expected value (Gneiting, 2011).
+No: each score is won by a model of its own statistic. A score is consistent for a statistic when predicting that statistic gives the best expected score.
 
-#### [day2#totals-and-balance] The median model forecasts 31% of the penalty; the mean models about 93%
+#### [day2#totals-and-balance] For the budget, add up the forecasts and check the total
 
-*For the budget, check the total*
+*The finance team's question*
 
-| Objective | Penalty forecast, SAR | Share of actual | Training total, share |
+| Trained on | Penalty forecast, SAR | Share of actual | Training total, share |
 | --- | --- | --- | --- |
 | Squared error | 992,536 | 0.946 | 1.000 |
 | Absolute error | 323,389 | 0.308 | 0.325 |
 | Poisson deviance | 974,222 | 0.928 | 1.001 |
-| Quantile 0.9 | 2,370,544 | 2.258 | 2.343 |
+| Pinball loss, 0.9 | 2,370,544 | 2.258 | 2.343 |
 
-Actual penalty on the test orders: SAR 1,049,715. On their own training rows, both mean models add up.
+Actual penalty on the test orders: SAR 1,049,715.
 
-#### [day2#quote-coverage] Only the 0.9-quantile model is beaten nine times in ten
+#### [day2#quote-coverage] For the quote, count how often it is kept
 
-*For the promise, check coverage*
+*The sales team's question*
 
 | Item | Value |
 | --- | --- |
-| Quantile 0.9 | 90.0% |
+| Pinball loss, 0.9 | 90.0% |
 | Poisson deviance | 85.9% |
 | Squared error | 82.1% |
 | Absolute error | 81.5% |
 
-Share of new customers' orders delivered within the predicted delay. A mean is not a promise.
+Share of new customers' orders delivered within the predicted delay. This share is the coverage. A mean is not a promise.
 
 #### [day2#model-for-decision] Ask "accurate for which decision?" before "which model is best?"
 
-*The rule Lab 2.3 writes*
+*From decision to model*
 
 | Decision | Model | Evidence on new customers |
 | --- | --- | --- |
 | Quarterly penalty budget | Poisson deviance | best deviance, never negative, 93% of the total |
-| Delay quoted to a customer | Quantile 0.9 | beaten on 90.0% of orders |
+| Delay quoted to a customer | Pinball loss, 0.9 | beaten on 90.0% of orders |
 | Typical delay on a dashboard | Absolute error | best mean absolute error, 2.63 h |
 
-> **Three models, one target.** Each is checked with its own score, and each has its own monitoring.
+> **Three models, one target.** Each has its own score and its own monitoring.
 
 #### [day2#checkpoint-3] Which change fixes the buffer?
 
@@ -450,9 +457,9 @@ Fit one boosted model of hours late with four objectives, score each with four c
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#four-table-candidates] DS-304 found a simple average hard to beat; these four candidates are not equal
+#### [day2#four-table-candidates] Each candidate predicts every order. How should we combine them?
 
-*Recall DS-304, then four table models*
+*Four models for the same orders*
 
 | Candidate | Out-of-fold log loss | Out-of-fold AUC | Seconds |
 | --- | --- | --- | --- |
@@ -461,38 +468,40 @@ Course map: Day 2 of 4, session 4 of 4
 | Nearest neighbours, 75 | 0.402 | 0.737 | 34 |
 | Pretrained slot, supplied | 0.377 | 0.767 | 96 |
 
-Lab 2.4: 8,000 training orders, the same five folds grouped by customer. Seconds cover five folds and a refit.
+A simple average suits models of similar quality. These are not equal, so a second model learns their weights: stacking.
 
-#### [day2#oof-rule] The stacker learns only from predictions on rows the models did not see
+#### [day2#oof-rule] The weights are learned only from predictions on rows the models did not see
 
 *The rule that keeps a stack honest*
 
 1. **Folds** five, grouped by customer
 2. **Out of fold** each model predicts its unseen fold
-3. **Stacker** fitted on those four columns
+3. **Stacker** the second model, fitted on those four columns
 4. **Refit** members on all rows for new orders
 
-> **The leak.** A stacker fitted on in-sample predictions rewards the model that memorises most.
+> **The leak.** A stacker fitted on predictions for rows the members trained on (in-sample) rewards the model that memorises most.
 
-#### [day2#stacker-on-logits] A logistic regression on the four logits, fitted on the judged loss
+#### [day2#stacker-on-logits] A small logistic regression, fitted on the loss we are judged by
 
-*The stacker of Lab 2.4*
+*Inside the stacker*
+
+The logit of a probability p is log(p / (1 - p)): a score with no lower or upper limit.
 
 ```python
 # file: Lab 2.4
-z = logit(OOF)  # out-of-fold (OOF), 8,000 x 4
+z = logit(OOF)     # out-of-fold (OOF), 8,000 x 4
 p = sigmoid(b + z @ w)          # b free, w >= 0
-minimize(log_loss(y, p),        # the wholesaler's judged loss
+minimize(log_loss(y, p),        # the judged loss
          method="L-BFGS-B",
          bounds=[(None, None)] + [(0, None)] * 4)
 ```
 
-- **Why logits.** The stacker can sharpen or soften the members, as calibration does.
+- **Why logits.** The stacker can sharpen or soften the members' probabilities.
 - **Why weights of zero or more.** A negative weight bets against a model; such bets rarely survive new data.
 
-#### [day2#stack-weights] The stacker kept the boosted model and gave the other three almost nothing
+#### [day2#stack-weights] How much weight did each member earn?
 
-*Lab 2.4, the course run*
+*What the stacker learned (course run)*
 
 | Item | Value |
 | --- | --- |
@@ -501,11 +510,11 @@ minimize(log_loss(y, p),        # the wholesaler's judged loss
 | Logistic regression | 0.051 |
 | Nearest neighbours | 0.018 |
 
-Weights on the logits; intercept +0.162. The weaker models add little the boosted model does not already know.
+The weaker models add little that the boosted model does not already know.
 
-#### [day2#stack-on-new-customers] The stack's gain sits inside its interval; the average is clearly worse
+#### [day2#stack-on-new-customers] Which of the three would you run?
 
-*Lab 2.4, 14,289 orders of 300 new customers*
+*14,289 orders of 300 new customers*
 
 | Method | Log loss | AUC | Minus best single, 95% interval | Seconds |
 | --- | --- | --- | --- | --- |
@@ -513,7 +522,7 @@ Weights on the logits; intercept +0.162. The weaker models add little the booste
 | Simple average of four | 0.3946 | 0.7769 | +0.0117 (+0.0051 to +0.0188) | 152 |
 | Stack of four | 0.3818 | 0.7845 | -0.0010 (-0.0021 to +0.0002) | 152 |
 
-Intervals from 2,000 resamples of whole customers. Verdict: keep the single model.
+The single model: the average is clearly worse, and the stack's gain sits inside its interval.
 
 #### [day2#when-stacking-pays] A stack earns its place only when three things hold
 
@@ -563,7 +572,6 @@ Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pre
 
 *Tomorrow · Day 3*
 
-Supplied quantile forecasts become orders, a truck plan, a regret ranking of forecasters and a stress test.
+Supplied quantile forecasts become orders and a truck plan, and each forecaster is judged by what its orders cost.
 
-- Revisit the pre-work on newsvendor logic and linear programmes.
-- Today's pinball loss returns tomorrow as the newsvendor's cost.
+- Revisit the pre-work on order quantities and on planning under limits.

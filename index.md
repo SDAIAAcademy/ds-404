@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-404/index.html"
@@ -231,4 +231,4 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 
 SDAIA Academy · Data Science Track · Advanced Modelling for Structured Data
 
-Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit 2e8255d
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit 1deb744

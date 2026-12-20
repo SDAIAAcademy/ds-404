@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,22 +27,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Tables.** A tuned baseline, a pretrained tabular model, learning curves, a leaderboard claim.
-- **Day 2 · Stronger tables.** Customer rates out of fold, constraints, the loss for each decision, and stacking.
-- **Day 3 · Decisions.** Supplied quantile forecasts into orders and trucks; forecasters ranked by regret.
-- **Day 4 · Shift and adoption.** A new region: shift found, validated, corrected; licence, cost and residency.
+- **Day 1 · Compare.** Does a ready-made model beat one we tuned ourselves?
+- **Day 2 · Improve.** What makes our own model stronger, and what only looks stronger?
+- **Day 3 · Decide.** What do forecast errors cost once we order from them?
+- **Day 4 · Adopt.** Does it all hold in a new region, and may we use the model?
 
-> **Day 5 · Capstone.** An evaluation protocol and an adoption decision for one task, in a public repository, defended before two assessors.
+> **Day 5 · Capstone.** An evaluation plan and an adoption decision for one task, in a public repository, defended before two assessors.
 
-#### [day1#evidence-before-adoption] Every new model meets a fair baseline, the same splits and an interval
+#### [day1#evidence-before-adoption] Every claim this week has to pass three tests
 
 *How this course works*
 
-- **Fair.** Same data, same folds, same metric, and the tuning budget written down.
-- **Sized.** A difference without an interval is an anecdote.
+- **Fair.** Same data, same test customers, same metric, and the tuning effort written down.
+- **Sized.** How large is the difference, and how sure are we?
 - **Decided.** Accuracy is one column. Cost, licence and the data's classification are the others.
 
-> **AI policy.** Artificial intelligence (AI) off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
+> **AI policy.** Artificial intelligence (AI) off for the supervised check and the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
 
 #### [day1#food-wholesaler] A fictional food wholesaler wants to know which new models earn their place
 
@@ -52,15 +52,15 @@ The case organisation has four depots in three established regions, and a new no
 
 - **80,000 orders.** Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.
 - **400 demand series.** 100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.
-- **Costs and capacity.** Margins, holding and spoilage, trucks, reefers and depot space.
+- **Costs and capacity.** Margins, holding and spoilage, trucks and depot space.
 
-#### [day1#where-models-run] Pretrained models run in Colab; on a laptop a labelled stand-in answers
+#### [day1#where-models-run] The new models run in Colab; on a laptop a labelled stand-in answers
 
 *Lab environment*
 
 1. Run `00_setup_check.ipynb` before Session 1.
-2. In **Colab**, the first cell installs the model's package and its weights download into the Colab runtime. Nothing downloads to your laptop.
-3. Elsewhere a **stand-in** answers. Every result prints which one answered.
+2. In **Colab**, the first cell installs a pretrained model, one its vendor has already trained on other tables or series. Nothing downloads to your laptop.
+3. Elsewhere a **stand-in**, a simpler model, answers. Every result prints which one answered.
 4. Every lab starts from supplied files. No lab needs another lab's output.
 
 ```bash
@@ -78,7 +78,23 @@ uv run jupyter lab
 - **Session 1 · A fair baseline under a stated budget**: A pretrained model is judged against a baseline tuned under a stated budget, on the folds the challenger will use
 - **Session 2 · In-context learning on tables**: A tabular foundation model reads the training rows as context and predicts without training on them
 - **Session 3 · Learning curves decide**: One score is one point on a curve: compare models across training sizes with intervals
-- **Session 4 · Reading a leaderboard claim**: A benchmark win counts only at equal tuning budgets, without pretraining overlap and with an interval
+- **Session 4 · Reading a leaderboard claim**: Recount a vendor's benchmark wins before you believe them
+
+#### [day1#course-map] The course at a glance
+
+*Advanced Modelling for Structured Data*
+
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- Boosted trees add many small decision trees, each correcting the errors left so far. LightGBM is one library for them.
+- Random search draws model settings (a configuration) at random, scores each and keeps the best.
+- Cross-validation cuts the data into folds and scores each with a model trained on the others. Grouped folds keep each customer in one fold.
+- AUC, the area under the receiver operating characteristic curve: the chance that a late order scores above an on-time one.
+- A 95% interval is the range of values the data leaves plausible for a result.
+
+More depth: AE-201, DS-305.
 
 ### Session 1: A fair baseline under a stated budget
 
@@ -92,29 +108,29 @@ uv run jupyter lab
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#new-model-old-baseline] "Is the new model better?" means better than what, tuned how much?
+#### [day1#new-model-old-baseline] "Is the new model better?"
 
 *What the head of supply planning asks*
 
 **Head of supply planning:** A vendor says its pretrained model predicts late deliveries better than anything we have. Should we switch?
 
-**Data scientist:** Better than our boosted trees after we tune them with the same effort, on our own customers. Give me today.
+**Data scientist:** Better than our boosted trees after we tune them with the same effort, on our own customers? Give me today.
 
 - **The target.** Late: delivered after the promised hours. 18% of orders in the established regions.
 - **The trap.** An untuned baseline makes any new model look good.
 
-#### [day1#budget-before-search] Write the tuning budget down before you search
+#### [day1#budget-before-search] Write the search effort down before you start
 
 *Before any search*
 
-| Budget item | Lab 1.1 | Why it is fixed first |
+| Item | Lab 1.1 | Why it is fixed first |
 | --- | --- | --- |
 | Configurations | 20, drawn at random | More draws always find a luckier one |
 | Folds | 5, grouped by customer | The estimate the search optimises |
 | Fits | 100, plus 3 refits | The unit a pretrained model is compared in |
 | Seconds | measured, on a laptop's central processor (CPU) | The cost the adoption memo reports |
 
-> **A budget is part of the result.** "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot. AUC is the area under the receiver operating characteristic curve.
+> This list is the tuning budget, and it is part of the result: "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot.
 
 #### [day1#search-space] Six parameters, each with a range that a practitioner would defend
 
@@ -132,26 +148,30 @@ Course map: Day 1 of 4, session 1 of 4
 
 The best of 20 in the course run: 7 leaves, learning rate 0.021, 400 trees, 60% of features per tree. Small trees and many of them.
 
-#### [day1#recall-validation-tuning] Grouped folds and random search come from AE-201; here they build the yardstick
+#### [day1#recall-validation-tuning] The same customers order again and again
 
-*Recall from AE-201, not retaught*
+*Two ways to cut the folds*
 
-- Customers repeat, and a customer's distance and segment never change.
-- Random folds let the model recognise them, so the folds keep each customer on one side.
-- The search draws 20 configurations at random and scores each on those folds.
+- A customer's distance and segment never change.
+- Random folds put a customer on both sides, so the model recognises them.
 
-- **Measured in Lab 1.1.** Same model, 5,000 orders: random 5-fold 0.799, grouped 5-fold 0.779, held-out customers 0.785.
+| Same model, 5,000 orders | AUC |
+| --- | --- |
+| Held-out customers: the truth | 0.785 |
+| Random 5-fold | 0.799 |
+| Grouped 5-fold | 0.779 |
 
-#### [day1#top-three-ensemble] Average the top three configurations to make the baseline stable, not lucky
+> A gap of 0.02 is larger than most differences between models this week, so we keep each customer on one side.
+
+#### [day1#top-three-ensemble] The single best of 20 draws is partly the best by chance
 
 *The last step of the baseline*
 
-- **Why.** The single best of 20 is partly the best by chance. Three good ones disagree in different places.
-- **How.** Refit each on all training orders; average the **probabilities**.
+- **Average the top three.** Refit each on all training orders; average the **probabilities**. Several models answering as one are an ensemble.
 
 **0.784** held-out AUC of the three-model average; the single best scored 0.785
 
-> Here the average did not raise the score. It is kept because the catalog asks for a tuned, ensembled baseline: a pretrained model must beat the strongest version.
+> The average did not raise the score. We keep it because it moves less from sample to sample: the challenger must beat a stable baseline, not a lucky one.
 
 #### [day1#checkpoint-1] What must the baseline's record contain?
 
@@ -191,20 +211,18 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#training-rows-as-context] It reads your training rows as context and predicts in one pass, with no training on them
+#### [day1#training-rows-as-context] It reads your labelled rows and predicts, with no training on them
 
-*What a tabular foundation model does*
+*Inside a pretrained model*
 
 1. **Pretraining** once, by the vendor, on synthetic tables
 2. **Context** your labelled training rows
 3. **Query** your test rows
-4. **Output** probabilities, one forward pass
+4. **Output** probabilities, with no parameter updated
 
-> **No parameter updates.** "Fit" stores the rows; the work happens at prediction.
+> **Two names.** Predicting from rows read as context is in-context learning. A model pretrained to do it on any table is a tabular foundation model.
 
-**Recall AE-201:** a challenger meets the baseline on the same folds. Today the challenger is pretrained, and we look inside it.
-
-#### [day1#cost-moves-to-predict] The cost moves from fitting to predicting
+#### [day1#cost-moves-to-predict] The two models spend their time in different places
 
 *Where the seconds go*
 
@@ -212,7 +230,7 @@ Course map: Day 1 of 4, session 2 of 4
 | --- | --- | --- |
 | Fit | builds trees | stores rows |
 | Tuning | many fits | usually none |
-| Predict | walks trees: cheap | attends to training rows: grows with both sizes |
+| Predict | walks trees: cheap | reads all training rows: grows with both sizes |
 | Hardware | CPU | graphics processor (GPU) for large tables |
 
 - **For the wholesaler.** Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.
@@ -226,9 +244,9 @@ Course map: Day 1 of 4, session 2 of 4
 
 > **Names and licences change.** Checked on the official pages in November 2026. Check again before a cohort.
 
-#### [day1#same-folds-same-metric] Score both models on the same folds and pair the differences
+#### [day1#same-folds-same-metric] Score both models on the same folds
 
-*The rule of Lab 1.2*
+*A fair comparison in code*
 
 ```python
 # file: Lab 1.2
@@ -240,19 +258,19 @@ diff = pre.auc - gbm.auc        # fold by fold
 U.mean_ci(diff)
 ```
 
-- **Paired.** A hard fold is hard for both models; the difference cancels it.
-- **Unpaired.** Each model on its own split adds split noise to the comparison.
+- **On the same folds.** A hard fold is hard for both models; the paired difference, taken fold by fold, cancels it.
+- **On separate splits.** Each model on its own split adds split noise to the comparison.
 
-#### [day1#comparison-with-tuning] At 2,000 orders the two cannot be told apart, and one of them needed 40 seconds of tuning
+#### [day1#comparison-with-tuning] At 2,000 orders, can you tell the two models apart?
 
-*Lab 1.2, the course run (stand-in)*
+*Two models, five folds (course run)*
 
-| Answered by | AUC (5 folds) | Fit s | Predict s | Tuning s |
+| Answered by | AUC (mean ± standard deviation) | Fit s | Predict s | Tuning s |
 | --- | --- | --- | --- | --- |
 | Tuned LightGBM | 0.779 ± 0.027 | 0.39 | 0.008 | 40 |
 | Stand-in | 0.771 ± 0.035 | 0.23 | 0.073 | 0 |
 
-Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006.
+Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006. No difference we can detect, and one of the two needed 40 seconds of tuning.
 
 #### [day1#preprocessing-moves] A pretrained model brings its own preprocessing: know what it does to your columns
 
@@ -260,9 +278,9 @@ Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.00
 
 - **Scaling.** Rescaled inside the model. Trees never needed it.
 - **Categories.** The segment is stored as a code 0 to 3. A careless pipeline feeds it as a number.
-- **Ensembling.** Several passes over transformed copies of the table (TabICL's `n_estimators`).
+- **Several passes.** The average over transformed copies of the table (TabICL's `n_estimators`).
 
-> **Fairness cuts both ways.** The pretrained model ensembles by default; that is why the baseline is ensembled too.
+> **Fairness cuts both ways.** The pretrained model is an ensemble by default; that is why the baseline is one too.
 
 #### [day1#checkpoint-2] What makes the run-time comparison fair?
 
@@ -308,13 +326,13 @@ Course map: Day 1 of 4, session 3 of 4
 
 - The wholesaler has **500 orders** for a new segment and **50,000** for its oldest depots.
 - Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.
-- Where the curves cross, if they cross, is the decision.
+- The score drawn against the training size is a learning curve. Where two curves cross, if they cross, is the decision.
 
 - **Six sizes.** 500, 1,000, 2,000, 5,000, 10,000 orders in the lab; 50,000 supplied.
 
 #### [day1#repeats-make-intervals] Repeat every point on a fresh subsample to see how far it moves
 
-*The design of Lab 1.3*
+*How each point is made*
 
 1. **Draw** *n* orders from the pool
 2. **Tune** the baseline: 8 configurations, grouped folds
@@ -323,9 +341,9 @@ Course map: Day 1 of 4, session 3 of 4
 
 > **The interval is over samples.** It answers "what if the wholesaler had drawn other orders of this size?"
 
-#### [day1#curves-overlap] On the wholesaler's late deliveries the two curves overlap at every size
+#### [day1#curves-overlap] Where, if anywhere, does one model win?
 
-*Lab 1.3, the course run (stand-in)*
+*The wholesaler's late deliveries (course run)*
 
 | Training orders | Tuned LightGBM, AUC (95% interval) | Stand-in, AUC (95% interval) |
 | --- | --- | --- |
@@ -334,11 +352,11 @@ Course map: Day 1 of 4, session 3 of 4
 | 10,000 | 0.777 (0.747 to 0.807) | 0.774 (0.770 to 0.778) |
 | 50,000 (supplied) | 0.775 (0.764 to 0.786) | 0.777 (0.777 to 0.778) |
 
-The paired difference at every size has an interval that contains zero: no size where one approach wins.
+Nowhere. At every size the interval of the paired difference contains zero.
 
-#### [day1#reading-a-crossover] A crossover counts only where the interval of the difference leaves zero
+#### [day1#reading-a-crossover] When does a gap between two curves count as a win?
 
-*How to read a learning curve*
+*How to read two curves*
 
 - **Pretrained wins.** The whole interval of (pretrained minus baseline) above zero.
 - **Baseline wins.** The whole interval below zero.
@@ -350,8 +368,8 @@ The paired difference at every size has an interval that contains zero: no size 
 
 *What the curve does not say*
 
-- The supplied 50,000-order point exists because the curve could not be guessed from 10,000.
-- Run time grows differently: in the course run, 24 seconds for the baseline at 50,000 (tuning included) and 21 for the stand-in.
+- The 50,000-order point is supplied because it could not be guessed from 10,000.
+- Run time grows differently: at 50,000, 24 seconds for the baseline (tuning included) and 21 for the stand-in.
 - A real in-context model at 50,000 rows needs a GPU; that is a cost line, not a footnote.
 
 #### [day1#checkpoint-3] What does this point say?
@@ -402,27 +420,26 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Three questions for any claim.** Was the baseline tuned as much? Was the model scored on data it was built or selected on? How big is each win, with an interval?
 
-#### [day1#unequal-budgets] The claim's boosted trees got zero tuning trials; the pretrained model ensembled eight passes
+#### [day1#unequal-budgets] The claim's boosted trees got zero tuning trials; the pretrained model averaged eight passes
 
 *The first column to read*
 
 - **35 / 36** wins as claimed: defaults against an ensemble
 - **23 / 36** wins against trees tuned with 100 trials
-- **11 / 23** wins once overlapping datasets are removed
+- **11 / 23** wins without the datasets the model was built or chosen on
 
 #### [day1#pretraining-overlap] A model scored on datasets it was selected on is grading its own homework
 
 *The second column to read*
 
-- **Pretraining overlap**: the dataset, or a copy, was in the training data.
-- **Selection overlap**: the dataset was used to choose the model's settings or checkpoint.
-- Either inflates the score on exactly that dataset.
+- Pretraining overlap: the dataset, or a copy, was in the training data.
+- Selection overlap: the dataset was used to choose the model's settings or version.
 
-- **In the table.** 13 of 36 datasets carry the flag. Drop them before counting.
+- **In the table.** Either kind inflates the score on that dataset. 13 of 36 carry the flag: drop them before counting.
 
-> Pretraining on synthetic tables lowers the risk of the first kind; public validation suites keep the second alive.
+> Pretraining on synthetic tables lowers the risk of the first kind. Choosing models on public benchmarks keeps the second alive.
 
-#### [day1#paired-difference-slices] Without overlap the average advantage is zero; it splits by table size
+#### [day1#paired-difference-slices] On the 23 clean datasets, how big is the advantage?
 
 *The third question*
 
@@ -432,7 +449,7 @@ Course map: Day 1 of 4, session 4 of 4
 | Under 3,000 rows | 10 | +0.009 | +0.005 to +0.013 |
 | 3,000 rows or more | 13 | -0.008 | -0.011 to -0.005 |
 
-A bootstrap over datasets. Counting wins hid both effects.
+Zero on average hides two effects, and counting wins hid both. The intervals come from a bootstrap: redraw the datasets many times and recompute the mean.
 
 #### [day1#own-curve-beats-claim] Someone else's benchmark sets a hypothesis; your own curve tests it
 
@@ -482,7 +499,7 @@ Check a claim for unequal tuning budgets and pretraining overlap: recount a vend
 
 *Tomorrow · Day 2*
 
-The same orders, made stronger. Customer rates without leakage, constraints a planner signs, the loss each decision needs, and a stack that pays.
+The same orders and four ways to improve our own model, each tested on customers it never saw.
 
 - Keep today's protocol: Day 2 scores every change on the same held-out customers.
 - No download tomorrow: every lab runs on a laptop CPU.

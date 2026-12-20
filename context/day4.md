@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,8 +28,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Detecting shift**: Train a classifier to tell old depots from the new region: if it can, the data has shifted
-- **Session 2 · Validating under shift**: The validation scheme that matches the deployment shift is the one whose error you can promise
-- **Session 3 · Correcting for shift**: Weighting calibration rows by how deployment-like they are restores interval coverage under covariate shift
+- **Session 2 · Validating under shift**: Compare four ways to validate with what happened in the new region
+- **Session 3 · Correcting for shift**: Repair the intervals for a new region, and check how far the repair goes
 - **Session 4 · Adoption conditions**: A model is adopted when accuracy, cost, licence and the data's classification and residency all allow it
 
 #### [day4#review-day3] What do you put in front of the head of supply planning?
@@ -59,26 +59,28 @@ Course map: Day 4 of 4, session 1 of 4
 
 *What can change between training and deployment*
 
-| Shift | What changes | At the wholesaler's north | Test |
+| What changes | In the wholesaler's north | Test | Its name |
 | --- | --- | --- | --- |
-| **Covariate** | the features, p(x) | longer distances, new drivers | adversarial validation |
-| **Label** | the outcome rate, p(y) | more late deliveries | compare rates |
-| **Concept** | the link, p(y \| x) | distance costs more on new routes | old model on new outcomes |
+| the inputs, p(x) | longer distances | can a classifier tell old orders from new ones? | Covariate shift |
+| the outcome rate, p(y) | more late deliveries | compare the rates | Label shift |
+| the link, p(y \| x) | a kilometre costs more on new routes | score the old model on new outcomes | Concept shift |
 
 #### [day4#adversarial-validation] Train a classifier to tell the old depots from the north: if it can, the inputs have shifted
 
-*A test that needs no labels*
+*A test that needs no outcomes*
 
-1. **Stack** old orders and northern orders
+1. **Combine** old orders and northern orders
 2. **Label** north = 1, old = 0
 3. **Classify** grouped by customer, out of fold
 4. **Read** AUC (area under the curve) and the features it used
 
+This is adversarial validation.
+
 > **Same period on both sides.** Old orders from before the north opened would let the classifier separate by date.
 
-#### [day4#what-moved] The classifier separates the north almost perfectly, on driver tenure and distance
+#### [day4#what-moved] What gives a northern order away?
 
-*Lab 4.1, the course run, orders since 24 August 2025*
+*Orders since 24 August 2025 (course run)*
 
 | Feature | Share of the classifier's gain | Old depots, median | North, median |
 | --- | --- | --- | --- |
@@ -86,9 +88,11 @@ Course map: Day 4 of 4, session 1 of 4
 | Distance | 32% | 17.2 km | 44.1 km |
 | Truck utilisation | 5% | 0.68 | 0.56 |
 
+Gain: how much the splits on a feature improve the classifier.
+
 Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern orders, 47% of old.
 
-#### [day4#reading-adversarial-auc] Here a high AUC is bad news: the two sets are easy to tell apart
+#### [day4#reading-adversarial-auc] Is an adversarial AUC of 0.954 good news?
 
 *How to read the adversarial score*
 
@@ -98,11 +102,11 @@ Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern ord
 | 0.6 to 0.8 | some features moved | check those features and the subgroups they define |
 | Above 0.9 | most new rows have no look-alikes | expect untested predictions; plan for new labels |
 
-The wholesaler's north scored 0.954. The features with the largest gain are the ones that moved.
+No. Here a high AUC is bad news: the two sets are easy to tell apart.
 
-#### [day4#label-concept] The new inputs explain less than half of the extra lateness
+#### [day4#label-concept] How much of the extra lateness do the new inputs explain?
 
-*Lab 4.1, separating the shifts*
+*Separating the shifts (course run)*
 
 | Item | Value |
 | --- | --- |
@@ -110,7 +114,7 @@ The wholesaler's north scored 0.954. The features with the largest gain are the 
 | North, predicted by the old model | 29.2% |
 | North, observed | 43.6% |
 
-Covariate shift, a change in the inputs, accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.
+Less than half. The change in the inputs accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.
 
 #### [day4#checkpoint-1] What does an adversarial AUC of 0.95 tell the northern region's operations manager?
 
@@ -162,7 +166,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#region-held-out-folds] Region-held-out: train on two old regions, test on the third, three times
 
-*The scheme that imitates the deployment*
+*Folds made of regions*
 
 1. **Fold 1** train western + eastern, test central
 2. **Fold 2** train central + eastern, test western
@@ -170,9 +174,9 @@ Course map: Day 4 of 4, session 2 of 4
 
 > **Why it fits.** Every test row comes from a region the model never saw, as the northern orders will.
 
-#### [day4#honest-scheme] Region-held-out came within 0.01 AUC of the north; no scheme saw the calibration fail
+#### [day4#honest-scheme] Four promises, then the north
 
-*Lab 4.2, the course run, one LightGBM, 72,000 old orders*
+*One LightGBM, 72,000 old orders (course run)*
 
 | Scheme | AUC | Log loss | Predicted late rate | Observed |
 | --- | --- | --- | --- | --- |
@@ -182,27 +186,29 @@ Course map: Day 4 of 4, session 2 of 4
 | Region-held-out | 0.770 | 0.389 | 17.9% | 18.3% |
 | **Deployed in the north** | **0.763** | **0.618** | **31.0%** | **43.6%** |
 
-#### [day4#ranking-vs-calibration] Ranking held in the north; the probabilities did not
+Region-held-out came within 0.01 AUC of the north. No scheme warned that the predicted late rate would be about 13 points too low.
 
-*Two different promises*
+#### [day4#ranking-vs-calibration] The operations manager wants to pick orders to check, and to set a budget
 
-- **Ranking: AUC.** Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763.
-- **Probabilities: calibration.** Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north.
+*One score, two uses*
 
-> **For the operations manager.** Use the scores to sort orders for checks; do not use them to set budgets until northern outcomes arrive.
+- **Ranking: AUC.** Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763. It held.
+- **Calibration.** Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north. It did not hold.
 
-#### [day4#subgroup-error] The average hides a segment the model barely ranks
+> Use the scores to choose which orders to check. Do not set budgets from them until northern outcomes arrive.
 
-*Lab 4.2, deployed in the north, by segment*
+#### [day4#subgroup-error] Northern AUC 0.763: which customers does it serve worst?
+
+*The north, by customer segment (course run)*
 
 | Segment | Orders | AUC | Predicted | Observed |
 | --- | --- | --- | --- | --- |
 | Grocery | 5,242 | 0.764 | 29.7% | 42.0% |
-| HoReCa | 1,194 | 0.817 | 39.2% | 56.5% |
+| HoReCa: hotels, restaurants and cafés | 1,194 | 0.817 | 39.2% | 56.5% |
 | Hypermarket | 608 | 0.837 | 34.3% | 29.3% |
-| Institutional | 956 | 0.651 | 25.3% | 45.6% |
+| Institutional, such as hospitals and schools | 956 | 0.651 | 25.3% | 45.6% |
 
-HoReCa: hotels, restaurants and cafés. Institutional customers, such as hospitals and schools, are ranked worst: an AUC of 0.651 is weak, where 0.5 is a coin toss.
+The average hid them: an AUC of 0.651 is weak, where 0.5 is a coin toss.
 
 #### [day4#checkpoint-2] Which promise can you make the northern region's operations manager?
 
@@ -241,30 +247,34 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#recap-conformal] Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders
+#### [day4#recap-conformal] How can an interval promise to hold 90% of the time?
 
-*Recall from DS-305, then what breaks*
+*Intervals for one order*
+
+> **Recap.** Split conformal intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.
 
 ```python
-# file: labs/_src/D4_3_apply_weighted_conformal.py
+# file: Lab 4.3, simplified
 scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
 q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 ```
 
-> Lab 4.1's adversarial AUC of 0.95 says the northern orders are not exchangeable with the old ones.
+The promise holds if new orders are exchangeable with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.
+
+> An adversarial AUC of 0.95 says the northern orders are not.
 
 #### [day4#density-ratio-weights] Weight each calibration order by how northern it looks
 
-*Correcting for covariate shift*
+*Correcting for changed inputs*
 
 1. **Classifier** p(north | x), out of fold
-2. **Ratio** w(x) = p / (1 - p)
+2. **Density ratio** w(x) = p / (1 - p): how much more common such an order is in the north
 3. **Weighted quantile** of calibration scores, plus the new order's own weight at infinity
 
-> **Takeaway.** If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".
+> If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".
 
-#### [day4#weights-worked-example] A calibration order that looks northern counts more; one that looks old counts less
+#### [day4#weights-worked-example] How much does one old order count?
 
 *The weights in numbers*
 
@@ -274,11 +284,11 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 | 0.5 | 1.0 | one |
 | 0.2 | 0.25 | a quarter of one |
 
-Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.
+Effective sample size: how many equally weighted orders would tell us as much. (Sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.
 
-#### [day4#coverage-result] Weighting restores 90% overall, and leaves institutional customers short
+#### [day4#coverage-result] Do the weights bring the intervals back to 90%?
 
-*Lab 4.3, the course run, 90% intervals for delivery hours in the north*
+*90% intervals for delivery hours in the north (course run)*
 
 | Northern orders | Split conformal | Weighted |
 | --- | --- | --- |
@@ -288,13 +298,13 @@ Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,
 | Hypermarket | 95.2% | 96.5% |
 | Institutional | 78.7% | 81.0% |
 
-Median width 61 hours split, 67 weighted. Effective sample size 1,082 of 22,325 calibration orders.
+Overall yes, but HoReCa reaches only 88% and institutional customers 81%. The price is width: a median of 67 hours weighted, 61 before.
 
 #### [day4#marginal-coverage] Conformal coverage is a promise over all new orders, not over each segment
 
 *What "90%" promises*
 
-- **Marginal:** of all northern orders, about 90 in 100 fall inside their interval.
+- **Marginal coverage:** of all northern orders, about 90 in 100 fall inside their interval.
 - **Not conditional:** one segment can sit at 81% while others sit above 90%.
 - **Per segment:** calibrate each segment on its own outcomes (group-conditional, or Mondrian, conformal).
 
@@ -344,31 +354,31 @@ Course map: Day 4 of 4, session 4 of 4
 - **Data.** Classification, personal data, where it may be processed.
 - **Cost.** Running and monitoring every cycle, against the gain in riyals.
 
-#### [day4#licences] Three candidates allow commercial use; TabPFN-2.6 restricts even its outputs
+#### [day4#licences] Which of the four candidates may the wholesaler run in production?
 
 *Checked on the official model pages, November 2026*
 
 | Model | Task | Weights licence | Production at the wholesaler |
 | --- | --- | --- | --- |
 | TabICLv2 | tables | BSD-3-Clause | allowed |
-| TabPFN-2.6 | tables | TabPFN-2.6 Non-Commercial License | blocked: outputs for non-commercial use only |
+| TabPFN-2.6 | tables | TabPFN-2.6 Non-Commercial License | blocked: even its outputs are for non-commercial use only |
 | Chronos-2 | series | Apache-2.0 | allowed |
 | TimesFM 2.5 | series | Apache-2.0 | allowed |
 
-#### [day4#residency] Orders hold personal data: leaving the Kingdom needs a purpose, a risk assessment and safeguards
+#### [day4#residency] May the wholesaler's data leave the Kingdom?
 
 *The data decides where the model may run*
 
 | Dataset (the wholesaler's register) | Level | Personal data | Outside the Kingdom |
 | --- | --- | --- | --- |
-| Orders with customer ids | Restricted | yes: sole traders | Personal Data Protection Law (PDPL) Article 29 conditions, transfer risk assessment, safeguards |
-| Daily demand by product and depot | Restricted | no | The wholesaler's policy: an approved exception |
+| Orders with customer ids | Restricted | yes: sole traders | only with a listed purpose, a transfer risk assessment and safeguards: Personal Data Protection Law (PDPL), Article 29 |
+| Daily demand by product and depot | Restricted | no | the wholesaler's policy: an approved exception |
 
-Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
+Where data is stored and processed is its residency. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
 
-#### [day4#adoption-table] One go with conditions, two not now, one no-go
+#### [day4#adoption-table] Go, go with conditions, not now, or no-go?
 
-*Lab 4.4, the course's adoption table*
+*The course's adoption table*
 
 | Model | Decision | Reason and condition |
 | --- | --- | --- |

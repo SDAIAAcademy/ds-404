@@ -6,7 +6,7 @@
     "code": "DS-404",
     "title": "Advanced Modelling for Structured Data",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -291,7 +291,7 @@
       "correct": [
         1
       ],
-      "explanation": "A gain inside its interval, bought with four models, does not pay. Today puts errors into riyals: regret.",
+      "explanation": "A gain inside its interval, bought with four models, does not pay. Today puts a price on errors, in riyals.",
       "misconceptions": [
         "Reads a lower mean as a proven gain: the interval reaches zero",
         "",
@@ -324,7 +324,7 @@
       "misconceptions": [
         "Divides the costs the wrong way round: the ratio is underage over the sum, not overage over the sum",
         "Uses the ratio of the two costs, 12 / 36, as if it were the critical ratio",
-        "Orders the mean out of habit: that is right only when both costs are equal",
+        "Orders the middle out of habit: that is right only when both costs are equal",
         ""
       ],
       "lo": [

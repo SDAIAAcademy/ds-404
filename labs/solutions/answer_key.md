@@ -142,7 +142,7 @@ For trainers. The case is a fictional food wholesaler (the case organisation), c
 
 1. Why are the weights fitted on out-of-fold predictions and not on predictions of the refitted models?
 2. The stack's test log loss is 0.0010 lower, with an interval from -0.0021 to +0.0002. What do you recommend?
-3. Why is the simple average worse than the best single model here, when DS-304 found it hard to beat?
+3. Why is the simple average worse than the best single model here, when it is hard to beat for models of similar quality?
 
 **Answers**
 

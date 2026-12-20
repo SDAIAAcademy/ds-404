@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -43,22 +43,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Tables.** A tuned baseline, a pretrained tabular model, learning curves, a leaderboard claim.
-- **Day 2 · Stronger tables.** Customer rates out of fold, constraints, the loss for each decision, and stacking.
-- **Day 3 · Decisions.** Supplied quantile forecasts into orders and trucks; forecasters ranked by regret.
-- **Day 4 · Shift and adoption.** A new region: shift found, validated, corrected; licence, cost and residency.
+- **Day 1 · Compare.** Does a ready-made model beat one we tuned ourselves?
+- **Day 2 · Improve.** What makes our own model stronger, and what only looks stronger?
+- **Day 3 · Decide.** What do forecast errors cost once we order from them?
+- **Day 4 · Adopt.** Does it all hold in a new region, and may we use the model?
 
-> **Day 5 · Capstone.** An evaluation protocol and an adoption decision for one task, in a public repository, defended before two assessors.
+> **Day 5 · Capstone.** An evaluation plan and an adoption decision for one task, in a public repository, defended before two assessors.
 
-#### [day1#evidence-before-adoption] Every new model meets a fair baseline, the same splits and an interval
+#### [day1#evidence-before-adoption] Every claim this week has to pass three tests
 
 *How this course works*
 
-- **Fair.** Same data, same folds, same metric, and the tuning budget written down.
-- **Sized.** A difference without an interval is an anecdote.
+- **Fair.** Same data, same test customers, same metric, and the tuning effort written down.
+- **Sized.** How large is the difference, and how sure are we?
 - **Decided.** Accuracy is one column. Cost, licence and the data's classification are the others.
 
-> **AI policy.** Artificial intelligence (AI) off for the supervised checks and for the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
+> **AI policy.** Artificial intelligence (AI) off for the supervised check and the Day 1 baseline (Lab 1.1). In the other labs an assistant may give hints, not finished pipelines. In the capstone, anything goes, with a verification note and a live defence.
 
 #### [day1#food-wholesaler] A fictional food wholesaler wants to know which new models earn their place
 
@@ -68,15 +68,15 @@ The case organisation has four depots in three established regions, and a new no
 
 - **80,000 orders.** Over three Hijri years, with delivery hours and a late flag. 8,000 of them come from the new region.
 - **400 demand series.** 100 products at four depots, daily, with Ramadan and both Eids from the Umm al-Qura calendar.
-- **Costs and capacity.** Margins, holding and spoilage, trucks, reefers and depot space.
+- **Costs and capacity.** Margins, holding and spoilage, trucks and depot space.
 
-#### [day1#where-models-run] Pretrained models run in Colab; on a laptop a labelled stand-in answers
+#### [day1#where-models-run] The new models run in Colab; on a laptop a labelled stand-in answers
 
 *Lab environment*
 
 1. Run `00_setup_check.ipynb` before Session 1.
-2. In **Colab**, the first cell installs the model's package and its weights download into the Colab runtime. Nothing downloads to your laptop.
-3. Elsewhere a **stand-in** answers. Every result prints which one answered.
+2. In **Colab**, the first cell installs a pretrained model, one its vendor has already trained on other tables or series. Nothing downloads to your laptop.
+3. Elsewhere a **stand-in**, a simpler model, answers. Every result prints which one answered.
 4. Every lab starts from supplied files. No lab needs another lab's output.
 
 ```bash
@@ -94,7 +94,23 @@ uv run jupyter lab
 - **Session 1 · A fair baseline under a stated budget**: A pretrained model is judged against a baseline tuned under a stated budget, on the folds the challenger will use
 - **Session 2 · In-context learning on tables**: A tabular foundation model reads the training rows as context and predicts without training on them
 - **Session 3 · Learning curves decide**: One score is one point on a curve: compare models across training sizes with intervals
-- **Session 4 · Reading a leaderboard claim**: A benchmark win counts only at equal tuning budgets, without pretraining overlap and with an interval
+- **Session 4 · Reading a leaderboard claim**: Recount a vendor's benchmark wins before you believe them
+
+#### [day1#course-map] The course at a glance
+
+*Advanced Modelling for Structured Data*
+
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- Boosted trees add many small decision trees, each correcting the errors left so far. LightGBM is one library for them.
+- Random search draws model settings (a configuration) at random, scores each and keeps the best.
+- Cross-validation cuts the data into folds and scores each with a model trained on the others. Grouped folds keep each customer in one fold.
+- AUC, the area under the receiver operating characteristic curve: the chance that a late order scores above an on-time one.
+- A 95% interval is the range of values the data leaves plausible for a result.
+
+More depth: AE-201, DS-305.
 
 ### Session 1: A fair baseline under a stated budget
 
@@ -108,29 +124,29 @@ uv run jupyter lab
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#new-model-old-baseline] "Is the new model better?" means better than what, tuned how much?
+#### [day1#new-model-old-baseline] "Is the new model better?"
 
 *What the head of supply planning asks*
 
 **Head of supply planning:** A vendor says its pretrained model predicts late deliveries better than anything we have. Should we switch?
 
-**Data scientist:** Better than our boosted trees after we tune them with the same effort, on our own customers. Give me today.
+**Data scientist:** Better than our boosted trees after we tune them with the same effort, on our own customers? Give me today.
 
 - **The target.** Late: delivered after the promised hours. 18% of orders in the established regions.
 - **The trap.** An untuned baseline makes any new model look good.
 
-#### [day1#budget-before-search] Write the tuning budget down before you search
+#### [day1#budget-before-search] Write the search effort down before you start
 
 *Before any search*
 
-| Budget item | Lab 1.1 | Why it is fixed first |
+| Item | Lab 1.1 | Why it is fixed first |
 | --- | --- | --- |
 | Configurations | 20, drawn at random | More draws always find a luckier one |
 | Folds | 5, grouped by customer | The estimate the search optimises |
 | Fits | 100, plus 3 refits | The unit a pretrained model is compared in |
 | Seconds | measured, on a laptop's central processor (CPU) | The cost the adoption memo reports |
 
-> **A budget is part of the result.** "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot. AUC is the area under the receiver operating characteristic curve.
+> This list is the tuning budget, and it is part of the result: "AUC 0.78 after 103 fits" can be compared; "AUC 0.78" cannot.
 
 #### [day1#search-space] Six parameters, each with a range that a practitioner would defend
 
@@ -148,26 +164,30 @@ Course map: Day 1 of 4, session 1 of 4
 
 The best of 20 in the course run: 7 leaves, learning rate 0.021, 400 trees, 60% of features per tree. Small trees and many of them.
 
-#### [day1#recall-validation-tuning] Grouped folds and random search come from AE-201; here they build the yardstick
+#### [day1#recall-validation-tuning] The same customers order again and again
 
-*Recall from AE-201, not retaught*
+*Two ways to cut the folds*
 
-- Customers repeat, and a customer's distance and segment never change.
-- Random folds let the model recognise them, so the folds keep each customer on one side.
-- The search draws 20 configurations at random and scores each on those folds.
+- A customer's distance and segment never change.
+- Random folds put a customer on both sides, so the model recognises them.
 
-- **Measured in Lab 1.1.** Same model, 5,000 orders: random 5-fold 0.799, grouped 5-fold 0.779, held-out customers 0.785.
+| Same model, 5,000 orders | AUC |
+| --- | --- |
+| Held-out customers: the truth | 0.785 |
+| Random 5-fold | 0.799 |
+| Grouped 5-fold | 0.779 |
 
-#### [day1#top-three-ensemble] Average the top three configurations to make the baseline stable, not lucky
+> A gap of 0.02 is larger than most differences between models this week, so we keep each customer on one side.
+
+#### [day1#top-three-ensemble] The single best of 20 draws is partly the best by chance
 
 *The last step of the baseline*
 
-- **Why.** The single best of 20 is partly the best by chance. Three good ones disagree in different places.
-- **How.** Refit each on all training orders; average the **probabilities**.
+- **Average the top three.** Refit each on all training orders; average the **probabilities**. Several models answering as one are an ensemble.
 
 **0.784** held-out AUC of the three-model average; the single best scored 0.785
 
-> Here the average did not raise the score. It is kept because the catalog asks for a tuned, ensembled baseline: a pretrained model must beat the strongest version.
+> The average did not raise the score. We keep it because it moves less from sample to sample: the challenger must beat a stable baseline, not a lucky one.
 
 #### [day1#checkpoint-1] What must the baseline's record contain?
 
@@ -207,20 +227,18 @@ Tune a boosted-tree baseline under a fixed budget with grouped cross-validation:
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#training-rows-as-context] It reads your training rows as context and predicts in one pass, with no training on them
+#### [day1#training-rows-as-context] It reads your labelled rows and predicts, with no training on them
 
-*What a tabular foundation model does*
+*Inside a pretrained model*
 
 1. **Pretraining** once, by the vendor, on synthetic tables
 2. **Context** your labelled training rows
 3. **Query** your test rows
-4. **Output** probabilities, one forward pass
+4. **Output** probabilities, with no parameter updated
 
-> **No parameter updates.** "Fit" stores the rows; the work happens at prediction.
+> **Two names.** Predicting from rows read as context is in-context learning. A model pretrained to do it on any table is a tabular foundation model.
 
-**Recall AE-201:** a challenger meets the baseline on the same folds. Today the challenger is pretrained, and we look inside it.
-
-#### [day1#cost-moves-to-predict] The cost moves from fitting to predicting
+#### [day1#cost-moves-to-predict] The two models spend their time in different places
 
 *Where the seconds go*
 
@@ -228,7 +246,7 @@ Course map: Day 1 of 4, session 2 of 4
 | --- | --- | --- |
 | Fit | builds trees | stores rows |
 | Tuning | many fits | usually none |
-| Predict | walks trees: cheap | attends to training rows: grows with both sizes |
+| Predict | walks trees: cheap | reads all training rows: grows with both sizes |
 | Hardware | CPU | graphics processor (GPU) for large tables |
 
 - **For the wholesaler.** Scoring 2,000 orders every night is cheap either way. Scoring 50,000 with 50,000 rows of context is not.
@@ -242,9 +260,9 @@ Course map: Day 1 of 4, session 2 of 4
 
 > **Names and licences change.** Checked on the official pages in November 2026. Check again before a cohort.
 
-#### [day1#same-folds-same-metric] Score both models on the same folds and pair the differences
+#### [day1#same-folds-same-metric] Score both models on the same folds
 
-*The rule of Lab 1.2*
+*A fair comparison in code*
 
 ```python
 # file: Lab 1.2
@@ -256,19 +274,19 @@ diff = pre.auc - gbm.auc        # fold by fold
 U.mean_ci(diff)
 ```
 
-- **Paired.** A hard fold is hard for both models; the difference cancels it.
-- **Unpaired.** Each model on its own split adds split noise to the comparison.
+- **On the same folds.** A hard fold is hard for both models; the paired difference, taken fold by fold, cancels it.
+- **On separate splits.** Each model on its own split adds split noise to the comparison.
 
-#### [day1#comparison-with-tuning] At 2,000 orders the two cannot be told apart, and one of them needed 40 seconds of tuning
+#### [day1#comparison-with-tuning] At 2,000 orders, can you tell the two models apart?
 
-*Lab 1.2, the course run (stand-in)*
+*Two models, five folds (course run)*
 
-| Answered by | AUC (5 folds) | Fit s | Predict s | Tuning s |
+| Answered by | AUC (mean ± standard deviation) | Fit s | Predict s | Tuning s |
 | --- | --- | --- | --- | --- |
 | Tuned LightGBM | 0.779 ± 0.027 | 0.39 | 0.008 | 40 |
 | Stand-in | 0.771 ± 0.035 | 0.23 | 0.073 | 0 |
 
-Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006.
+Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.006. No difference we can detect, and one of the two needed 40 seconds of tuning.
 
 #### [day1#preprocessing-moves] A pretrained model brings its own preprocessing: know what it does to your columns
 
@@ -276,9 +294,9 @@ Paired difference, stand-in minus baseline: -0.008, 95% interval -0.022 to +0.00
 
 - **Scaling.** Rescaled inside the model. Trees never needed it.
 - **Categories.** The segment is stored as a code 0 to 3. A careless pipeline feeds it as a number.
-- **Ensembling.** Several passes over transformed copies of the table (TabICL's `n_estimators`).
+- **Several passes.** The average over transformed copies of the table (TabICL's `n_estimators`).
 
-> **Fairness cuts both ways.** The pretrained model ensembles by default; that is why the baseline is ensembled too.
+> **Fairness cuts both ways.** The pretrained model is an ensemble by default; that is why the baseline is one too.
 
 #### [day1#checkpoint-2] What makes the run-time comparison fair?
 
@@ -324,13 +342,13 @@ Course map: Day 1 of 4, session 3 of 4
 
 - The wholesaler has **500 orders** for a new segment and **50,000** for its oldest depots.
 - Pretrained models are often strongest on small tables; tuned trees catch up as rows grow.
-- Where the curves cross, if they cross, is the decision.
+- The score drawn against the training size is a learning curve. Where two curves cross, if they cross, is the decision.
 
 - **Six sizes.** 500, 1,000, 2,000, 5,000, 10,000 orders in the lab; 50,000 supplied.
 
 #### [day1#repeats-make-intervals] Repeat every point on a fresh subsample to see how far it moves
 
-*The design of Lab 1.3*
+*How each point is made*
 
 1. **Draw** *n* orders from the pool
 2. **Tune** the baseline: 8 configurations, grouped folds
@@ -339,9 +357,9 @@ Course map: Day 1 of 4, session 3 of 4
 
 > **The interval is over samples.** It answers "what if the wholesaler had drawn other orders of this size?"
 
-#### [day1#curves-overlap] On the wholesaler's late deliveries the two curves overlap at every size
+#### [day1#curves-overlap] Where, if anywhere, does one model win?
 
-*Lab 1.3, the course run (stand-in)*
+*The wholesaler's late deliveries (course run)*
 
 | Training orders | Tuned LightGBM, AUC (95% interval) | Stand-in, AUC (95% interval) |
 | --- | --- | --- |
@@ -350,11 +368,11 @@ Course map: Day 1 of 4, session 3 of 4
 | 10,000 | 0.777 (0.747 to 0.807) | 0.774 (0.770 to 0.778) |
 | 50,000 (supplied) | 0.775 (0.764 to 0.786) | 0.777 (0.777 to 0.778) |
 
-The paired difference at every size has an interval that contains zero: no size where one approach wins.
+Nowhere. At every size the interval of the paired difference contains zero.
 
-#### [day1#reading-a-crossover] A crossover counts only where the interval of the difference leaves zero
+#### [day1#reading-a-crossover] When does a gap between two curves count as a win?
 
-*How to read a learning curve*
+*How to read two curves*
 
 - **Pretrained wins.** The whole interval of (pretrained minus baseline) above zero.
 - **Baseline wins.** The whole interval below zero.
@@ -366,8 +384,8 @@ The paired difference at every size has an interval that contains zero: no size 
 
 *What the curve does not say*
 
-- The supplied 50,000-order point exists because the curve could not be guessed from 10,000.
-- Run time grows differently: in the course run, 24 seconds for the baseline at 50,000 (tuning included) and 21 for the stand-in.
+- The 50,000-order point is supplied because it could not be guessed from 10,000.
+- Run time grows differently: at 50,000, 24 seconds for the baseline (tuning included) and 21 for the stand-in.
 - A real in-context model at 50,000 rows needs a GPU; that is a cost line, not a footnote.
 
 #### [day1#checkpoint-3] What does this point say?
@@ -418,27 +436,26 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Three questions for any claim.** Was the baseline tuned as much? Was the model scored on data it was built or selected on? How big is each win, with an interval?
 
-#### [day1#unequal-budgets] The claim's boosted trees got zero tuning trials; the pretrained model ensembled eight passes
+#### [day1#unequal-budgets] The claim's boosted trees got zero tuning trials; the pretrained model averaged eight passes
 
 *The first column to read*
 
 - **35 / 36** wins as claimed: defaults against an ensemble
 - **23 / 36** wins against trees tuned with 100 trials
-- **11 / 23** wins once overlapping datasets are removed
+- **11 / 23** wins without the datasets the model was built or chosen on
 
 #### [day1#pretraining-overlap] A model scored on datasets it was selected on is grading its own homework
 
 *The second column to read*
 
-- **Pretraining overlap**: the dataset, or a copy, was in the training data.
-- **Selection overlap**: the dataset was used to choose the model's settings or checkpoint.
-- Either inflates the score on exactly that dataset.
+- Pretraining overlap: the dataset, or a copy, was in the training data.
+- Selection overlap: the dataset was used to choose the model's settings or version.
 
-- **In the table.** 13 of 36 datasets carry the flag. Drop them before counting.
+- **In the table.** Either kind inflates the score on that dataset. 13 of 36 carry the flag: drop them before counting.
 
-> Pretraining on synthetic tables lowers the risk of the first kind; public validation suites keep the second alive.
+> Pretraining on synthetic tables lowers the risk of the first kind. Choosing models on public benchmarks keeps the second alive.
 
-#### [day1#paired-difference-slices] Without overlap the average advantage is zero; it splits by table size
+#### [day1#paired-difference-slices] On the 23 clean datasets, how big is the advantage?
 
 *The third question*
 
@@ -448,7 +465,7 @@ Course map: Day 1 of 4, session 4 of 4
 | Under 3,000 rows | 10 | +0.009 | +0.005 to +0.013 |
 | 3,000 rows or more | 13 | -0.008 | -0.011 to -0.005 |
 
-A bootstrap over datasets. Counting wins hid both effects.
+Zero on average hides two effects, and counting wins hid both. The intervals come from a bootstrap: redraw the datasets many times and recompute the mean.
 
 #### [day1#own-curve-beats-claim] Someone else's benchmark sets a hypothesis; your own curve tests it
 
@@ -498,7 +515,7 @@ Check a claim for unequal tuning budgets and pretraining overlap: recount a vend
 
 *Tomorrow · Day 2*
 
-The same orders, made stronger. Customer rates without leakage, constraints a planner signs, the loss each decision needs, and a stack that pays.
+The same orders and four ways to improve our own model, each tested on customers it never saw.
 
 - Keep today's protocol: Day 2 scores every change on the same held-out customers.
 - No download tomorrow: every lab runs on a laptop CPU.
@@ -519,10 +536,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Many categories: target statistics without leakage**: A customer's late rate helps only when no row's own label is inside it, and only for known customers
-- **Session 2 · Constraints that encode what you know**: A constraint fixes the direction a planner can defend; it cannot supply the slope beyond the training range
-- **Session 3 · The loss decides what is estimated**: The decision names the statistic: a total needs the mean, a promise needs a quantile
-- **Session 4 · Stacking worth its cost**: A stack learned out of fold must beat the best single model beyond its interval, and pay for its models
+- **Session 1 · Many categories: target statistics without leakage**: Turn 1,500 customers into one useful column, and check what it promises
+- **Session 2 · Constraints that encode what you know**: Tell a boosted model which way each risk must move, and measure what that costs
+- **Session 3 · The loss decides what is estimated**: Three teams need three numbers about the same delay; choose the training goal for each
+- **Session 4 · Stacking worth its cost**: Let a second model weigh four others, then decide whether it earns its cost
 
 #### [day2#review-day1] What would change the data scientist's verdict?
 
@@ -539,10 +556,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today's question*
 
-- **Many categories.** A customer column that quietly contains each row's own label.
-- **Constraints.** Shapes no planner would sign, such as risk that falls with distance.
-- **The loss.** A model that estimates the median when the budget needs the mean.
-- **Stacking.** A gain smaller than its interval, bought with four models.
+- **The customer.** Can we use how often each customer's orders arrive late?
+- **The planners.** Can we tell the model what they already know?
+- **The training goal.** Which kind of error should the model reduce?
+- **Several models.** Do four together beat the best one?
 
 > **One rule all day.** Score every change three ways: cross-validation, customers the model never saw, and the new northern region.
 
@@ -558,14 +575,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#many-customers] One-hot encoding adds 1,500 columns; a target statistic adds one
+#### [day2#many-customers] How can a model use the name of the customer?
 
-*The strongest column nobody wrote down*
+*A column with 1,500 levels*
 
 - Customers have habits no column records: receiving hours, a narrow street, a slow gate.
-- Each customer's own **late rate** sums those habits up in one number.
-- A summary of the label by category is a **target statistic**, or target encoding.
-- Recall AE-201: one-hot and ordinal encoding. Here the category has 1,500 levels.
+- **Recap.** One-hot encoding gives each level its own column: 1,500 columns here.
+- One column can do it: each customer's **late rate**. Such a summary of the label is a target statistic, or target encoding.
 
 | Lab 2.1 set | Orders | Late |
 | --- | --- | --- |
@@ -574,9 +590,9 @@ Course map: Day 2 of 4, session 1 of 4
 | New customers (299) | 3,873 | 19.2% |
 | New northern region (250) | 8,000 | 43.6% |
 
-#### [day2#own-label-inside] Computed on all rows, each customer's rate contains the row's own label
+#### [day2#own-label-inside] Three customers, and a late rate computed on all training rows
 
-*The leak*
+*The simple version*
 
 | Customer | Orders | Late | Naive rate |
 | --- | --- | --- | --- |
@@ -584,15 +600,15 @@ Course map: Day 2 of 4, session 1 of 4
 | C-0977 | 4 | 2 | 0.500 |
 | C-1203 | 40 | 6 | 0.150 |
 
-- Customer C-0412's one row carries its answer in a column.
+- C-0412's one row carries its answer in a column. An answer inside an input is a leak.
 - The fewer the orders, the more the rate is the label itself.
 - The folds are cut after the rates, so cross-validation cannot see the leak.
 
 > **Same leak, other names.** Supplier, product, postcode, store, doctor: any category with many levels.
 
-#### [day2#naive-promise] The naive rate promised an AUC of 0.968 and delivered 0.894 next quarter
+#### [day2#naive-promise] Cross-validation promised an AUC of 0.968. What did the next quarter deliver?
 
-*Lab 2.1, the course run*
+*A promise, then the next quarter*
 
 | Item | Value |
 | --- | --- |
@@ -600,32 +616,37 @@ Course map: Day 2 of 4, session 1 of 4
 | Naive rate, later orders | 0.894 |
 | No customer column, later orders | 0.853 |
 
-Five random folds of 16,000 training orders. Later orders: 15,576 orders of the same customers after 1 September 2025.
+Five random folds of the training orders. Later orders: the same customers, after 1 September 2025.
 
-#### [day2#shrink-and-fold] Shrink thin customers toward the overall rate, and never let a row see its own label
+#### [day2#shrink-and-fold] How do we repair each customer's late rate?
 
-*Two repairs, used together*
+*The same column, repaired*
+
+Shrinkage pulls each customer's rate toward the overall rate.
 
 ```python
 # file: Lab 2.1
-# shrinkage: m = 20 is a weight in orders
+# prior: overall late rate, 0.173
+# m = 20: a weight in orders
 rate = (late + m * prior) / (orders + m)
+```
 
-# out of fold: five folds of the training rows
+- **One order, late.** (1 + 20 × 0.173) / 21 = 0.212, not 1.000.
+- **Forty orders, six late.** (6 + 3.46) / 60 = 0.158, near its own 0.150. Customers with few orders move most.
+
+Out of fold: a row's rate comes from the other folds only, so without its own label.
+
+```python
+# file: Lab 2.1
 for fit_rows, own_rows in folds:
     r = rates(train[fit_rows])
     col[own_rows] = r[customer[own_rows]]
-
-# new rows: rates from all training rows
-# a customer never seen: the prior
+# new rows: all training rows; unseen customer: the prior
 ```
 
-- **One order, late.** (1 + 20 × 0.173) / (1 + 20) = 0.212, not 1.000.
-- **Forty orders, six late.** (6 + 3.46) / (40 + 20) = 0.158, close to its own 0.150.
+#### [day2#encoding-three-sets] Did the repaired column keep its promise?
 
-#### [day2#encoding-three-sets] Out of fold, the promise held for known customers; no version helped new ones
-
-*Lab 2.1, the course run, AUC on each set*
+*AUC on each set (course run)*
 
 | Version | Cross-validated | Later orders, known customers | New customers | Northern region |
 | --- | --- | --- | --- | --- |
@@ -633,14 +654,14 @@ for fit_rows, own_rows in folds:
 | Naive rate | 0.968 | 0.894 | 0.746 | 0.627 |
 | Out of fold, shrunk | 0.940 | **0.940** | 0.767 | 0.612 |
 
-Read across a row: the cross-validated column is a promise; the next column is what it delivered.
+Yes, for known customers. On customers it never saw, no version of the column helped.
 
-#### [day2#route-new-customers] A new customer's rate is the prior, so route new customers to the model without it
+#### [day2#route-new-customers] A new customer gets the overall rate, so send new customers to the model without it
 
-*Why new customers lose, and what to do*
+*What to do with new customers*
 
 - For a new customer the column says only "average customer".
-- The encoded model still splits on it first, and has learned less from the other columns.
+- The encoded model still splits on it first, and knows less about the other columns.
 - **Route:** customers with training orders go to the encoded model; everyone else to the plain one.
 
 | Routed | AUC |
@@ -649,15 +670,15 @@ Read across a row: the cross-validated column is a promise; the next column is w
 | New customers | 0.780 |
 | Northern region | 0.712 |
 
-#### [day2#encoders-in-libraries] Libraries cross-fit for you, if you call the right method
+#### [day2#encoders-in-libraries] Three libraries offer the repair, and each has a trap
 
 *The same repair in common libraries*
 
 | Tool | What it does | The trap |
 | --- | --- | --- |
-| scikit-learn `TargetEncoder` | `fit_transform` cross-fits the training rows and shrinks toward the mean | `fit` then `transform` on the same rows leaks again |
+| scikit-learn `TargetEncoder` | `fit_transform` computes rates out of fold and shrinks toward the mean | `fit` then `transform` on the same rows leaks again |
 | LightGBM categorical columns | orders categories by gradient statistics at each split | can memorise 1,500 levels; raise `cat_smooth` |
-| CatBoost ordered statistics | each row uses only rows before it in a random order | slower, and still the prior for new customers |
+| CatBoost ordered statistics | each row uses only rows before it in a random order | slower, and still the overall rate for new customers |
 
 #### [day2#checkpoint-1] Where did the extra AUC come from?
 
@@ -705,28 +726,30 @@ Course map: Day 2 of 4, session 2 of 4
 | --- | --- | --- |
 | Distance, km | rises | a longer trip has more to go wrong |
 | Truck utilisation | rises | a fuller truck makes more stops first |
-| Chilled share | rises | reefer slots and temperature checks |
+| Chilled share | rises | cold-truck slots and temperature checks |
 | Driver tenure, months | falls | experience with routes and receivers |
 | Promised hours | unknown | more time, but given to harder orders |
 
-#### [day2#safer-when-farther] Unconstrained, 30% of orders look safer 10 km farther away
+#### [day2#safer-when-farther] Move the same orders farther away: what happens to the predicted risk?
 
-*Lab 2.2, the course run, 12,000 orders*
+*1,000 orders, seven distances (course run)*
 
-| Distance, km | 5 | 10 | 20 | 40 | 60 | 80 | 120 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Unconstrained | 0.188 | 0.137 | 0.156 | 0.340 | 0.436 | 0.367 | 0.402 |
-| Monotone | 0.119 | 0.143 | 0.206 | 0.304 | 0.374 | 0.402 | 0.447 |
+Average predicted late risk when all the orders are moved to each distance.
 
-Average predicted late risk when 1,000 orders are all moved to each distance. With the constraint, no order looks safer farther away.
+| Distance, km | 5 | 10 | 20 | 40 | 60 | 80 | 120 | Orders whose risk falls at +10 km |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | 0.188 | 0.137 | 0.156 | 0.340 | 0.436 | 0.367 | 0.402 | 30% |
+| Monotone | 0.119 | 0.143 | 0.206 | 0.304 | 0.374 | 0.402 | 0.447 | 0% |
 
-#### [day2#bumps-are-customers] The dips follow customers, not roads
+A monotone constraint lets the prediction move one way only as a column grows.
 
-*Where the dips come from*
+#### [day2#bumps-are-customers] Where do the dips come from?
 
-- A customer's distance never changes, so a bump at 60 km may be one customer's habits.
+*Behind the curve*
+
+- From customers, not roads. A customer's distance never changes, so a bump at 60 km may be one customer's habits.
 - Grouped folds hold that customer out, so the bump cannot help there.
-- Beyond 66 km, the 99th percentile in training, rows are thin.
+- 99% of training orders lie within 66 km. Beyond it, data is thin.
 
 **30%** of northern orders are farther than 66 km
 
@@ -748,21 +771,23 @@ model = U.fast_lgbm(
 - **The guarantee.** For every order, raising distance with all else fixed never lowers the prediction.
 - **The method.** "advanced" constrains the trees least, at some fitting time.
 
-#### [day2#constraint-cost] The constraint cost nothing: it won on grouped folds and on the north
+#### [day2#constraint-cost] What did the constraint cost?
 
-*Lab 2.2, the course run, five folds grouped by customer, then the north*
+*Five folds grouped by customer, then the north (course run)*
+
+> **Recap.** Log loss scores probabilities: being confident and wrong costs most. Lower is better.
 
 | Model | Grouped AUC | Grouped log loss | North AUC | North log loss |
 | --- | --- | --- | --- | --- |
 | Unconstrained | 0.769 | 0.389 | 0.745 | 0.613 |
 | Monotone | **0.781** | 0.379 | 0.747 | **0.605** |
-| Monotone and interaction groups | 0.779 | **0.376** | **0.751** | 0.609 |
+| Monotone, columns in groups | 0.779 | **0.376** | **0.751** | 0.609 |
 
-A constraint can win because it forbids shapes that fit only the training customers.
+Nothing here. A constraint can win because it forbids shapes that fit only the training customers.
 
-#### [day2#direction-not-slope] A constraint fixes the direction, not the slope beyond the data
+#### [day2#direction-not-slope] Past the training distances, how close does the prediction come?
 
-*What a constraint cannot do*
+*Northern orders beyond 66 km*
 
 | Item | Value |
 | --- | --- |
@@ -770,9 +795,9 @@ A constraint can win because it forbids shapes that fit only the training custom
 | Monotone model | 54.5% |
 | Unconstrained model | 51.8% |
 
-Mean late rate of northern orders beyond 66 km, observed and predicted. Past the last training distance every tree is flat.
+A constraint fixes the direction, not the slope: past the last training distance every tree is flat.
 
-#### [day2#interaction-groups] Interaction groups decide which columns may meet inside one tree
+#### [day2#interaction-groups] Which columns may meet inside one tree?
 
 *The second kind of constraint*
 
@@ -787,8 +812,7 @@ GROUPS = [
    "truck_util", "chilled_share"]]
 ```
 
-- Columns in different groups never share a tree.
-- Each tree reads as a story about one group.
+- An interaction constraint lists groups of columns; only columns of one group share a tree.
 - Here: best grouped log loss, but weaker on the far north. Keep them only if they win on both.
 
 #### [day2#checkpoint-2] Keep the constraint?
@@ -833,76 +857,76 @@ Course map: Day 2 of 4, session 3 of 4
 
 *A new target: hours late*
 
-- **Finance.** Next quarter's penalty budget: a **total**, so the mean.
-- **Sales.** A delay quote the order beats nine times in ten: the **0.9 quantile**.
-- **Dashboard.** The delay of a typical order: the **median**.
+- **Finance.** Next quarter's penalty budget. A total, so the **mean**.
+- **Sales.** A delay quote that most orders beat. Nine in ten: the 0.9 quantile, the value 90% of orders stay within: 7.6 h.
+- **Dashboard.** The delay of a typical order. The **median**, the middle order: 0 h, because 82% are on time.
 
-Hours late is 0 for 82% of orders; the median is 0 h, the 90th percentile 7.6 h, and the contract caps it at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.
+The contract caps hours late at 48 h. The penalty is SAR 25 (Saudi riyals) per late hour.
 
 #### [day2#loss-to-statistic] Each loss is minimised by a different summary of the outcome
 
-*The loss chooses the statistic*
+*What each loss aims at*
 
-| Objective | Estimates | On hours late |
+> **Recap.** Poisson deviance is the error measure of a regression for counts, fitted on a log scale.
+
+| Loss used in training | Estimates | On hours late |
 | --- | --- | --- |
 | Squared error | the mean | can predict below zero |
 | Absolute error | the median | predicts about 0 for most orders |
 | Poisson deviance, log link | the mean | never below zero; effects multiply |
-| Pinball loss at 0.9 | the 0.9 quantile | a quote beaten nine times in ten |
+| Pinball loss at 0.9: a miss below the outcome costs nine times a miss above | the 0.9 quantile | a quote beaten nine times in ten |
 | Tweedie, power 1 to 2 | the mean | a mass at zero plus a positive amount |
 
-> **Recall DS-301.** Poisson regression with a log link. Here its deviance is a boosted model's objective; Tweedie adds a mass at zero.
+#### [day2#each-score-its-own] Four models, four scores: is there one winner?
 
-#### [day2#each-score-its-own] Each score is won by a model of its own statistic
+*14,289 orders of 300 new customers (course run)*
 
-*Lab 2.3, the course run, 14,289 orders of 300 new customers*
-
-| Objective | Root mean squared error | Mean absolute error | Poisson deviance | Pinball loss, 0.9 |
+| Trained on | Root mean squared error | Mean absolute error | Poisson deviance | Pinball loss, 0.9 |
 | --- | --- | --- | --- | --- |
 | Squared error | 7.64 | 3.48 | 8.94 | 1.80 |
 | Absolute error | 8.14 | **2.63** | 42.28 | 2.13 |
 | Poisson deviance | **7.61** | 3.48 | **8.30** | 1.83 |
-| Quantile 0.9 | 10.90 | 5.86 | 12.33 | **1.45** |
+| Pinball loss, 0.9 | 10.90 | 5.86 | 12.33 | **1.45** |
 
-A score is **consistent** for a statistic when forecasting that statistic minimises its expected value (Gneiting, 2011).
+No: each score is won by a model of its own statistic. A score is consistent for a statistic when predicting that statistic gives the best expected score.
 
-#### [day2#totals-and-balance] The median model forecasts 31% of the penalty; the mean models about 93%
+#### [day2#totals-and-balance] For the budget, add up the forecasts and check the total
 
-*For the budget, check the total*
+*The finance team's question*
 
-| Objective | Penalty forecast, SAR | Share of actual | Training total, share |
+| Trained on | Penalty forecast, SAR | Share of actual | Training total, share |
 | --- | --- | --- | --- |
 | Squared error | 992,536 | 0.946 | 1.000 |
 | Absolute error | 323,389 | 0.308 | 0.325 |
 | Poisson deviance | 974,222 | 0.928 | 1.001 |
-| Quantile 0.9 | 2,370,544 | 2.258 | 2.343 |
+| Pinball loss, 0.9 | 2,370,544 | 2.258 | 2.343 |
 
-Actual penalty on the test orders: SAR 1,049,715. On their own training rows, both mean models add up.
+Actual penalty on the test orders: SAR 1,049,715.
 
-#### [day2#quote-coverage] Only the 0.9-quantile model is beaten nine times in ten
+#### [day2#quote-coverage] For the quote, count how often it is kept
 
-*For the promise, check coverage*
+*The sales team's question*
 
 | Item | Value |
 | --- | --- |
-| Quantile 0.9 | 90.0% |
+| Pinball loss, 0.9 | 90.0% |
 | Poisson deviance | 85.9% |
 | Squared error | 82.1% |
 | Absolute error | 81.5% |
 
-Share of new customers' orders delivered within the predicted delay. A mean is not a promise.
+Share of new customers' orders delivered within the predicted delay. This share is the coverage. A mean is not a promise.
 
 #### [day2#model-for-decision] Ask "accurate for which decision?" before "which model is best?"
 
-*The rule Lab 2.3 writes*
+*From decision to model*
 
 | Decision | Model | Evidence on new customers |
 | --- | --- | --- |
 | Quarterly penalty budget | Poisson deviance | best deviance, never negative, 93% of the total |
-| Delay quoted to a customer | Quantile 0.9 | beaten on 90.0% of orders |
+| Delay quoted to a customer | Pinball loss, 0.9 | beaten on 90.0% of orders |
 | Typical delay on a dashboard | Absolute error | best mean absolute error, 2.63 h |
 
-> **Three models, one target.** Each is checked with its own score, and each has its own monitoring.
+> **Three models, one target.** Each has its own score and its own monitoring.
 
 #### [day2#checkpoint-3] Which change fixes the buffer?
 
@@ -942,9 +966,9 @@ Fit one boosted model of hours late with four objectives, score each with four c
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#four-table-candidates] DS-304 found a simple average hard to beat; these four candidates are not equal
+#### [day2#four-table-candidates] Each candidate predicts every order. How should we combine them?
 
-*Recall DS-304, then four table models*
+*Four models for the same orders*
 
 | Candidate | Out-of-fold log loss | Out-of-fold AUC | Seconds |
 | --- | --- | --- | --- |
@@ -953,38 +977,40 @@ Course map: Day 2 of 4, session 4 of 4
 | Nearest neighbours, 75 | 0.402 | 0.737 | 34 |
 | Pretrained slot, supplied | 0.377 | 0.767 | 96 |
 
-Lab 2.4: 8,000 training orders, the same five folds grouped by customer. Seconds cover five folds and a refit.
+A simple average suits models of similar quality. These are not equal, so a second model learns their weights: stacking.
 
-#### [day2#oof-rule] The stacker learns only from predictions on rows the models did not see
+#### [day2#oof-rule] The weights are learned only from predictions on rows the models did not see
 
 *The rule that keeps a stack honest*
 
 1. **Folds** five, grouped by customer
 2. **Out of fold** each model predicts its unseen fold
-3. **Stacker** fitted on those four columns
+3. **Stacker** the second model, fitted on those four columns
 4. **Refit** members on all rows for new orders
 
-> **The leak.** A stacker fitted on in-sample predictions rewards the model that memorises most.
+> **The leak.** A stacker fitted on predictions for rows the members trained on (in-sample) rewards the model that memorises most.
 
-#### [day2#stacker-on-logits] A logistic regression on the four logits, fitted on the judged loss
+#### [day2#stacker-on-logits] A small logistic regression, fitted on the loss we are judged by
 
-*The stacker of Lab 2.4*
+*Inside the stacker*
+
+The logit of a probability p is log(p / (1 - p)): a score with no lower or upper limit.
 
 ```python
 # file: Lab 2.4
-z = logit(OOF)  # out-of-fold (OOF), 8,000 x 4
+z = logit(OOF)     # out-of-fold (OOF), 8,000 x 4
 p = sigmoid(b + z @ w)          # b free, w >= 0
-minimize(log_loss(y, p),        # the wholesaler's judged loss
+minimize(log_loss(y, p),        # the judged loss
          method="L-BFGS-B",
          bounds=[(None, None)] + [(0, None)] * 4)
 ```
 
-- **Why logits.** The stacker can sharpen or soften the members, as calibration does.
+- **Why logits.** The stacker can sharpen or soften the members' probabilities.
 - **Why weights of zero or more.** A negative weight bets against a model; such bets rarely survive new data.
 
-#### [day2#stack-weights] The stacker kept the boosted model and gave the other three almost nothing
+#### [day2#stack-weights] How much weight did each member earn?
 
-*Lab 2.4, the course run*
+*What the stacker learned (course run)*
 
 | Item | Value |
 | --- | --- |
@@ -993,11 +1019,11 @@ minimize(log_loss(y, p),        # the wholesaler's judged loss
 | Logistic regression | 0.051 |
 | Nearest neighbours | 0.018 |
 
-Weights on the logits; intercept +0.162. The weaker models add little the boosted model does not already know.
+The weaker models add little that the boosted model does not already know.
 
-#### [day2#stack-on-new-customers] The stack's gain sits inside its interval; the average is clearly worse
+#### [day2#stack-on-new-customers] Which of the three would you run?
 
-*Lab 2.4, 14,289 orders of 300 new customers*
+*14,289 orders of 300 new customers*
 
 | Method | Log loss | AUC | Minus best single, 95% interval | Seconds |
 | --- | --- | --- | --- | --- |
@@ -1005,7 +1031,7 @@ Weights on the logits; intercept +0.162. The weaker models add little the booste
 | Simple average of four | 0.3946 | 0.7769 | +0.0117 (+0.0051 to +0.0188) | 152 |
 | Stack of four | 0.3818 | 0.7845 | -0.0010 (-0.0021 to +0.0002) | 152 |
 
-Intervals from 2,000 resamples of whole customers. Verdict: keep the single model.
+The single model: the average is clearly worse, and the stack's gain sits inside its interval.
 
 #### [day2#when-stacking-pays] A stack earns its place only when three things hold
 
@@ -1055,10 +1081,9 @@ Stack a boosted model, a logistic regression, a nearest-neighbour vote and a pre
 
 *Tomorrow · Day 3*
 
-Supplied quantile forecasts become orders, a truck plan, a regret ranking of forecasters and a stress test.
+Supplied quantile forecasts become orders and a truck plan, and each forecaster is judged by what its orders cost.
 
-- Revisit the pre-work on newsvendor logic and linear programmes.
-- Today's pinball loss returns tomorrow as the newsvendor's cost.
+- Revisit the pre-work on order quantities and on planning under limits.
 
 ## Day 3: From forecast to order
 
@@ -1076,8 +1101,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Asymmetric costs**: When a shortage costs more than a leftover, order a high quantile of demand, not its mean
-- **Session 2 · Optimising under capacity**: A rule per product ignores shared trucks and space: an integer programme decides them together
+- **Session 1 · Asymmetric costs**: Turn the cost of a shortage and the cost of a leftover into an order
+- **Session 2 · Optimising under capacity**: Twenty orders share the same trucks and depot: plan them together
 - **Session 3 · Scoring by regret**: Judge a forecaster by the cost of the decisions it causes, not only by its error
 - **Session 4 · Uncertainty in the plan**: A plan that works on the forecast can still run short: simulate demand and report the risk
 
@@ -1092,18 +1117,20 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. Use the simple average instead, because it needs no weights
 - D. Wait for more customers before deciding anything at all
 
-#### [day3#recall-supplied-forecasts] Today's quantile forecasts are supplied, made with DS-304's methods
+#### [day3#recall-supplied-forecasts] Four sets of demand forecasts are ready; today we order from them
 
-*Recall from DS-304, not retaught*
+*The inputs of the day*
 
-| Forecaster | What it is | Scaled quantile loss | 80% band held |
+> **Recap.** A rolling-origin backtest forecasts from several past dates and scores what followed. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.
+
+| Forecaster | What it is | Scaled quantile loss | Days inside its 80% band |
 | --- | --- | --- | --- |
 | Seasonal naive | last week repeated: the floor | 0.811 | 75% |
 | Smoothing | exponential smoothing, weekday-adjusted | 0.676 | 71% |
-| LightGBM, tuned | one global boosted model, quantile objectives | 0.491 | 81% |
-| Zero-shot + covariates | a pretrained forecaster's slot, with Ramadan and Eid | 0.559 | 74% |
+| LightGBM, tuned | one boosted model for all series | 0.491 | 81% |
+| Zero-shot + covariates | a pretrained forecaster, not trained on our series, told the dates of Ramadan and Eid | 0.559 | 74% |
 
-Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9. The scaled quantile loss is the pinball loss divided by each series' own scale; lower is better.
+400 series, four origins, 28 days, quantiles 0.1, 0.5 and 0.9.
 
 ### Session 1: Asymmetric costs
 
@@ -1117,40 +1144,44 @@ Rolling-origin backtest: 400 series, four origins, 28 days, quantiles 0.1, 0.5 a
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#two-costs] A case short and a case left over do not cost the same
+#### [day3#two-costs] What does one case too few cost? And one case too many?
 
 *What a wrong order costs*
 
-- **Underage: one case short.** The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.
-- **Overage: one case left over.** Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.
+- **One case short: the underage cost.** The lost margin, price minus cost, plus goodwill worth half the margin: the customer may order elsewhere next week.
+- **One case left over: the overage cost.** Holding at 0.4% of the cost per day for a week; for products that keep 30 days or less, 60% of the cost lost to spoilage.
 
 > The wholesaler's cost table is synthetic: the rates are the course's, set to look like a food wholesaler's, not quoted from one.
 
-#### [day3#critical-ratio] Order up to the demand quantile at underage / (underage + overage)
+#### [day3#critical-ratio] When a shortage costs more than a leftover, how much do you order?
 
-*The newsvendor result*
+*From two costs to one order*
 
-1. **Costs** underage, overage per case
+1. **Costs** underage u, overage o, per case
 2. **Critical ratio** u / (u + o)
-3. **Quantile** of the week's demand
+3. **Quantile** of the week's demand at that ratio
 4. **Order** rounded up to cases
 
-> **Takeaway.** The mean is the right order only when a shortage and a leftover cost the same.
+> This is the newsvendor rule. The median is the right order only when a shortage and a leftover cost the same.
 
-#### [day3#ratios-by-category] Same forecaster, opposite decisions: dry goods above the median, dairy below it
+#### [day3#ratios-by-category] For each category, do you order above or below the median?
 
-*Lab 3.1, the course run, 20 products at depot D5*
+*20 products at depot D5 (course run)*
 
 | Category | Critical ratio | Order |
 | --- | --- | --- |
 | Rice, flour, sugar | 0.82 to 0.92 | well above the median |
 | Beverages | 0.83 to 0.92 | well above the median |
 | Dates | 0.83 to 0.91 | well above the median |
-| Chilled dairy (21 days) | 0.17 to 0.33 | below the median |
+| Chilled dairy (keeps 21 days) | 0.17 to 0.33 | below the median |
 
-#### [day3#weekly-from-daily] Add the daily medians; add the daily variances, not the spreads
+Same forecaster, opposite decisions.
+
+#### [day3#weekly-from-daily] How do seven daily forecasts become one weekly forecast?
 
 *The forecaster gives days; the capacity planner orders weeks*
+
+Add the medians. The spreads do not add: add their squares (the variances), then take the square root.
 
 ```python
 # file: labs/_src/D3_1_compute_newsvendor_quantities.py
@@ -1159,31 +1190,33 @@ sd = np.sqrt((((q[:, 2] - q[:, 0]) / 2.563) ** 2).sum(axis=1))  # 0.1 to 0.9 spa
 order = np.ceil(np.maximum(mu + sd * stats.norm.ppf(cr), 0))
 ```
 
-> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on the wholesaler's own errors.
+> **Two assumptions.** Days are independent and the bands are right. Session 4 tests both on the forecaster's own errors.
 
-#### [day3#worked-order-p001] Rice P001: from two costs to an order of 527 cases
+#### [day3#worked-order-p001] Rice P001: from two costs to an order
 
 *One product, step by step*
+
+A case short costs 14.10 Saudi riyals (SAR); a case left over costs SAR 1.85.
 
 | Step | Calculation | Result |
 | --- | --- | --- |
 | 1. Critical ratio | 14.10 / (14.10 + 1.85) | 0.884 |
 | 2. The week's median | sum of seven daily medians | 459.75 cases |
-| 3. The week's spread | daily variances added, then the square root | 56.0 cases |
-| 4. The quantile | 459.75 + 1.195 × 56.0 = 526.6 | order 527 cases |
+| 3. The week's spread | daily variances added, then the square root | 55.97 cases |
+| 4. The quantile | 459.75 + 1.195 × 55.97 = 526.6 | order 527 cases |
 
-1.195 is the standard normal value with 88.4% below it. Expected cost: 175 Saudi riyals (SAR) a week, against SAR 360 for ordering the median.
+1.195 is the standard normal value with 88.4% below it. Expected cost: SAR 175 a week, against SAR 360 for ordering the median.
 
-#### [day3#median-costs-more] Ordering the median costs a third more than ordering the critical quantile
+#### [day3#median-costs-more] What does the newsvendor order save, compared with ordering the median?
 
-*Lab 3.1, the course run, expected cost of one week (20,000 simulated weeks)*
+*Expected cost of one week, 20 products, one depot (course run)*
 
 | Item | Value |
 | --- | --- |
 | Order the median | SAR 10,592 |
 | Newsvendor order | SAR 7,127 |
 
-Saving SAR 3,465 a week (33%) for 20 products at one depot. Chilled dairy is SAR 4,984 of the newsvendor's cost.
+It saves a third: SAR 3,465 a week. Of the SAR 7,127 that remains, SAR 4,984 is chilled dairy.
 
 #### [day3#checkpoint-1] Which quantile do you order?
 
@@ -1223,47 +1256,49 @@ Compute newsvendor quantities from quantile forecasts for 20 products: underage 
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#shared-limits] The 20 orders share trucks, two reefers and 200 cubic metres of depot space
+#### [day3#shared-limits] The 20 orders travel in the same trucks and share one depot
 
 *Why one rule per product is not enough*
 
 - **Trucks.** 60 m3 and 20 tonnes, SAR 2,400 a trip, one supplier per truck.
-- **Reefers.** Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.
+- **Refrigerated trucks (reefers).** Dairy only: 40 m3 and 14 tonnes, SAR 3,200 a trip, two a week.
 - **Depot space.** 200 m3 received a week at depot D5. The newsvendor orders need 218.8.
 
 #### [day3#programme-in-words] What the solver may change, what it pays, and what it must respect
 
-*The programme in plain words*
+*The plan in plain words*
 
-- **It may change.** Cases of each of the 20 products, and how many trucks and reefers each supplier sends. All whole numbers.
-- **It pays.** Each trip, plus the newsvendor's rate for each case below or above the target.
-- **It must respect.** 60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.
+- **It may change: the variables.** Cases of each of the 20 products, and how many trucks and reefers each supplier sends.
+- **It pays: the objective.** Each trip, plus the newsvendor's rate for each case below or above the target.
+- **It must respect: the constraints.** 60 m3 and 20 tonnes a truck, two reefers, and 200 m3 of depot space a week.
+
+> When the variables are whole numbers, this is an integer programme.
 
 #### [day3#integer-programme] Variables, an objective and constraints, solved together by HiGHS
 
-*From rule to programme*
+*The same three parts in code*
 
 ```python
 # file: labs/_src/D3_2_solve_order_truck.py
 q[i]      = prob.add_variable(f"q_{p}", lowBound=0, cat="Integer")   # cases
 trucks[s] = prob.add_variable(f"trucks_{s}", lowBound=0, cat="Integer")
-prob += trip_cost * trucks + underage * short + overage * over        # objective
-prob += q[i] - target[i] == over[i] - short[i]                          # distance from target
+prob += trip_cost * trucks + underage * short + overage * over
+prob += q[i] - target[i] == over[i] - short[i]
 prob += lpSum(case_m3 * q[i] for i in s) <= 60 * trucks[s], f"m3_{s}"  # and kg_, reefers
 prob += lpSum(case_m3 * q[i]) <= 200, "depot_space"
 prob.solve(pulp.HiGHS(msg=False))
 ```
 
-#### [day3#why-integers] Half a truck costs a whole trip, so trucks are integer variables
+#### [day3#why-integers] The dry goods fill 1.26 trucks. How many do you send?
 
-*Why whole numbers matter*
+*From volume to trips*
 
-- **Continuous.** 1.26 trucks of dry goods at SAR 3,014: a price no driver charges. The plan looks cheaper than it is.
-- **Integer.** One truck or two. The solver searches the whole numbers (branch and bound) and proves the best.
+- **Continuous variable.** 1.26 trucks at SAR 3,014: a price no driver charges. The plan looks cheaper than it is.
+- **Integer variable.** One truck or two, and half a truck costs a whole trip. The solver searches the whole numbers (branch and bound) and proves the best.
 
-#### [day3#plan-result] The programme cuts dry goods to fit one truck, and the depot space binds
+#### [day3#plan-result] One truck or two for the dry goods: what did the solver choose?
 
-*Lab 3.2, the course run, 11 to 17 May 2026*
+*Depot D5, 11 to 17 May 2026 (course run)*
 
 | Supplier | Trucks | Cut below target |
 | --- | --- | --- |
@@ -1272,17 +1307,21 @@ prob.solve(pulp.HiGHS(msg=False))
 | S3 chilled dairy | 2 reefers | none |
 | S4 dates | 1 | none |
 
-Objective SAR 21,585. Inbound 200.0 of 200 m3. Ten more cubic metres would save SAR 1,703 that week.
+Objective SAR 21,585. The depot is full: 200.0 of 200 m3.
 
-#### [day3#binding-constraints] A constraint binds when it has no slack; it matters when relaxing it lowers the cost
+#### [day3#binding-constraints] Which limit is worth paying to relax?
 
 *Reading the solution*
 
-| Constraint | Slack | Relax it by one unit |
+Slack is the unused part of a limit. A limit with no slack left binds.
+
+| Limit | Slack | If we relax it |
 | --- | --- | --- |
-| depot_space | 0.02 m3 | 10 m3 saves SAR 1,703 |
-| reefers | 0 reefers | a third reefer saves nothing: the two have 26.5 m3 free |
-| kg_S1 | 1 kg | tight because the cut was sized to fit one truck |
+| Depot space | 0.02 m3 | 10 m3 more saves SAR 1,703 that week |
+| Two reefers | 0 reefers | a third saves nothing: the two have 26.5 m3 free |
+| Weight of the dry-goods truck | 1 kg | tight because the cut was sized to fit one truck |
+
+Binding is not enough: a limit matters only when relaxing it lowers the cost.
 
 #### [day3#checkpoint-2] Should the capacity planner pay for a third reefer?
 
@@ -1330,49 +1369,47 @@ Course map: Day 3 of 4, session 3 of 4
 3. **Demand happens** cost of short and left over
 4. **Regret** minus the hindsight cost
 
-> **Takeaway.** Without capacity limits the hindsight order is the demand itself, so regret is the realised cost.
+> **Without capacity limits** the hindsight order is the demand itself, so regret is the realised cost.
 
-DS-401's Bayesian decision table chooses an action by its expected cost before demand is known; regret scores the chosen action after demand is known.
+#### [day3#regret-one-week] The same order misses demand by 27 cases twice. Which week costs more?
 
-#### [day3#regret-one-week] The same 27-case miss costs SAR 50 one way and SAR 381 the other
-
-*Regret for one product-week*
+*One product, two weeks*
 
 | Rice P001, order 527 cases | Demand | Miss | Cost per case | Regret |
 | --- | --- | --- | --- | --- |
 | A quiet week | 500 | 27 left over | SAR 1.85 | SAR 50 |
 | A busy week | 554 | 27 short | SAR 14.10 | SAR 381 |
 
-With no capacity limit, the best order in hindsight equals the demand and costs nothing. So the regret is the whole cost.
+An error measure that counts cases sees two equal misses; regret sees one week that costs over seven times the other.
 
 #### [day3#error-vs-regret] Error weighs every quantile and product alike; regret weighs them by what they cost
 
-*Why the two scores can disagree*
+*Two ways to weigh a miss*
 
 - **Scaled quantile loss.** The 0.1, 0.5 and 0.9 quantiles of every product, each scaled to its own series.
 - **Regret.** The 0.9 quantile of rice and the 0.25 quantile of dairy, in riyals: a dairy leftover costs SAR 40 to 97 a case.
 
-#### [day3#two-rankings] Over twelve weeks the rankings agree; at one origin they flip
+#### [day3#two-rankings] Do the two rankings agree?
 
-*Lab 3.3, the course run, 12 weeks, 20 products, no capacity limit*
+*12 weeks, 20 products, no capacity limit (course run)*
 
-| Forecaster | Scaled quantile loss | Regret, 12 weeks | At 2026-05-10: loss | regret |
+| Forecaster | Loss, 12 weeks | Regret, 12 weeks | Loss, from 2026-05-10 only | Regret, from 2026-05-10 only |
 | --- | --- | --- | --- | --- |
 | LightGBM, tuned | 0.421 | SAR 100,672 | 0.384 | SAR 30,761 |
 | Zero-shot + covariates (stand-in) | 0.506 | SAR 136,339 | 0.530 | SAR 56,845 |
 | Smoothing | 0.598 | SAR 148,737 | 0.565 | SAR 51,832 |
 
-The week's best forecaster differs between the two rankings in 5 of 12 weeks.
+Over twelve weeks, yes; from one start date, no. The week's best forecaster differs between the two in 5 of 12 weeks.
 
-#### [day3#regret-interval] Twelve weeks cannot separate LightGBM from the zero-shot forecaster
+#### [day3#regret-interval] LightGBM had the lower regret. Skill, or twelve lucky weeks?
 
-*Lab 3.3, paired by week*
+*Weekly regret, paired by week*
 
 | Item | Value |
 | --- | --- |
 | LightGBM minus zero-shot | SAR -2,972 a week (-7,820 to +506) |
 
-Mean difference in weekly regret with a 95% bootstrap interval over the 12 weeks. The interval crosses zero.
+Twelve weeks cannot tell: the 95% bootstrap interval of the mean weekly difference crosses zero.
 
 #### [day3#checkpoint-3] Why did the rankings flip?
 
@@ -1411,17 +1448,17 @@ Rank three forecasters by regret and by error: plans from each forecaster's quan
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#plan-risk] A plan that is right on average can still run short in the weeks that matter
+#### [day3#plan-risk] A plan that is right on average can still fail in the weeks that matter
 
 *What the expected cost hides*
 
-- **Simulate** 2,000 weeks of demand from the forecast and run the fixed plan through them.
-- **Report** per product: the share of weeks with a shortage and the fill rate.
+- **Simulate** 2,000 possible weeks of demand, called scenarios, and run the fixed plan through them.
+- **Report** for each product how often it runs short and how much demand it serves.
 - **Check the assumptions** on past errors: are the bands the right width, are days and products independent?
 
-#### [day3#shortage-and-fill] Shortage probability counts bad weeks; fill rate counts cases served
+#### [day3#shortage-and-fill] Count the bad weeks, or count the cases served
 
-*Two ways to report shortage*
+*Two ways to report a shortage*
 
 - **Shortage probability.** The share of weeks with any case short. A week 1 case short counts like a week 300 short.
 - **Fill rate.** Cases delivered divided by cases demanded. Order 527, demand 554: 527 / 554 = 95.1%.
@@ -1430,7 +1467,7 @@ Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#shared-shocks] One shock shared by all products, one per product-week, one per day
 
-*Building correlated scenarios*
+*How demand moves together*
 
 ```python
 # file: labs/_src/D3_4_stress_test_plan.py
@@ -1441,32 +1478,34 @@ z = a * N(n, 1, 1) + b * N(n, 20, 1) + c * N(n, 20, 7)
 daily = np.maximum(mu + scale * sd * z, 0)
 ```
 
-#### [day3#measured-errors] The correlations are small; the errors spread about 30% wider than the bands
+The two `rho` values are correlations: how far errors move together, from 0 (not at all) to 1.
 
-*Lab 3.4, the course run, the zero-shot forecaster's past errors*
+#### [day3#measured-errors] Are the bands right, and are days and products independent?
 
-- **Scale 1.29.** Errors spread 29% wider than the bands say, as the backtest's 74% coverage warned.
+*The zero-shot forecaster's past errors (course run)*
+
+- **Scale 1.29.** Errors spread 29% wider than the bands say, as the backtest's 74% warned.
 - **Across products 0.09.** Same-day errors of two products move together a little.
 - **Across days 0.04.** Within a week, one product's days are nearly independent.
 
-#### [day3#stress-result] Independence with face-value bands is the optimistic corner
+#### [day3#stress-result] How bad is a bad week?
 
-*Lab 3.4, the course run, 2,000 weeks each, the plan of Lab 3.2*
+*2,000 weeks in each row, the truck plan of Session 2 (course run)*
 
-| Scenarios | Mean shortage probability | 3 or more in-stock products short | Fill rate | Shortage cost, bad week (95th pct) |
+| Scenarios | Mean shortage probability | 3 or more in-stock products short | Fill rate | Shortage cost, bad week (95th percentile) |
 | --- | --- | --- | --- | --- |
 | Independent, bands as given | 32% | 27% | 90.8% | SAR 11,544 |
 | As measured | 38% | 49% | 88.5% | SAR 23,829 |
 | Stress (shared shock 0.3) | 41% | 46% | 86.1% | SAR 39,343 |
 
-P003, cut to fit one truck, runs short in every scenario (fill rate 12%).
+Independent days and bands taken at face value are the optimistic corner. P003, cut to fit one truck, runs short in every scenario (fill rate 12%).
 
 #### [day3#sample-average] Optimise on the scenarios themselves: sample average approximation
 
 *When the risk is too high*
 
 - **Today's plan.** One target per product from the forecast, then a programme that charges distance from the target.
-- **Sample average.** Shortfall and leftover variables for each of 200 scenarios; minimise the average cost under the same capacity.
+- **On scenarios.** Shortfall and leftover variables for each of 200 scenarios; minimise the average cost under the same capacity.
 
 #### [day3#checkpoint-4] How likely are two shortages together?
 
@@ -1505,7 +1544,7 @@ Stress-test the plan with simulated demand and report shortage risk: 2,000 scena
 
 *Tomorrow · Day 4*
 
-The northern region changes the data under the model: detecting the shift, validating as you will deploy, correcting intervals, and the licence, cost and residency conditions of adoption.
+The new northern region: what has changed, what our models can still promise there, and what must be true before one of them is adopted.
 
 - Unfinished labs from today can be finished at home; every Day 4 lab starts from supplied files.
 - Skim the Personal Data Protection Law's transfer regulation summary in the course README.
@@ -1527,8 +1566,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Detecting shift**: Train a classifier to tell old depots from the new region: if it can, the data has shifted
-- **Session 2 · Validating under shift**: The validation scheme that matches the deployment shift is the one whose error you can promise
-- **Session 3 · Correcting for shift**: Weighting calibration rows by how deployment-like they are restores interval coverage under covariate shift
+- **Session 2 · Validating under shift**: Compare four ways to validate with what happened in the new region
+- **Session 3 · Correcting for shift**: Repair the intervals for a new region, and check how far the repair goes
 - **Session 4 · Adoption conditions**: A model is adopted when accuracy, cost, licence and the data's classification and residency all allow it
 
 #### [day4#review-day3] What do you put in front of the head of supply planning?
@@ -1558,26 +1597,28 @@ Course map: Day 4 of 4, session 1 of 4
 
 *What can change between training and deployment*
 
-| Shift | What changes | At the wholesaler's north | Test |
+| What changes | In the wholesaler's north | Test | Its name |
 | --- | --- | --- | --- |
-| **Covariate** | the features, p(x) | longer distances, new drivers | adversarial validation |
-| **Label** | the outcome rate, p(y) | more late deliveries | compare rates |
-| **Concept** | the link, p(y \| x) | distance costs more on new routes | old model on new outcomes |
+| the inputs, p(x) | longer distances | can a classifier tell old orders from new ones? | Covariate shift |
+| the outcome rate, p(y) | more late deliveries | compare the rates | Label shift |
+| the link, p(y \| x) | a kilometre costs more on new routes | score the old model on new outcomes | Concept shift |
 
 #### [day4#adversarial-validation] Train a classifier to tell the old depots from the north: if it can, the inputs have shifted
 
-*A test that needs no labels*
+*A test that needs no outcomes*
 
-1. **Stack** old orders and northern orders
+1. **Combine** old orders and northern orders
 2. **Label** north = 1, old = 0
 3. **Classify** grouped by customer, out of fold
 4. **Read** AUC (area under the curve) and the features it used
 
+This is adversarial validation.
+
 > **Same period on both sides.** Old orders from before the north opened would let the classifier separate by date.
 
-#### [day4#what-moved] The classifier separates the north almost perfectly, on driver tenure and distance
+#### [day4#what-moved] What gives a northern order away?
 
-*Lab 4.1, the course run, orders since 24 August 2025*
+*Orders since 24 August 2025 (course run)*
 
 | Feature | Share of the classifier's gain | Old depots, median | North, median |
 | --- | --- | --- | --- |
@@ -1585,9 +1626,11 @@ Course map: Day 4 of 4, session 1 of 4
 | Distance | 32% | 17.2 km | 44.1 km |
 | Truck utilisation | 5% | 0.68 | 0.56 |
 
+Gain: how much the splits on a feature improve the classifier.
+
 Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern orders, 47% of old.
 
-#### [day4#reading-adversarial-auc] Here a high AUC is bad news: the two sets are easy to tell apart
+#### [day4#reading-adversarial-auc] Is an adversarial AUC of 0.954 good news?
 
 *How to read the adversarial score*
 
@@ -1597,11 +1640,11 @@ Adversarial AUC 0.954, folds grouped by customer. Grocery is 66% of northern ord
 | 0.6 to 0.8 | some features moved | check those features and the subgroups they define |
 | Above 0.9 | most new rows have no look-alikes | expect untested predictions; plan for new labels |
 
-The wholesaler's north scored 0.954. The features with the largest gain are the ones that moved.
+No. Here a high AUC is bad news: the two sets are easy to tell apart.
 
-#### [day4#label-concept] The new inputs explain less than half of the extra lateness
+#### [day4#label-concept] How much of the extra lateness do the new inputs explain?
 
-*Lab 4.1, separating the shifts*
+*Separating the shifts (course run)*
 
 | Item | Value |
 | --- | --- |
@@ -1609,7 +1652,7 @@ The wholesaler's north scored 0.954. The features with the largest gain are the 
 | North, predicted by the old model | 29.2% |
 | North, observed | 43.6% |
 
-Covariate shift, a change in the inputs, accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.
+Less than half. The change in the inputs accounts for +10.6 points. The other +14.4 points are a changed link between the features and lateness: similar orders are now late more often.
 
 #### [day4#checkpoint-1] What does an adversarial AUC of 0.95 tell the northern region's operations manager?
 
@@ -1661,7 +1704,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#region-held-out-folds] Region-held-out: train on two old regions, test on the third, three times
 
-*The scheme that imitates the deployment*
+*Folds made of regions*
 
 1. **Fold 1** train western + eastern, test central
 2. **Fold 2** train central + eastern, test western
@@ -1669,9 +1712,9 @@ Course map: Day 4 of 4, session 2 of 4
 
 > **Why it fits.** Every test row comes from a region the model never saw, as the northern orders will.
 
-#### [day4#honest-scheme] Region-held-out came within 0.01 AUC of the north; no scheme saw the calibration fail
+#### [day4#honest-scheme] Four promises, then the north
 
-*Lab 4.2, the course run, one LightGBM, 72,000 old orders*
+*One LightGBM, 72,000 old orders (course run)*
 
 | Scheme | AUC | Log loss | Predicted late rate | Observed |
 | --- | --- | --- | --- | --- |
@@ -1681,27 +1724,29 @@ Course map: Day 4 of 4, session 2 of 4
 | Region-held-out | 0.770 | 0.389 | 17.9% | 18.3% |
 | **Deployed in the north** | **0.763** | **0.618** | **31.0%** | **43.6%** |
 
-#### [day4#ranking-vs-calibration] Ranking held in the north; the probabilities did not
+Region-held-out came within 0.01 AUC of the north. No scheme warned that the predicted late rate would be about 13 points too low.
 
-*Two different promises*
+#### [day4#ranking-vs-calibration] The operations manager wants to pick orders to check, and to set a budget
 
-- **Ranking: AUC.** Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763.
-- **Probabilities: calibration.** Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north.
+*One score, two uses*
 
-> **For the operations manager.** Use the scores to sort orders for checks; do not use them to set budgets until northern outcomes arrive.
+- **Ranking: AUC.** Are late orders scored above on-time ones? Region-held-out 0.770; the north 0.763. It held.
+- **Calibration.** Does "30%" mean 30 in 100? Predicted 31.0%, observed 43.6% in the north. It did not hold.
 
-#### [day4#subgroup-error] The average hides a segment the model barely ranks
+> Use the scores to choose which orders to check. Do not set budgets from them until northern outcomes arrive.
 
-*Lab 4.2, deployed in the north, by segment*
+#### [day4#subgroup-error] Northern AUC 0.763: which customers does it serve worst?
+
+*The north, by customer segment (course run)*
 
 | Segment | Orders | AUC | Predicted | Observed |
 | --- | --- | --- | --- | --- |
 | Grocery | 5,242 | 0.764 | 29.7% | 42.0% |
-| HoReCa | 1,194 | 0.817 | 39.2% | 56.5% |
+| HoReCa: hotels, restaurants and cafés | 1,194 | 0.817 | 39.2% | 56.5% |
 | Hypermarket | 608 | 0.837 | 34.3% | 29.3% |
-| Institutional | 956 | 0.651 | 25.3% | 45.6% |
+| Institutional, such as hospitals and schools | 956 | 0.651 | 25.3% | 45.6% |
 
-HoReCa: hotels, restaurants and cafés. Institutional customers, such as hospitals and schools, are ranked worst: an AUC of 0.651 is weak, where 0.5 is a coin toss.
+The average hid them: an AUC of 0.651 is weak, where 0.5 is a coin toss.
 
 #### [day4#checkpoint-2] Which promise can you make the northern region's operations manager?
 
@@ -1740,30 +1785,34 @@ Compare random, grouped and temporal validation with deployed error: the same mo
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#recap-conformal] Split conformal holds 90% of the time only if new orders are exchangeable with the calibration orders
+#### [day4#recap-conformal] How can an interval promise to hold 90% of the time?
 
-*Recall from DS-305, then what breaks*
+*Intervals for one order*
+
+> **Recap.** Split conformal intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.
 
 ```python
-# file: labs/_src/D4_3_apply_weighted_conformal.py
+# file: Lab 4.3, simplified
 scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
 q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 ```
 
-> Lab 4.1's adversarial AUC of 0.95 says the northern orders are not exchangeable with the old ones.
+The promise holds if new orders are exchangeable with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.
+
+> An adversarial AUC of 0.95 says the northern orders are not.
 
 #### [day4#density-ratio-weights] Weight each calibration order by how northern it looks
 
-*Correcting for covariate shift*
+*Correcting for changed inputs*
 
 1. **Classifier** p(north | x), out of fold
-2. **Ratio** w(x) = p / (1 - p)
+2. **Density ratio** w(x) = p / (1 - p): how much more common such an order is in the north
 3. **Weighted quantile** of calibration scores, plus the new order's own weight at infinity
 
-> **Takeaway.** If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".
+> If too few calibration orders look like a new one, its interval is infinite: an honest "we do not know".
 
-#### [day4#weights-worked-example] A calibration order that looks northern counts more; one that looks old counts less
+#### [day4#weights-worked-example] How much does one old order count?
 
 *The weights in numbers*
 
@@ -1773,11 +1822,11 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q
 | 0.5 | 1.0 | one |
 | 0.2 | 0.25 | a quarter of one |
 
-Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.
+Effective sample size: how many equally weighted orders would tell us as much. (Sum of weights)² / sum of squared weights: 1,082 of 22,325 calibration orders.
 
-#### [day4#coverage-result] Weighting restores 90% overall, and leaves institutional customers short
+#### [day4#coverage-result] Do the weights bring the intervals back to 90%?
 
-*Lab 4.3, the course run, 90% intervals for delivery hours in the north*
+*90% intervals for delivery hours in the north (course run)*
 
 | Northern orders | Split conformal | Weighted |
 | --- | --- | --- |
@@ -1787,13 +1836,13 @@ Effective sample size, (sum of weights)² / sum of squared weights: 1,082 of 22,
 | Hypermarket | 95.2% | 96.5% |
 | Institutional | 78.7% | 81.0% |
 
-Median width 61 hours split, 67 weighted. Effective sample size 1,082 of 22,325 calibration orders.
+Overall yes, but HoReCa reaches only 88% and institutional customers 81%. The price is width: a median of 67 hours weighted, 61 before.
 
 #### [day4#marginal-coverage] Conformal coverage is a promise over all new orders, not over each segment
 
 *What "90%" promises*
 
-- **Marginal:** of all northern orders, about 90 in 100 fall inside their interval.
+- **Marginal coverage:** of all northern orders, about 90 in 100 fall inside their interval.
 - **Not conditional:** one segment can sit at 81% while others sit above 90%.
 - **Per segment:** calibrate each segment on its own outcomes (group-conditional, or Mondrian, conformal).
 
@@ -1843,31 +1892,31 @@ Course map: Day 4 of 4, session 4 of 4
 - **Data.** Classification, personal data, where it may be processed.
 - **Cost.** Running and monitoring every cycle, against the gain in riyals.
 
-#### [day4#licences] Three candidates allow commercial use; TabPFN-2.6 restricts even its outputs
+#### [day4#licences] Which of the four candidates may the wholesaler run in production?
 
 *Checked on the official model pages, November 2026*
 
 | Model | Task | Weights licence | Production at the wholesaler |
 | --- | --- | --- | --- |
 | TabICLv2 | tables | BSD-3-Clause | allowed |
-| TabPFN-2.6 | tables | TabPFN-2.6 Non-Commercial License | blocked: outputs for non-commercial use only |
+| TabPFN-2.6 | tables | TabPFN-2.6 Non-Commercial License | blocked: even its outputs are for non-commercial use only |
 | Chronos-2 | series | Apache-2.0 | allowed |
 | TimesFM 2.5 | series | Apache-2.0 | allowed |
 
-#### [day4#residency] Orders hold personal data: leaving the Kingdom needs a purpose, a risk assessment and safeguards
+#### [day4#residency] May the wholesaler's data leave the Kingdom?
 
 *The data decides where the model may run*
 
 | Dataset (the wholesaler's register) | Level | Personal data | Outside the Kingdom |
 | --- | --- | --- | --- |
-| Orders with customer ids | Restricted | yes: sole traders | Personal Data Protection Law (PDPL) Article 29 conditions, transfer risk assessment, safeguards |
-| Daily demand by product and depot | Restricted | no | The wholesaler's policy: an approved exception |
+| Orders with customer ids | Restricted | yes: sole traders | only with a listed purpose, a transfer risk assessment and safeguards: Personal Data Protection Law (PDPL), Article 29 |
+| Daily demand by product and depot | Restricted | no | the wholesaler's policy: an approved exception |
 
-Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
+Where data is stored and processed is its residency. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.
 
-#### [day4#adoption-table] One go with conditions, two not now, one no-go
+#### [day4#adoption-table] Go, go with conditions, not now, or no-go?
 
-*Lab 4.4, the course's adoption table*
+*The course's adoption table*
 
 | Model | Decision | Reason and condition |
 | --- | --- | --- |
@@ -2025,7 +2074,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible, and re-run the protocol when the data or the candidates change
 - **The follow-up task, within three weeks:** apply the evaluation protocol to one workplace or public dataset and report the measured results to the trainer
-- **Next in the Academy:** no catalog course follows DS-404; DS-304 and DS-305 are its foundations if a colleague needs them
+- **Next in the Academy:** DS-401 for decisions from Bayesian models, DS-403 for evaluating AI systems, DS-407 for leading analytical work
 
 #### [capstone#thanks] Thank you
 
