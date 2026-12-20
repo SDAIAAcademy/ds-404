@@ -5,8 +5,8 @@
 # Python packages, reads one file of each kind, solves a tiny optimisation, and says whether the pretrained
 # models can run here or the stand-in will answer.
 #
-# **Pre-work.** Before Day 1, complete the three hours of guided pre-work on quantile loss, newsvendor logic
-# and linear programmes, and its entry quiz: the practice questions on the course page whose prompt starts with "Pre-work".
+# **Pre-work.** Before Day 1, revise quantile loss, newsvendor logic and simple linear programmes. Then try the
+# entry quiz as a self-check, with no marks: the practice questions on the course page whose prompt starts with "Pre-work".
 
 # %%
 import os, sys, subprocess

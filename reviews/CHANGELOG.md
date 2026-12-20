@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The course promises only what it has. No topic, data, outcome or answer changes.
+
+- Removed: the supervised check, which had no paper in the course. Its 20% of the marks goes to the other two parts in proportion: the capstone rubric is now 75% (was 60%) and the defence before two assessors 25% (was 20%). The points inside the rubric are unchanged.
+- Changed: passing is 70% overall and at least 60% on the capstone rubric. The second floor, 60% on the supervised check, goes with the check. AI stays off for the Day 1 baseline (Lab 1.1).
+- Changed: the pre-work stays (three topics to revise, the setup check and the entry quiz of four practice questions). The README and the setup check now say that the quiz is a self-check with no marks, and no longer promise three hours, because the course supplies only the notebook and the questions.
+
 ## 2027.3.1 (2026-12-20)
 
 - Corrected: day 2's `interaction-groups` and Lab 2.2 said that an interaction constraint acts on a whole tree; it acts on a branch, and one tree can hold columns of several groups.
