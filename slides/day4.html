@@ -208,7 +208,7 @@
   <div class="kicker">Intervals for one order</div>
   <h2>How can an interval promise to hold 90% of the time?</h2>
   <div class="callout recap small"><b>Recap.</b> <dfn data-term="split conformal|conformal">Split conformal</dfn> intervals: predict held-out old orders (the calibration orders), sort the errors, and add and subtract the 90% point.</div>
-  <div class="mt-s frag" data-frag="a"><pre class="code s" data-file="labs/_src/D4_3_apply_weighted_conformal.py"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
+  <div class="mt-s frag" data-frag="a"><pre class="code s" data-file="Lab 4.3, simplified"><code class="language-python">scores = np.abs(y_cal - model.predict(X_cal))   # log hours
 k = int(np.ceil((n + 1) * 0.9))
 q = np.sort(scores)[k - 1]                      # interval: prediction ± q</code></pre></div>
   <p class="mt-s frag" data-frag="b">The promise holds if new orders are <dfn data-term="exchangeable|exchangeability">exchangeable</dfn> with the calibration orders: drawn the same way, so that shuffling old and new together would change nothing.</p>
@@ -253,7 +253,7 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
     <tr><td>Institutional</td><td class="frag" data-frag="c">78.7%</td><td class="frag" data-frag="c">81.0%</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">Overall yes, but HoReCa reaches only 88% and institutional customers 81%. The price is width: a median of 67 hours weighted, 61 before.</p>
-  <aside class="notes"><p>The numbers are coverage. Press 1: without weights, 87.7%. Ask the heading's question. Press 2: 90.1%. Ask: is that true for every segment? Press 3: the segments. Press 4: the answer and the price.</p><p>From data/reference/d4_3.json. On four different calibration splits during the build, weighting raised coverage every time, by 2 to 5 points, but landed between 85% and 91%: one split is not the whole story. The institutional gap is concept shift, which weights cannot correct. The width is in hours on a multiplicative interval; the point model is weak, which is a separate problem from coverage.</p></aside>
+  <aside class="notes"><p>The numbers are coverage. Press 1: without weights, 87.7%. Ask the heading's question. Press 2: 90.1%. Ask: is that true for every segment? Press 3: the segments. Press 4: the answer and the price.</p><p>From data/reference/d4_3.json. On eight different calibration splits, weighting raised coverage every time, by 2 to 5 points, but landed between 85% and 94%: one split is not the whole story. The institutional gap is concept shift, which weights cannot correct. The width is in hours on a multiplicative interval; the point model is weak, which is a separate problem from coverage.</p></aside>
 </section>
 
 <section class="slide" data-label="What 90% means" id="marginal-coverage" data-lo="LO5">
@@ -284,7 +284,7 @@ q = np.sort(scores)[k - 1]                      # interval: prediction ± q</cod
 </section>
 
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
-  <aside class="notes"><p>About a minute on a laptop; quick mode keeps all old orders because fewer make the weights noisy (with a third of them, weighting lowered coverage in a trial run). Watch for weights computed from in-sample probabilities and for a weighted quantile that leaves out the test order's own weight; both make coverage look better than it is.</p></aside>
+  <aside class="notes"><p>About a minute on a laptop; quick mode keeps all old orders because fewer make the weights noisy (with a third of them, the effective sample size falls from about 1,000 to about 400, and on eight splits weighting added anything from under 1 point to over 4). Watch for weights computed from in-sample probabilities and for a weighted quantile that leaves out the test order's own weight; both make coverage look better than it is.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->

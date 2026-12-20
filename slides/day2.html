@@ -101,7 +101,7 @@
 # m = 20: a weight in orders
 rate = (late + m * prior) / (orders + m)</code></pre></div>
       <div class="card c-teal flat frag" data-frag="b"><h4>One order, late</h4><p class="small mb0">(1 + 20 × 0.173) / 21 = 0.212, not 1.000.</p></div>
-      <div class="card c-cyan flat frag" data-frag="c"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / 60 = 0.158, near its own 0.150. Thin customers move most.</p></div>
+      <div class="card c-cyan flat frag" data-frag="c"><h4>Forty orders, six late</h4><p class="small mb0">(6 + 3.46) / 60 = 0.158, near its own 0.150. Customers with few orders move most.</p></div>
     </div>
     <div class="stack">
       <p class="small mb0 frag" data-frag="d"><dfn data-term="out of fold|out-of-fold">Out of fold</dfn>: a row's rate comes from the other folds only, so without its own label.</p>
@@ -111,7 +111,7 @@ rate = (late + m * prior) / (orders + m)</code></pre></div>
 # new rows: all training rows; unseen customer: the prior</code></pre></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: the formula. Ask the room to work out the rate of C-0412, the customer with one late order. Press 2: 0.212. Ask: will forty orders move as far? Press 3: hardly; thin customers move most. Ask: has the leak of C-0412 gone? No: a shrunk rate still contains the row's own label. Press 4: the second repair, which removes it. Out of fold alone would leave thin customers noisy, so the two are used together.</p><p>The prior is the training late rate, 0.173. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
+  <aside class="notes"><p>Press 1: the formula. Ask the room to work out the rate of C-0412, the customer with one late order. Press 2: 0.212. Ask: will forty orders move as far? Press 3: hardly; customers with few orders move most. Ask: has the leak of C-0412 gone? No: a shrunk rate still contains the row's own label. Press 4: the second repair, which removes it. Out of fold alone would leave the rates of those customers noisy, so the two are used together.</p><p>The prior is the training late rate, 0.173. m works like a prior sample size; the stretch varies it from 1 to 200.</p></aside>
 </section>
 
 <section class="slide" data-label="Three test sets" id="encoding-three-sets" data-lo="LO2" data-minutes="3">
