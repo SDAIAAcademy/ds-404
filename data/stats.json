@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:33:16Z",
-    "version": "2027.4.0",
-    "commit": "86c7204"
+    "at": "2026-12-22T13:16:54Z",
+    "version": "2027.5.0",
+    "commit": "f04e03c"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 176,
-    "words": 12368,
+    "words": 12388,
     "notes": 158,
     "notes_ratio": 0.9,
     "activities": 19,
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Shift and adoption",
       "slides": 37,
-      "words": 2587,
+      "words": 2607,
       "notes": 33,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Adoption conditions",
           "slides": 10,
-          "words": 686,
+          "words": 706,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,

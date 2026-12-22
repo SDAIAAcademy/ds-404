@@ -30,7 +30,7 @@
   {
    "model": "TabICLv2",
    "deployment": "Google Colab (Google-run machines, location not chosen by the user)",
-   "residency": "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk assessment and safeguards; Restricted data also needs the data protection officer's exception"
+   "residency": "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, and either the minimum data and adequate protection or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception"
   },
   {
    "model": "TabPFN-2.6",
@@ -40,7 +40,7 @@
   {
    "model": "TabPFN-2.6",
    "deployment": "the vendor's hosted service outside the Kingdom",
-   "residency": "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk assessment and safeguards; Restricted data also needs the data protection officer's exception"
+   "residency": "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, and either the minimum data and adequate protection or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception"
   },
   {
    "model": "Chronos-2",

@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1909,7 +1909,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 | Dataset (the wholesaler's register) | Level | Personal data | Outside the Kingdom |
 | --- | --- | --- | --- |
-| Orders with customer ids | Restricted | yes: sole traders | only with a listed purpose, a transfer risk assessment and safeguards: Personal Data Protection Law (PDPL), Article 29 |
+| Orders with customer ids | Restricted | yes: sole traders | only with a listed purpose, the minimum data and an adequate level of protection; without adequacy, only in an exempted case, with safeguards and a risk assessment: Personal Data Protection Law (PDPL), Article 29, and its transfer regulation |
 | Daily demand by product and depot | Restricted | no | the wholesaler's policy: an approved exception |
 
 Where data is stored and processed is its residency. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.

@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"

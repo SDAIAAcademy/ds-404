@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:33:16Z",
-    "version": "2027.4.0",
-    "commit": "86c7204"
+    "at": "2026-12-22T13:16:54Z",
+    "version": "2027.5.0",
+    "commit": "f04e03c"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1437,7 +1437,7 @@
       "n": 31,
       "session": 4,
       "title": "May the wholesaler's data leave the Kingdom?",
-      "text": "The data decides where the model may run May the wholesaler's data leave the Kingdom? Dataset (the wholesaler's register) Level Personal data Outside the Kingdom Orders with customer ids Restricted yes: sole traders only with a listed purpose, a transfer risk assessment and safeguards: Personal Data Protection Law (PDPL), Article 29 Daily demand by product and depot Restricted no the wholesaler's policy: an approved exception Where data is stored and processed is its residency. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.",
+      "text": "The data decides where the model may run May the wholesaler's data leave the Kingdom? Dataset (the wholesaler's register) Level Personal data Outside the Kingdom Orders with customer ids Restricted yes: sole traders only with a listed purpose, the minimum data and an adequate level of protection; without adequacy, only in an exempted case, with safeguards and a risk assessment: Personal Data Protection Law (PDPL), Article 29, and its transfer regulation Daily demand by product and depot Restricted no the wholesaler's policy: an approved exception Where data is stored and processed is its residency. Self-hosting in the Kingdom is allowed for every candidate. Google Colab counts as outside the Kingdom: fine for synthetic course data only.",
       "href": "../slides/day4.html#residency"
     },
     {
