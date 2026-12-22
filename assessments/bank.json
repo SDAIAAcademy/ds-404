@@ -608,15 +608,15 @@
       "type": "single",
       "prompt": "The wholesaler's order records hold customer ids of sole traders. A candidate runs only as a cloud endpoint outside the Kingdom. What must happen before those records are sent?",
       "options": [
-        "Nothing more, provided the records are encrypted in transit and the provider deletes them after every single run",
-        "A listed purpose, minimum data and adequate protection (or an exempted case with safeguards), or self-hosting",
+        "Nothing more, provided the records are encrypted in transit and the provider confirms that it deletes them after every run",
+        "A listed purpose, and either adequate protection or an exempted case with safeguards and a risk assessment; or self-hosting",
         "Only the customers' consent by email",
         "A faster network link"
       ],
       "correct": [
         1
       ],
-      "explanation": "Article 29 of the Personal Data Protection Law (PDPL) sets the conditions. Without adequate protection, the transfer regulation allows only its exempted cases, with safeguards and a risk assessment. Self-hosting in the Kingdom avoids the transfer.",
+      "explanation": "Article 29 of the Personal Data Protection Law (PDPL) sets the conditions: a listed purpose, an adequate level of protection and the minimum data. Without adequate protection, the transfer regulation allows only its exempted cases, with safeguards and a risk assessment. Self-hosting in the Kingdom avoids the transfer.",
       "misconceptions": [
         "Treats encryption as a substitute for the legal conditions",
         "",

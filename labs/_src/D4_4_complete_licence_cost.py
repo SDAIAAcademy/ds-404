@@ -113,8 +113,8 @@ def residency(r) -> str:
     if inside:
         return "allowed"
     if r.personal_data == "yes":
-        return ("not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, the minimum data "
-                "and adequate protection, or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception")
+        return ("not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, and either the minimum "
+                "data and adequate protection or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception")
     if r.level == "Restricted":
         return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception"
     return "allowed"
@@ -128,7 +128,7 @@ except NotImplementedError:
         if "in the Kingdom" in r.deployment:
             return "allowed"
         if r.personal_data == "yes":
-            return "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, the minimum data and adequate protection, or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception"
+            return "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, and either the minimum data and adequate protection or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception"
         return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception" if r.level == "Restricted" else "allowed"
     rows["residency"] = rows.apply(residency, axis=1)
 print(rows[["model", "deployment", "level", "personal_data", "residency"]].to_string(index=False))
