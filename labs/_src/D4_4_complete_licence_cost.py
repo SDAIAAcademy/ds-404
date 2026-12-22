@@ -85,9 +85,12 @@ U.check(cands.set_index("model").licence_ok.to_dict() == {"TabICLv2": True, "Tab
 # The rules the wholesaler applies:
 #
 # - **Personal data leaving the Kingdom.** The Personal Data Protection Law (Article 29) allows a transfer only for
-#   listed purposes, with an adequate level of protection and the minimum data needed; the Regulation on Personal
-#   Data Transfer outside the Kingdom requires, in its exempted cases, appropriate safeguards (standard contractual
-#   clauses, binding common rules or a certificate: Article 4) and a risk assessment before the transfer (Article 7).
+#   listed purposes, with an adequate level of protection and the minimum data needed; such a transfer needs no
+#   safeguards. Without adequate protection, the Regulation on Personal Data Transfer outside the Kingdom allows it
+#   only in the exempted cases it lists, with appropriate safeguards (standard contractual clauses, binding common
+#   rules or a certificate: Article 4) and a risk assessment before the transfer (Article 7). Article 7 also asks for
+#   the assessment when sensitive data is sent continuously or on a large scale. The wholesaler has shown neither
+#   adequate protection nor an exempted case for any option below.
 # - **Restricted data.** The wholesaler's policy, which follows the levels of the National Data Governance Policies, keeps
 #   Restricted data on systems the wholesaler controls in the Kingdom unless the data protection officer approves an exception.
 # - Any option whose location the user does not choose (such as Google Colab) counts as outside the Kingdom; it is
@@ -110,8 +113,8 @@ def residency(r) -> str:
     if inside:
         return "allowed"
     if r.personal_data == "yes":
-        return ("not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk "
-                "assessment and safeguards; Restricted data also needs the data protection officer's exception")
+        return ("not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, the minimum data "
+                "and adequate protection, or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception")
     if r.level == "Restricted":
         return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception"
     return "allowed"
@@ -125,7 +128,7 @@ except NotImplementedError:
         if "in the Kingdom" in r.deployment:
             return "allowed"
         if r.personal_data == "yes":
-            return "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, a transfer risk assessment and safeguards; Restricted data also needs the data protection officer's exception"
+            return "not allowed: personal data outside the Kingdom needs a PDPL Article 29 purpose, the minimum data and adequate protection, or an exempted case with safeguards and a risk assessment; Restricted data also needs the data protection officer's exception"
         return "conditions: Restricted data outside the wholesaler's systems needs the data protection officer's written exception" if r.level == "Restricted" else "allowed"
     rows["residency"] = rows.apply(residency, axis=1)
 print(rows[["model", "deployment", "level", "personal_data", "residency"]].to_string(index=False))

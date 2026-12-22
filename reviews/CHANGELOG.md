@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+Source: SDAIA's official texts, read on 22 December 2026. No outcome, data, figure, decision or answer key changed.
+
+- Corrected: safeguards and a transfer risk assessment are not needed for every transfer of personal data outside the Kingdom. A transfer needs a listed purpose, the minimum data and an adequate level of protection. Without adequate protection it is possible only in the exempted cases of the transfer regulation, with safeguards and a risk assessment. The assessment is also needed when sensitive data is sent continuously or on a large scale.
+- Where: day 4 slide `residency` and its notes, Lab 4.4 (its rules, its answer and its supplied reference), the right option and explanation of `q-residency-01`, and the README's summary of the rules.
+- The lab's result is the same: the orders may not go to the hosted options, because the wholesaler has shown neither adequate protection nor an exempted case.
+
 ## 2027.4.0 (2026-12-20)
 
 The course promises only what it has. No topic, data, outcome or answer changes.
