@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-404",
   "code": "DS-404",
-  "version": "2027.5.0",
+  "version": "2027.5.1",
   "lang": "en",
   "title": {
     "en": "Advanced Modelling for Structured Data",
@@ -17,7 +17,7 @@
     "name": "Data Science",
     "level": "Expert"
   },
-  "audience": "Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.",
+  "audience": "Practitioners. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.",
   "prerequisites": [
     "DS-304 Forecasting and Time Series",
     "DS-305 Uncertainty, Interpretability and Model Validation",
