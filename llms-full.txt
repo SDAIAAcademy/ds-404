@@ -1,7 +1,7 @@
 ---
 course: "Advanced Modelling for Structured Data"
 code: "DS-404"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Decide when pretrained models, stronger table models, stacked ensembles and deci
 
 Participants decide when pretrained models, stronger table models, ensembles and decision-aware pipelines earn their place in structured-data work. On a fictional food wholesaler's synthetic orders and demand, they test pretrained tabular models against tuned baselines, encode many categories without leakage, constrain models with domain knowledge, choose the loss for the decision, stack models out of fold, turn supplied forecasts into orders by optimisation, score forecasters by decision cost and validate under the shift of a new depot region. They end with an adoption decision weighing accuracy, licence, cost and data residency.
 
-- **Audience:** Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.
+- **Audience:** Practitioners. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.
 - **Prerequisites:** DS-304 Forecasting and Time Series; DS-305 Uncertainty, Interpretability and Model Validation; Tunes boosted-tree models with cross-validation; Backtests forecasters with rolling-origin cross-validation; Formulates a simple linear programme, or completes the pre-work; Setup: a laptop CPU with uv, or Google Colab. No key and no model download is needed on a laptop: the pretrained models run in a Colab runtime, and a labelled stand-in answers elsewhere. Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A fictional food wholesaler: The case organisation has four depots in three established regions and a new northern region. Participants test a pretrained tabular model against a tuned boosted-tree baseline on 80,000 orders, strengthen the baseline with out-of-fold customer statistics, monotone constraints, a loss chosen for each decision and a stack of four models, turn supplied quantile forecasts of daily demand over three Hijri years into orders and truck plans by optimisation, rank forecasters by the regret they cause, validate a model under the shift of the new region and end with an adoption decision on licence, cost and data residency. All data is synthetic and generated with a fixed seed.
 
