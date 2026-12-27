@@ -231,4 +231,4 @@ An evaluation protocol and adoption decision for one structured-data task (two p
 
 SDAIA Academy · Data Science Track · Advanced Modelling for Structured Data
 
-Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit f7ecab1
+Course version 2027.5.1 · engine 1.1.3 · built 2026-12-24 · commit f7ecab1
